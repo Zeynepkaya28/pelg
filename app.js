@@ -1962,8 +1962,8 @@ function renderPanel(){
   box.replaceChildren(fl?el("p",{class:"ok",role:"status",style:"font-size:1.05rem;margin:0 0 16px",text:fl}):"",el("div",{class:"panel"},shopForm,right),myShop&&myProducts.length?statsCard():"",isAdmin?reportsCard():"",isAdmin?meaningsCard():"");
 }
 // Görseli yeniden kodla: boyutu küçült, EXIF/konum ve gömülü veriyi at
-async function reencode(file){
-  const bmp=await createImageBitmap(file); const max=1600, k=Math.min(1,max/Math.max(bmp.width,bmp.height));
+async function reencode(file,max=1600){
+  const bmp=await createImageBitmap(file); const k=Math.min(1,max/Math.max(bmp.width,bmp.height));
   const c=document.createElement("canvas"); c.width=Math.round(bmp.width*k); c.height=Math.round(bmp.height*k);
   c.getContext("2d").drawImage(bmp,0,0,c.width,c.height); bmp.close&&bmp.close();
   const b=await new Promise(r=>c.toBlob(r,"image/webp",.86)); if(b&&b.type==="image/webp"&&b.size<5e6) return b;
@@ -2274,6 +2274,7 @@ function myPlantButton(f){
 function dueText(n){ return n<0?`${-n} gün gecikti`:n===0?"Bugün sulanmalı":n===1?"Yarın":`${n} gün sonra`; }
 function renderMy(){
   const box=document.getElementById("mybox"), list=loadMy().sort((a,b)=>nextDue(a)-nextDue(b));
+  if(list.length) jCounts().then(c=>document.querySelectorAll("#mybox .jbtn").forEach(b=>{ const n=c[b.dataset.id]; b.textContent=n?`Günlük (${n})`:"Günlük"; }));
   if(!list.length){
     box.replaceChildren(el("div",{class:"empty"},el("h3",{text:"Henüz bitki eklemedin"}),
       el("p",{text:"Bakım rehberinde bir bitki aç ve “Bitkilerime ekle”ye bas. Sulama günü gelince burada ve sekmede gösteririz."}),
@@ -2294,15 +2295,94 @@ function renderMy(){
           el("div",{class:"when",text:`${dueText(n)} · ${fmt(nextDue(x))}`}),
           el("div",{class:"muted",text:f.care.water[1]})),
         el("div",{class:"acts"},
-          el("button",{class:n<=0?"btn":"btn ghost",type:"button",onclick:()=>update(x.id,y=>{ y.last=Date.now(); })},"Suladım"),
+          el("button",{class:n<=0?"btn":"btn ghost",type:"button",onclick:()=>{ jAdd({plant:x.id,t:Date.now(),kind:"water",text:"",h:0,photo:null}); update(x.id,y=>{ y.last=Date.now(); }); }},"Suladım"),
           sel,
-          el("button",{class:"linkbtn small",type:"button",onclick:()=>{ if(confirm(`${f.name} listenden çıkarılsın mı?`)) update(x.id,y=>{ y.gone=true; }); }},"Çıkar")));
+          el("button",{class:"btn ghost jbtn",type:"button","data-id":x.id,onclick:()=>openJournal(x)},"Günlük"),
+          el("button",{class:"linkbtn small",type:"button",onclick:()=>{ if(confirm(`${f.name} listenden çıkarılsın mı? Bu bitkinin günlüğü de silinir.`)){ jDelPlant(x.id); update(x.id,y=>{ y.gone=true; }); } }},"Çıkar")));
     })),
     el("div",{class:"row mytools"},
       el("button",{class:"btn ghost",type:"button",onclick:()=>downloadIcs(list)},"Takvimime ekle (.ics)"),
       "Notification" in window&&Notification.permission!=="granted"&&Notification.permission!=="denied"
         ?el("button",{class:"btn ghost",type:"button",onclick:async()=>{ await Notification.requestPermission(); notifyDue(true); renderMy(); }},"Hatırlatma bildirimine izin ver"):null),
+    el("p",{class:"muted",text:"Günlükteki notlar, ölçümler ve fotoğraflar yalnızca bu tarayıcıda saklanır; başka cihaza taşınmaz ve bize gönderilmez."}),
     el("p",{class:"muted",text:"Takvim dosyası, telefonunun takviminde her bitki için tekrarlayan bir sulama hatırlatması oluşturur; site kapalıyken de çalışır. Bildirim ise site açıldığında gösterilir."}));
+}
+/* --- bitki günlüğü: notlar, sulama geçmişi, boy ölçümü ve fotoğraflar; yalnızca bu tarayıcıda (IndexedDB) --- */
+const JDB="sera-gunluk", JSTORE="entries";
+let jdbP=null;
+function jdb(){
+  return jdbP??=new Promise((res,rej)=>{
+    if(!("indexedDB" in window)){ rej(new Error("no-idb")); return; }
+    const r=indexedDB.open(JDB,1);
+    r.onupgradeneeded=()=>{ const s=r.result.createObjectStore(JSTORE,{keyPath:"id",autoIncrement:true}); s.createIndex("plant","plant"); };
+    r.onsuccess=()=>res(r.result); r.onerror=()=>{ jdbP=null; rej(r.error); };
+  });
+}
+async function jTx(mode,fn){ const db=await jdb(); return new Promise((res,rej)=>{ const tx=db.transaction(JSTORE,mode); const out=fn(tx.objectStore(JSTORE)); tx.oncomplete=()=>res(out?.result??out); tx.onerror=()=>rej(tx.error); tx.onabort=()=>rej(tx.error); }); }
+async function jList(plant){ try{ const all=await jTx("readonly",s=>s.index("plant").getAll(plant)); return (all||[]).sort((a,b)=>b.t-a.t); }catch(e){ return null; } }
+async function jAdd(e){ try{ await jTx("readwrite",s=>s.add(e)); return true; }catch(err){ return false; } }
+async function jDel(id){ try{ await jTx("readwrite",s=>s.delete(id)); }catch(e){} }
+async function jDelPlant(plant){ try{ const keys=await jTx("readonly",s=>s.index("plant").getAllKeys(plant)); await jTx("readwrite",s=>{ for(const k of keys||[]) s.delete(k); }); }catch(e){} }
+async function jCounts(){ const out={}; try{ const all=await jTx("readonly",s=>s.getAll()); for(const e of all||[]) out[e.plant]=(out[e.plant]||0)+1; }catch(e){} return out; }
+
+const fmtCm=v=>`${Number(v).toLocaleString("tr-TR",{maximumFractionDigits:1})} cm`;
+const JKIND={water:"Sulandı",note:"Not",photo:"Fotoğraf",height:"Boy ölçümü"};
+let jUrls=[];
+function jRevoke(){ jUrls.forEach(u=>URL.revokeObjectURL(u)); jUrls=[]; }
+toolDlg?.addEventListener("close",jRevoke);
+function growthChart(rows){ // tek seri: boy (cm) zamana göre; lejant yok, başlık seriyi adlandırır
+  const pts=rows.filter(e=>e.h>0).sort((a,b)=>a.t-b.t); if(pts.length<2) return null;
+  const W=520,H=140,P={l:34,r:12,t:14,b:22}, t0=pts[0].t, t1=pts.at(-1).t, span=Math.max(1,t1-t0);
+  const max=Math.max(...pts.map(p=>p.h)), nice=Math.ceil(max/5)*5||5;
+  const x=t=>P.l+(t-t0)/span*(W-P.l-P.r), y=h=>P.t+(1-h/nice)*(H-P.t-P.b);
+  const g=sEl("svg",{viewBox:`0 0 ${W} ${H}`,class:"growth",role:"img","aria-label":`Boy: ${fmtCm(pts[0].h)} → ${fmtCm(pts.at(-1).h)}`});
+  for(const v of [0,nice/2,nice]) g.append(sEl("line",{x1:P.l,x2:W-P.r,y1:y(v),y2:y(v),class:v?"grid":"base"}),sEl("text",{x:P.l-6,y:y(v)+4,"text-anchor":"end",class:"tick"},`${Math.round(v)}`));
+  g.append(sEl("polyline",{points:pts.map(p=>`${x(p.t).toFixed(1)},${y(p.h).toFixed(1)}`).join(" "),class:"gline"}));
+  pts.forEach((p,i)=>{ const c=sEl("circle",{cx:x(p.t),cy:y(p.h),r:4.5,class:"gdot"},sEl("title",{},`${fmtDay(istDay(new Date(p.t)))}: ${fmtCm(p.h)}`)); g.append(c);
+    if(i===0||i===pts.length-1) g.append(sEl("text",{x:x(p.t),y:y(p.h)-10,"text-anchor":i?"end":"start",class:"glabel"},fmtCm(p.h))); });
+  g.append(sEl("text",{x:P.l,y:H-6,class:"tick"},fmtDay(istDay(new Date(t0)))),sEl("text",{x:W-P.r,y:H-6,"text-anchor":"end",class:"tick"},fmtDay(istDay(new Date(t1)))));
+  const diff=pts.at(-1).h-pts[0].h;
+  return el("figure",{class:"chart"},el("figcaption",null,el("span",{text:"Boy (cm)"}),el("span",{class:"muted",text:diff?`${diff>0?"+":"−"}${fmtCm(Math.abs(Math.round(diff*10)/10))}`:"değişmedi"})),g);
+}
+async function openJournal(x){
+  const f=BY_ID[x.id]; if(!f) return;
+  jRevoke();
+  const rows=await jList(f.id);
+  if(rows===null){ toolFrame(`${f.name} günlüğü`,el("p",{text:"Bu tarayıcı günlüğü saklayamıyor (gizli pencere ya da depolama kapalı olabilir)."})); return; }
+  const note=el("textarea",{id:"j-note",maxlength:"500",rows:"3",placeholder:"Yeni yaprak çıkardı, saksısını değiştirdim…"});
+  const hIn=el("input",{id:"j-h",type:"number",min:"0",max:"500",step:"0.5",inputmode:"decimal",placeholder:"cm"});
+  const file=el("input",{id:"j-photo",type:"file",accept:"image/jpeg,image/png,image/webp"});
+  const err=el("p",{class:"err","aria-live":"polite"});
+  const form=el("form",{class:"jform",onsubmit:async e=>{
+    e.preventDefault(); err.textContent="";
+    const text=clampML(note.value,500).trim(), h=hIn.value===""?0:Math.round(Number(hIn.value)*10)/10;
+    if(hIn.value!==""&&!(h>0&&h<=500)){ err.textContent="Boy 0 ile 500 cm arasında olmalı."; return; }
+    let photo=null;
+    if(file.files[0]){ if(file.files[0].size>15e6){ err.textContent="Fotoğraf 15 MB’den küçük olmalı."; return; }
+      try{ photo=await reencode(file.files[0],1280); }catch(_){ err.textContent="Fotoğraf okunamadı."; return; } }
+    if(!text&&!h&&!photo){ err.textContent="Bir not yaz, boy gir ya da fotoğraf seç."; return; }
+    const ok=await jAdd({plant:f.id,t:Date.now(),kind:photo?"photo":h&&!text?"height":"note",text,h,photo});
+    if(!ok){ err.textContent="Kaydedilemedi; tarayıcının depolama alanı dolu olabilir."; return; }
+    openJournal(x);
+  }},
+    el("div",{class:"field"},el("label",{for:"j-note",text:"Not"}),note),
+    el("div",{class:"two"},el("div",{class:"field"},el("label",{for:"j-h",text:"Boy (isteğe bağlı)"}),hIn),el("div",{class:"field"},el("label",{for:"j-photo",text:"Fotoğraf (isteğe bağlı)"}),file)),
+    el("button",{class:"btn",type:"submit"},"Günlüğe ekle"),err);
+  // son 90 günün sulama özeti
+  const waters=rows.filter(e=>e.kind==="water"&&e.t>Date.now()-90*DAY).map(e=>e.t).sort((a,b)=>a-b);
+  const gaps=waters.slice(1).map((t,i)=>(t-waters[i])/DAY), avg=gaps.length?Math.round(gaps.reduce((a,b)=>a+b,0)/gaps.length):null;
+  const summary=el("p",{class:"muted",text:waters.length?`Son 90 günde ${waters.length} kez sulandı${avg?`; ortalama ${avg} günde bir (hatırlatma ${x.every} günde bir)`:""}.`:"Henüz sulama kaydı yok. “Suladım”a her bastığında buraya yazılır."});
+  const fmtT=t=>new Intl.DateTimeFormat("tr-TR",{day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"}).format(t);
+  const list=rows.length?el("ol",{class:"jlist"},...rows.slice(0,200).map(e=>{
+    let img=null; if(e.photo instanceof Blob){ const u=URL.createObjectURL(e.photo); jUrls.push(u); img=el("img",{src:u,alt:`${f.name}, ${fmtT(e.t)}`,loading:"lazy"}); }
+    return el("li",{class:"j-"+(JKIND[e.kind]?e.kind:"note")},
+      el("div",{class:"jhead"},el("b",{text:JKIND[e.kind]||"Not"}),el("span",{class:"muted",text:fmtT(e.t)}),
+        el("button",{type:"button",class:"linkbtn small",onclick:async()=>{ if(confirm("Bu kayıt silinsin mi?")){ await jDel(e.id); openJournal(x); } }},"Sil")),
+      e.text?el("p",{text:clampML(e.text,500)}):null, e.h>0?el("p",{class:"jh",text:`Boy: ${fmtCm(e.h)}`}):null, img);
+  })):el("p",{class:"muted",text:"Günlük boş. İlk notunu ya da fotoğrafını ekle."});
+  toolFrame(`${f.name} günlüğü`,
+    el("p",{class:"muted",text:`Listene eklendi: ${new Intl.DateTimeFormat("tr-TR",{day:"numeric",month:"long",year:"numeric"}).format(x.added)} · Günlük yalnızca bu tarayıcıda saklanır.`}),
+    form, summary, growthChart(rows), el("h3",{text:"Kayıtlar"}), list);
 }
 /* .ics: her bitki için tekrarlayan, tüm gün süren etkinlik + sabah 9'da hatırlatma */
 function downloadIcs(list){

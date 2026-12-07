@@ -643,3 +643,25 @@ svg.bars .hit.on{fill:var(--ink);fill-opacity:.06}
 .cmp-sw .c{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line-2)}
 .myplant .btn+.btn{margin-left:0}
 @media (max-width:560px){.cmp{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}.cmp-l{grid-column:1/-1;padding-bottom:0;border-bottom:0}.cmp-n{grid-column:1/-1}.cmp > .cmp-l:first-child{display:none}}
+
+/* ---------- bitki günlüğü ---------- */
+.jform{display:grid;gap:4px;margin:6px 0 10px}
+.jform textarea{min-height:70px}
+.jform input[type=file]{padding:8px 10px}
+.jlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.jlist li{background:var(--soft-2);border-radius:var(--r-md);padding:10px 14px;border-left:4px solid var(--line-strong)}
+.jlist li.j-water{border-left-color:var(--c-views)}
+.jlist li.j-photo{border-left-color:var(--petal)}
+.jlist li.j-height{border-left-color:var(--c-wa)}
+.jhead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.jhead .linkbtn{margin-left:auto}
+.jlist p{margin:6px 0 0}
+.jlist .jh{font-weight:650}
+.jlist img{display:block;margin-top:8px;max-width:100%;max-height:320px;border-radius:12px;object-fit:cover}
+svg.growth{display:block;width:100%;height:auto;overflow:visible}
+svg.growth .grid{stroke:var(--line)} svg.growth .base{stroke:var(--line-strong)}
+svg.growth .tick{fill:var(--ink-2);font-size:11px}
+svg.growth .gline{fill:none;stroke:var(--c-views);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+svg.growth .gdot{fill:var(--c-views);stroke:var(--card);stroke-width:2}
+svg.growth .glabel{fill:var(--ink);font-size:12px;font-weight:650}
+.mylist .acts{flex-wrap:wrap}
