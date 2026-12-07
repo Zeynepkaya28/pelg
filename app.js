@@ -1559,7 +1559,7 @@ pmodal.addEventListener("close",()=>{ if(mStage) mStage.paused=true; });
 /* =========================================================
    9. ÇİÇEKÇİ PANELİ (Supabase oturumu)
    ========================================================= */
-let myShop=null, myProducts=[], busy=false, flash="", authMode="login", isAdmin=false, editId=null, reports=[], myStats={};
+let myShop=null, myProducts=[], busy=false, flash="", authMode="login", isAdmin=false, editId=null, reports=[], myStats={}, myDaily=[], statsPick="";
 function setFlash(m){ flash=m; }
 async function loadMine(){
   if(!sb||!uid()){ myShop=null; myProducts=[]; isAdmin=false; reports=[]; return; }
@@ -1576,7 +1576,9 @@ async function loadMine(){
   if(myProducts.length){
     const st=await sb.from("product_stats").select("product_id,views,wa_clicks").in("product_id",myProducts.map(x=>x.id));
     for(const r of st.data||[]) if(UUID_RE.test(r.product_id||"")) myStats[r.product_id]={views:Math.max(0,+r.views||0),wa:Math.max(0,+r.wa_clicks||0)};
-  }
+    const d=await sb.from("product_stats_daily").select("product_id,day,views,wa_clicks").in("product_id",myProducts.map(x=>x.id)).limit(5000);
+    myDaily=(d.data||[]).filter(r=>UUID_RE.test(r.product_id||"")&&/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(r.day||"")).map(r=>({id:r.product_id,day:r.day,v:Math.max(0,+r.views||0),w:Math.max(0,+r.wa_clicks||0)}));
+  } else myDaily=[];
   reports=[];
   if(isAdmin){
     const r=await sb.from("product_reports").select("id,reason,note,created_at,product:products(id,name,photos,shop:shops(name))").order("created_at",{ascending:false}).limit(100);
@@ -1721,6 +1723,70 @@ function authForm(box){
     el("p",{class:"muted"},authMode==="login"?"Hesabın yok mu? ":"Zaten hesabın var mı? ",
       el("button",{type:"button",class:"linkbtn",onclick:()=>{authMode=authMode==="login"?"signup":"login";renderPanel();}},authMode==="login"?"Hesap oluştur":"Giriş yap")));
   box.replaceChildren(form);
+}
+/* --- çiçekçi istatistikleri: son 30 gün, iki ayrı çubuk grafik (tek eksen kuralı: görüntülenme ve WhatsApp ayrı ölçekte) --- */
+const SVGNS="http://www.w3.org/2000/svg";
+function sEl(tag,attrs={},...kids){ const n=document.createElementNS(SVGNS,tag); for(const [k,v] of Object.entries(attrs)) if(v!=null) n.setAttribute(k,String(v)); n.append(...kids); return n; }
+const istDay=d=>new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Istanbul",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);
+const fmtDay=s=>new Intl.DateTimeFormat("tr-TR",{day:"numeric",month:"short",timeZone:"UTC"}).format(new Date(s+"T00:00:00Z"));
+const fmtN=n=>new Intl.NumberFormat("tr-TR").format(n);
+function statSeries(pick){
+  const today=Date.now(), days=[];
+  for(let i=59;i>=0;i--) days.push(istDay(new Date(today-i*86400000)));
+  const idx=Object.fromEntries(days.map((d,i)=>[d,i])), v=Array(60).fill(0), w=Array(60).fill(0);
+  for(const r of myDaily){ if(pick&&r.id!==pick) continue; const i=idx[r.day]; if(i==null) continue; v[i]+=r.v; w[i]+=r.w; }
+  return {days:days.slice(30),v:v.slice(30),w:w.slice(30),pv:v.slice(0,30).reduce((s,x)=>s+x,0),pw:w.slice(0,30).reduce((s,x)=>s+x,0)};
+}
+function statTile(label,now,prev,note){
+  let delta=null;
+  if(prev>0){ const p=Math.round((now-prev)/prev*100); delta=p===0?"önceki 30 günle aynı":`önceki 30 güne göre ${p>0?"+":"−"}%${Math.abs(p)}`; }
+  else if(now>0) delta="önceki 30 günde hiç yoktu";
+  return el("div",{class:"stile"},el("div",{class:"slabel",text:label}),el("div",{class:"sval",text:note??fmtN(now)}),delta?el("div",{class:"sdelta",text:delta}):null);
+}
+function barChart(title,unit,days,vals,cls){
+  const W=600,H=150,P={l:34,r:8,t:12,b:22}, n=vals.length, max=Math.max(1,...vals);
+  const nice=max<=4?max:Math.ceil(max/4)*4, iw=W-P.l-P.r, ih=H-P.t-P.b, step=iw/n, bw=Math.max(3,step*.62);
+  const y=v=>P.t+ih-(v/nice)*ih, total=vals.reduce((s,x)=>s+x,0);
+  const g=sEl("svg",{viewBox:`0 0 ${W} ${H}`,class:"bars "+cls,role:"img","aria-label":`${title}: son 30 günde toplam ${fmtN(total)}, en yüksek gün ${fmtN(max)}`});
+  for(const t of [0,nice/2,nice]){ const yy=y(t);
+    g.append(sEl("line",{x1:P.l,x2:W-P.r,y1:yy,y2:yy,class:t?"grid":"base"}),sEl("text",{x:P.l-6,y:yy+4,"text-anchor":"end",class:"tick"},fmtN(Math.round(t)))); }
+  const tip=el("div",{class:"ctip",hidden:true});
+  vals.forEach((v,i)=>{
+    const x=P.l+i*step+(step-bw)/2;
+    if(v>0){ const top=y(v), h=P.t+ih-top, r=Math.min(4,bw/2,h); // yalnızca üst köşeler yuvarlak, taban düz
+      g.append(sEl("path",{class:"bar",d:`M${x},${P.t+ih}V${top+r}Q${x},${top} ${x+r},${top}H${x+bw-r}Q${x+bw},${top} ${x+bw},${top+r}V${P.t+ih}Z`})); }
+    const hit=sEl("rect",{x:P.l+i*step,y:P.t,width:step,height:ih,class:"hit"});
+    hit.addEventListener("pointerenter",()=>{ tip.textContent=`${fmtDay(days[i])}: ${fmtN(v)} ${unit}`; tip.hidden=false;
+      const bx=(P.l+i*step+step/2)/W*100; tip.style.left=`${Math.min(88,Math.max(12,bx))}%`; hit.classList.add("on"); });
+    hit.addEventListener("pointerleave",()=>{ tip.hidden=true; hit.classList.remove("on"); });
+    g.append(hit);
+  });
+  [0,Math.floor(n/2),n-1].forEach(i=>g.append(sEl("text",{x:P.l+i*step+step/2,y:H-6,"text-anchor":i===0?"start":i===n-1?"end":"middle",class:"tick"},fmtDay(days[i]))));
+  return el("figure",{class:"chart"},el("figcaption",null,el("span",{text:title}),el("span",{class:"muted",text:`toplam ${fmtN(total)}`})),el("div",{class:"cwrap"},g,tip));
+}
+function statsCard(){
+  const s=statSeries(statsPick), tv=s.v.reduce((a,b)=>a+b,0), tw=s.w.reduce((a,b)=>a+b,0);
+  const pick=el("select",{id:"statpick","aria-label":"Ürün seç",onchange:e=>{ statsPick=UUID_RE.test(e.target.value)?e.target.value:""; renderPanel(); }},
+    el("option",{value:""},"Tüm ürünler"),...myProducts.map(p=>el("option",{value:p.id,selected:p.id===statsPick},p.name)));
+  const head=el("div",{class:"stats-head"},el("h3",{text:"Son 30 gün"}),pick);
+  if(!tv&&!tw&&!s.pv&&!s.pw) return el("section",{class:"card statscard"},head,el("p",{class:"muted",text:"Henüz görüntülenme yok. Ürünlerin vitrinde açıldıkça ve WhatsApp’tan yazıldıkça burada günlük grafik oluşur."}));
+  // en çok bakılan ürünler (30 gün)
+  const since=s.days[0], top={};
+  for(const r of myDaily) if(r.day>=since){ top[r.id]??={v:0,w:0}; top[r.id].v+=r.v; top[r.id].w+=r.w; }
+  const ranked=myProducts.filter(p=>top[p.id]?.v).sort((a,b)=>top[b.id].v-top[a.id].v).slice(0,5);
+  return el("section",{class:"card statscard","aria-labelledby":"h-stats"},
+    el("div",{class:"stats-head"},el("h3",{id:"h-stats",text:"Son 30 gün"}),pick),
+    el("div",{class:"stiles"},
+      statTile("Görüntülenme",tv,s.pv),
+      statTile("WhatsApp tıklaması",tw,s.pw),
+      statTile("Yazışmaya dönüşme",0,0,tv?`%${(tw/tv*100).toLocaleString("tr-TR",{maximumFractionDigits:1})}`:"—")),
+    barChart("Günlük görüntülenme","görüntülenme",s.days,s.v,"c-views"),
+    barChart("Günlük WhatsApp tıklaması","tıklama",s.days,s.w,"c-wa"),
+    !statsPick&&ranked.length?el("div",{class:"toplist"},el("h4",{text:"En çok bakılanlar"}),el("ol",null,...ranked.map(p=>el("li",null,el("span",{text:p.name}),el("span",{class:"muted",text:`${fmtN(top[p.id].v)} görüntülenme · ${fmtN(top[p.id].w)} WhatsApp`}))))):null,
+    el("details",{class:"stable"},el("summary",{text:"Tablo olarak gör"}),
+      el("table",null,el("thead",null,el("tr",null,el("th",{text:"Gün"}),el("th",{text:"Görüntülenme"}),el("th",{text:"WhatsApp"}))),
+        el("tbody",null,...s.days.map((d,i)=>[d,i]).reverse().filter(([,i])=>s.v[i]||s.w[i]).map(([d,i])=>el("tr",null,el("td",{text:fmtDay(d)}),el("td",{text:fmtN(s.v[i])}),el("td",{text:fmtN(s.w[i])})))))),
+    el("p",{class:"muted small",text:"Sayılar kişisel veri içermez: yalnızca ürün, olay türü ve zaman tutulur. Günler İstanbul saatine göredir."}));
 }
 function renderPanel(){
   const box=document.getElementById("panelbox");
@@ -1893,7 +1959,7 @@ function renderPanel(){
     right.append(prodForm,el("h3",{style:"margin-top:30px",text:`Vitrindeki ürünlerin (${myProducts.length})`}),myProducts.length?mine:el("p",{class:"muted",text:"Henüz ürün yok."}));
   }
   const fl=flash; flash="";
-  box.replaceChildren(fl?el("p",{class:"ok",role:"status",style:"font-size:1.05rem;margin:0 0 16px",text:fl}):"",el("div",{class:"panel"},shopForm,right),isAdmin?reportsCard():"",isAdmin?meaningsCard():"");
+  box.replaceChildren(fl?el("p",{class:"ok",role:"status",style:"font-size:1.05rem;margin:0 0 16px",text:fl}):"",el("div",{class:"panel"},shopForm,right),myShop&&myProducts.length?statsCard():"",isAdmin?reportsCard():"",isAdmin?meaningsCard():"");
 }
 // Görseli yeniden kodla: boyutu küçült, EXIF/konum ve gömülü veriyi at
 async function reencode(file){

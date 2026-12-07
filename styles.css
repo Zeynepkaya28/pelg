@@ -584,3 +584,38 @@ dialog.tooldlg{width:min(720px,94vw)}
 .favnote .linkbtn{color:var(--ink);text-decoration:underline}
 .favnote .close{all:unset;cursor:pointer;font-size:1.4rem;line-height:1;padding:0 4px}
 @media (prefers-reduced-motion:reduce){.favbtn:hover{transform:none}}
+
+/* ---------- çiçekçi istatistikleri ---------- */
+:root{--c-views:#2F78B5;--c-wa:#B9771A}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--c-views:#5E9FD8;--c-wa:#C98A24}}
+:root[data-theme=dark]{--c-views:#5E9FD8;--c-wa:#C98A24}
+.statscard{margin-top:28px}
+.stats-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.stats-head h3{margin:0}
+.stats-head select{padding:8px 12px;border-radius:var(--r-sm);border:1.5px solid var(--line-strong);background:var(--field);max-width:260px}
+.stiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:16px 0 8px}
+.stile{background:var(--soft-2);border-radius:var(--r-md);padding:12px 14px}
+.slabel{font-size:.85rem;color:var(--ink-2)}
+.sval{font-size:1.9rem;font-weight:760;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.15}
+.sdelta{font-size:.8rem;color:var(--ink-2)}
+.chart{margin:18px 0 0}
+.chart figcaption{display:flex;justify-content:space-between;gap:10px;font-weight:650;font-size:.95rem;margin-bottom:4px}
+.chart figcaption .muted{font-weight:500}
+.cwrap{position:relative}
+svg.bars{display:block;width:100%;height:auto;overflow:visible}
+svg.bars .grid{stroke:var(--line);stroke-width:1}
+svg.bars .base{stroke:var(--line-strong);stroke-width:1}
+svg.bars .tick{fill:var(--ink-2);font-size:11px;font-variant-numeric:tabular-nums}
+svg.bars.c-views .bar{fill:var(--c-views)}
+svg.bars.c-wa .bar{fill:var(--c-wa)}
+svg.bars .hit{fill:transparent;cursor:default}
+svg.bars .hit.on{fill:var(--ink);fill-opacity:.06}
+.ctip{position:absolute;top:-6px;transform:translate(-50%,-100%);background:var(--ink);color:var(--paper);font-size:.8rem;font-weight:600;padding:4px 10px;border-radius:8px;white-space:nowrap;pointer-events:none}
+.ctip[hidden]{display:none}
+.toplist h4{margin:20px 0 6px}
+.toplist ol{margin:0;padding-left:20px;display:grid;gap:4px}
+.toplist li span+span{margin-left:8px;font-size:.88rem}
+.stable{margin-top:16px}
+.stable summary{cursor:pointer;font-weight:600}
+.stable table{border-collapse:collapse;margin-top:8px;font-variant-numeric:tabular-nums;font-size:.92rem}
+.stable th,.stable td{text-align:left;padding:4px 18px 4px 0;border-bottom:1px solid var(--line)}
