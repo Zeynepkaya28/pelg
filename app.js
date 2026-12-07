@@ -670,11 +670,11 @@ document.querySelectorAll("#stage .views .chip").forEach(b=>b.addEventListener("
 }));
 
 const ICON={
-  sun:on=>`<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4.2" fill="${on?"#E9AE35":"none"}" stroke="#1D3A2A" stroke-width="1.4"/><g stroke="#1D3A2A" stroke-width="1.4" stroke-linecap="round"><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6 16 16M4 16l1.4-1.4M14.6 5.4 16 4"/></g></svg>`,
-  drop:on=>`<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5C7 7 5 9.6 5 12.4a5 5 0 0 0 10 0C15 9.6 13 7 10 2.5Z" fill="${on?"#6C9BD2":"none"}" stroke="#1D3A2A" stroke-width="1.4"/></svg>`,
+  sun:on=>`<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4.2" fill="${on?"#E9AE35":"none"}" stroke="currentColor" stroke-width="1.4"/><g stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6 16 16M4 16l1.4-1.4M14.6 5.4 16 4"/></g></svg>`,
+  drop:on=>`<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5C7 7 5 9.6 5 12.4a5 5 0 0 0 10 0C15 9.6 13 7 10 2.5Z" fill="${on?"#6C9BD2":"none"}" stroke="currentColor" stroke-width="1.4"/></svg>`,
   yes:`<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18V9" stroke="#2E6B3F" stroke-width="1.8" stroke-linecap="round"/><path d="M10 10C10 6 7 3.5 3 3.5c0 4 3 6.5 7 6.5Z" fill="#6E9A5B"/><path d="M10 8c0-3.4 2.4-5.8 6.4-5.8 0 3.4-2.4 5.8-6.4 5.8Z" fill="#8DB574"/></svg>`,
   no:`<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="#F3D9DE"/><path d="m6.8 6.8 6.4 6.4M13.2 6.8l-6.4 6.4" stroke="#9B2C3D" stroke-width="1.8" stroke-linecap="round"/></svg>`,
-  warn:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z" fill="#E9AE35" stroke="#1D3A2A" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 10v4.5" stroke="#1D3A2A" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.1" fill="#1D3A2A"/></svg>`,
+  warn:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z" fill="#E9AE35" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 10v4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg>`,
   paw:`<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#2E6B3F"><ellipse cx="12" cy="15.5" rx="4.6" ry="3.8"/><circle cx="6" cy="10" r="2"/><circle cx="18" cy="10" r="2"/><circle cx="9.3" cy="6.3" r="2"/><circle cx="14.7" cy="6.3" r="2"/></g></svg>`
 };
 function gauge(kind,n){ const w=el("span",{class:"g","aria-label":`3 üzerinden ${n}`}); for(let i=1;i<=3;i++) w.append(svg(ICON[kind](i<=n))); return w; }
@@ -751,9 +751,9 @@ function showFlower(f,colorIdx=0,{scroll=false,history:hist="push"}={}){
 }
 const CARE_ICON={
   soil:`<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 12h16v5H2z" fill="#B88B5A"/><path d="M10 12V5" stroke="#2E6B3F" stroke-width="1.6" stroke-linecap="round"/><path d="M10 7c0-2.5-2-4-4.5-4 0 2.5 2 4 4.5 4Z" fill="#6E9A5B"/></svg>`,
-  temp:`<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3.5a2 2 0 0 1 4 0v8.2a4 4 0 1 1-4 0Z" fill="none" stroke="#1D3A2A" stroke-width="1.4"/><circle cx="10" cy="14.5" r="2" fill="#D46F8C"/><path d="M10 13V7" stroke="#D46F8C" stroke-width="1.6" stroke-linecap="round"/></svg>`,
-  hum:`<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3c-2 3-3 4.6-3 6.2a3 3 0 0 0 6 0C9 7.6 8 6 6 3Zm8 4c-2 3-3 4.6-3 6.2a3 3 0 0 0 6 0C17 11.6 16 10 14 7Z" fill="#9CC0E3" stroke="#1D3A2A" stroke-width="1.1"/></svg>`,
-  feed:`<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8h10l-1 9H6Z" fill="#E9AE35" stroke="#1D3A2A" stroke-width="1.2" stroke-linejoin="round"/><path d="M7 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="#1D3A2A" stroke-width="1.2"/></svg>`
+  temp:`<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3.5a2 2 0 0 1 4 0v8.2a4 4 0 1 1-4 0Z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="10" cy="14.5" r="2" fill="#D46F8C"/><path d="M10 13V7" stroke="#D46F8C" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+  hum:`<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3c-2 3-3 4.6-3 6.2a3 3 0 0 0 6 0C9 7.6 8 6 6 3Zm8 4c-2 3-3 4.6-3 6.2a3 3 0 0 0 6 0C17 11.6 16 10 14 7Z" fill="#9CC0E3" stroke="currentColor" stroke-width="1.1"/></svg>`,
+  feed:`<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8h10l-1 9H6Z" fill="#E9AE35" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M7 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>`
 };
 /* sağlık ve kullanım: el yazımı notlar (16 bitki) — Vikipedi bölümleri loadInfo ile altına eklenir */
 const LEVEL_TEXT={"güçlü":"Bilimsel kanıt: güçlü","sınırlı":"Bilimsel kanıt: sınırlı","yok":"Bilimsel kanıt: yok"};
@@ -857,7 +857,7 @@ function renderMeaning(){
   const m=document.getElementById("meaning"); if(!m||!current) return;
   const c=current.colors[currentColor];
   m.replaceChildren(el("b",{text:`${c.n} ${current.name.toLocaleLowerCase("tr")}`})," — ",c.m+".");
-  m.style.background=`color-mix(in srgb, ${safeHex(c.hex)} 22%, #F4F7F2)`;
+  m.style.background=`color-mix(in srgb, ${safeHex(c.hex)} 22%, var(--paper))`;
   renderRelated();
 }
 /* aynı renk ailesinden başka çiçekler: "Pembe" seçiliyse pembe lale, pembe karanfil… */

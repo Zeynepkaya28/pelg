@@ -1,12 +1,12 @@
 // Sera Defteri — service worker: çevrimdışı rehber ve hızlı açılış.
 // Yalnızca kendi alan adımızdaki dosyalar ve CDN'deki iki kütüphane önbelleğe alınır; Supabase ve kişisel veri asla.
-const VERSION = "v2";
+const VERSION = "v3";
 const SHELL = `shell-${VERSION}`, DATA = `data-${VERSION}`;
 const CDN = [
   "https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js",
   "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js",
 ];
-const PRECACHE = ["/", "/app.js", "/styles.css", "/favicon.svg", "/manifest.webmanifest", "/gizlilik", "/kosullar"];
+const PRECACHE = ["/", "/app.js", "/theme.js", "/styles.css", "/favicon.svg", "/manifest.webmanifest", "/gizlilik", "/kosullar"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil((async () => {
