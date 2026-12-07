@@ -210,3 +210,42 @@ test("bildirim metni", () => {
   assert.deepEqual(reminderText(["Gül"]), { title: "Gül su istiyor", body: "Bugün sulanacak: Gül." });
   assert.equal(reminderText(["Lale", "Gül", "Orkide", "Zambak"]).body, "Gül, Lale, Orkide ve 1 bitki daha bugün sulanmalı.");
 });
+
+/* ---------------- yapılandırılmış veri (schema.org JSON-LD) ---------------- */
+const { readFileSync } = await import("node:fs");
+const ldBlocks = (html) => [...html.matchAll(/<script type="application\/ld\+json">([^<]*)<\/script>/g)].map((m) => JSON.parse(m[1]));
+
+test("JSON-LD: ana sayfada WebSite, geçerli JSON", () => {
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const ld = ldBlocks(html);
+  assert.equal(ld.length, 1);
+  assert.equal(ld[0]["@type"], "WebSite");
+  assert.equal(ld[0].url, "https://pelg.vercel.app/");
+});
+
+test("JSON-LD: bitki sayfasında Article + BreadcrumbList, ana sayfanınki kalkar, </script> kaçışı", async () => {
+  const { renderHead, plantLd, ldJson } = await import("../api/page.js");
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const p = { name: "Orkide", latin: "Phalaenopsis spp." };
+  const url = "https://pelg.vercel.app/bitki/orkide";
+  const ld = plantLd(p, { headline: "Orkide bakımı ve renklerin anlamı", desc: "a </script><b>", url, origin: "https://pelg.vercel.app", image: { src: "https://img.example/a.jpg" } });
+  const out = renderHead(html, { title: "t", desc: "d", url, image: null, ld });
+  const blocks = ldBlocks(out);
+  assert.deepEqual(blocks.map((b) => b["@type"]), ["Article", "BreadcrumbList"]);
+  assert.equal(blocks[0].about.alternateName, "Phalaenopsis spp.");
+  assert.equal(blocks[0].description, "a </script><b>"); // içerik korunur…
+  assert.ok(!out.includes("a </script><b>"));            // …ama HTML'i bozmaz
+  assert.deepEqual(blocks[0].image, ["https://img.example/a.jpg"]);
+  assert.equal(blocks[1].itemListElement[1].item, url);
+  assert.ok(!ldJson({ x: " " }).includes(" "));
+});
+
+test("/api/page: gerçek bitki sayfası yapılandırılmış veri içerir", async () => {
+  const { GET } = await import("../api/page.js");
+  const r = await GET(new Request("https://pelg.vercel.app/api/page?id=lale", { headers: { host: "pelg.vercel.app" } }));
+  assert.equal(r.status, 200);
+  const ld = ldBlocks(await r.text());
+  assert.equal(ld[0]["@type"], "Article");
+  assert.equal(ld[0].about.name, "Lale");
+  assert.equal(ld[0].url, "https://pelg.vercel.app/bitki/lale");
+});
