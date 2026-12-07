@@ -1290,6 +1290,96 @@ async function openShop(id,{push=true}={}){
   if(push) history.pushState(null,"",`/dukkan/${id}`);
   route();
 }
+/* --- yakınımdaki çiçekçiler: konumu olan dükkânlar haritada ve mesafeye göre listede ---
+   Ziyaretçinin konumu yalnızca bu tarayıcıda mesafe hesabı için kullanılır; hiçbir yere gönderilmez, saklanmaz. */
+const LEAFLET_JS="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js", LEAFLET_JS_SRI="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH";
+const LEAFLET_CSS="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css", LEAFLET_CSS_SRI="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H";
+let leafletP=null, nearShops=null, nearMe=null, nearMap=null, nearLayer=null, nearOpenOnly=false;
+function loadLeaflet(){
+  return leafletP??=new Promise(res=>{
+    if(window.L){ res(true); return; }
+    const css=el("link",{rel:"stylesheet",href:LEAFLET_CSS,integrity:LEAFLET_CSS_SRI,crossorigin:"anonymous"});
+    const s=document.createElement("script"); s.src=LEAFLET_JS; s.integrity=LEAFLET_JS_SRI; s.crossOrigin="anonymous";
+    s.onload=()=>res(!!window.L); s.onerror=()=>{ leafletP=null; res(false); };
+    document.head.append(css,s);
+  });
+}
+const kmBetween=(a,b)=>{ const R=6371, r=x=>x*Math.PI/180, dLa=r(b.lat-a.lat), dLo=r(b.lon-a.lon);
+  const h=Math.sin(dLa/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dLo/2)**2; return 2*R*Math.asin(Math.sqrt(h)); };
+const fmtKm=k=>k<1?`${Math.round(k*1000/50)*50} m`:`${k<10?k.toFixed(1).replace(".",","):Math.round(k)} km`;
+async function loadNearShops(){
+  if(nearShops||!sb) return;
+  const {data,error}=await sb.from("shops").select(SHOP_COLS).not("lat","is",null).limit(500);
+  nearShops=error?[]:(data||[]).filter(s=>UUID_RE.test(s.id||"")).map(cleanShop).filter(s=>s.lat!=null);
+}
+function nearbyList(){
+  let list=(nearShops||[]).map(s=>({s,st:openNow(s.hours),km:nearMe?kmBetween(nearMe,s):null,n:PRODUCTS.filter(p=>p.shop.id===s.id&&p.stock>0).length}));
+  if(nearOpenOnly) list=list.filter(x=>x.st?.open);
+  return list.sort((a,b)=>a.km!=null?a.km-b.km:((b.st?.open?1:0)-(a.st?.open?1:0))||a.s.name.localeCompare(b.s.name,"tr"));
+}
+function renderNearby(){
+  const box=document.getElementById("nearby");
+  if(box.hidden) return;
+  const head=el("div",{class:"nearby-head"},el("h2",{id:"h-nearby",text:"Yakınımdaki çiçekçiler"}),
+    el("div",{class:"row"},
+      el("button",{class:"btn small",type:"button",onclick:locateMe},nearMe?"Konumumu yenile":"Konumumu kullan"),
+      el("label",{class:"chip check"},el("input",{type:"checkbox",checked:nearOpenOnly,onchange:e=>{ nearOpenOnly=e.target.checked; renderNearby(); }})," Yalnızca şu an açık olanlar")));
+  const note=el("p",{class:"muted small",id:"nearnote","aria-live":"polite",text:nearMe?"Çiçekçiler sana olan uzaklığa göre sıralandı. Konumun yalnızca bu tarayıcıda kullanılır, hiçbir yere gönderilmez.":"Konumunu paylaşırsan en yakın çiçekçiler üstte çıkar. Konumun yalnızca bu tarayıcıda kullanılır, hiçbir yere gönderilmez."});
+  if(nearShops===null){ box.replaceChildren(head,el("p",{class:"muted",text:"Çiçekçiler yükleniyor…"})); return; }
+  const list=nearbyList();
+  const mapBox=el("div",{class:"nearmap",role:"region","aria-label":"Çiçekçiler haritası"});
+  const items=list.length?el("ol",{class:"nearlist"},...list.map(({s,st,km,n})=>{
+    const wa=waLink(s.phone,waShopMsg(s));
+    return el("li",null,
+      el("div",{class:"nm"},el("a",{href:`/dukkan/${s.id}`,onclick:e=>{ e.preventDefault(); openShop(s.id); }},s.name),km!=null?el("span",{class:"km",text:fmtKm(km)}):null),
+      el("div",{class:"muted small",text:[s.address||s.city,n?`${n} ürün vitrinde`:""].filter(Boolean).join(" · ")}),
+      st?el("span",{class:"openbadge "+(st.open?"on":"off"),text:st.open?`Açık · kapanış ${st.until}`:`Kapalı${st.next?" · açılış "+st.next:""}`}):null,
+      el("div",{class:"row"},
+        el("a",{class:"linkbtn",href:`https://www.openstreetmap.org/directions?${nearMe?`from=${nearMe.lat.toFixed(5)},${nearMe.lon.toFixed(5)}&`:""}to=${s.lat.toFixed(6)},${s.lon.toFixed(6)}`,target:"_blank",rel:"noopener noreferrer"},"Yol tarifi"),
+        wa?el("a",{class:"linkbtn",href:wa,target:"_blank",rel:"noopener noreferrer"},"WhatsApp"):null));
+  })):el("div",{class:"empty"},el("h3",{text:nearOpenOnly?"Şu an açık çiçekçi yok":"Haritada henüz çiçekçi yok"}),el("p",{text:nearOpenOnly?"Filtreyi kaldırıp yarın açılacakları görebilirsin.":"Çiçekçiler panelden adreslerini ekledikçe burada görünecek."}));
+  box.replaceChildren(head,note,el("div",{class:"nearby-body"},mapBox,items));
+  drawNearMap(mapBox,list);
+}
+async function drawNearMap(mapBox,list){
+  if(!list.length&&!nearMe){ mapBox.hidden=true; return; }
+  if(!await loadLeaflet()){ mapBox.replaceChildren(el("p",{class:"muted",text:"Harita yüklenemedi; liste aşağıda."})); return; }
+  if(!mapBox.isConnected) return;
+  if(nearMap){ nearMap.remove(); nearMap=null; }
+  nearMap=L.map(mapBox,{scrollWheelZoom:false,attributionControl:true});
+  // OSM karo kullanım kuralı geçerli bir Referer ister; sayfanın genel no-referrer ayarı yalnızca karolar için gevşetilir
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,referrerPolicy:"strict-origin-when-cross-origin",
+    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>'}).addTo(nearMap);
+  nearLayer=L.featureGroup().addTo(nearMap);
+  for(const {s,st,km} of list){
+    const pop=el("div",{class:"nearpop"},el("strong",{text:s.name}),el("div",{text:[km!=null?fmtKm(km):"",st?(st.open?"Şu an açık":"Şu an kapalı"):""].filter(Boolean).join(" · ")}),
+      el("a",{href:`/dukkan/${s.id}`,onclick:e=>{ e.preventDefault(); openShop(s.id); }},"Dükkânı gör"));
+    L.circleMarker([s.lat,s.lon],{radius:9,weight:2,color:"#1D3A2A",fillColor:st?.open?"#6E9A5B":st?"#C9CFC9":"#D46F8C",fillOpacity:.95}).bindPopup(pop).addTo(nearLayer); // içerik DOM düğümü: innerHTML yok
+  }
+  if(nearMe) L.circleMarker([nearMe.lat,nearMe.lon],{radius:7,weight:3,color:"#fff",fillColor:"#2F6FD6",fillOpacity:1}).bindTooltip("Sen buradasın").addTo(nearLayer);
+  const b=nearLayer.getBounds();
+  if(nearMe&&list.length){ // kendi konumun + 25 km içindeki en yakın 5 çiçekçi (hiçbiri yoksa en yakını)
+    const close=list.filter(x=>x.km<=25).slice(0,5);
+    nearMap.fitBounds(L.latLngBounds([[nearMe.lat,nearMe.lon],...(close.length?close:list.slice(0,1)).map(x=>[x.s.lat,x.s.lon])]),{padding:[30,30],maxZoom:15});
+  } else if(b.isValid()) nearMap.fitBounds(b,{padding:[30,30],maxZoom:14}); else nearMap.setView([39,35],5);
+}
+function locateMe(){
+  const note=document.getElementById("nearnote");
+  if(!navigator.geolocation){ note.textContent="Tarayıcın konum paylaşmayı desteklemiyor."; return; }
+  note.textContent="Konum alınıyor…";
+  navigator.geolocation.getCurrentPosition(p=>{
+    nearMe={lat:p.coords.latitude,lon:p.coords.longitude}; renderNearby();
+  },err=>{
+    note.textContent=err.code===1?"Konum izni verilmedi. Liste açık olanlara ve ada göre sıralı.":"Konum alınamadı, biraz sonra tekrar dene.";
+  },{enableHighAccuracy:false,timeout:10000,maximumAge:300000});
+}
+document.getElementById("nearbybtn").addEventListener("click",async e=>{
+  const box=document.getElementById("nearby"), open=box.hidden;
+  box.hidden=!open; e.currentTarget.setAttribute("aria-expanded",String(open)); e.currentTarget.setAttribute("aria-pressed",String(open));
+  if(!open){ if(nearMap){ nearMap.remove(); nearMap=null; } return; }
+  renderNearby(); await loadNearShops(); renderNearby();
+});
+
 function renderMarket(){
   const grid=document.getElementById("mgrid"), status=document.getElementById("mstatus");
   renderShopHead();

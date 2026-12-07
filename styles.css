@@ -517,3 +517,23 @@ dialog.tooldlg{width:min(720px,94vw)}
 .pc-meta svg{width:16px;height:16px}
 @media (max-width:560px){ .pgrid{grid-template-columns:1fr 1fr;gap:10px} .pc-body b{font-size:1rem} .browse-filters{gap:10px} }
 @media (max-width:560px){ .colls{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin-right:-16px;scrollbar-width:thin} .colls .chip{flex:none} }
+
+/* ---------- yakınımdaki çiçekçiler ---------- */
+.nearby{margin:6px 0 26px;padding:18px;border-radius:var(--r-md);background:var(--glass)}
+.nearby[hidden]{display:none}
+.nearby-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.nearby-head h2{margin:0;font-size:1.3rem}
+.nearby-body{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;margin-top:10px}
+.nearmap{min-height:380px;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--line);background:#E6ECE7}
+.nearmap[hidden]{display:none}
+.nearlist{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-height:420px;overflow:auto}
+.nearlist li{display:grid;gap:4px;background:var(--paper);padding:12px 14px;border-radius:var(--r-md)}
+.nearlist .nm{display:flex;justify-content:space-between;gap:10px;font-weight:650}
+.nearlist .nm a{color:var(--ink)}
+.nearlist .km{font-variant-numeric:tabular-nums;color:var(--ink-2);font-weight:600;white-space:nowrap}
+.nearlist .openbadge{font-size:.78rem;padding:2px 10px}
+.nearlist .row{gap:14px}
+.nearpop{display:grid;gap:4px;font:inherit}
+.nearpop a{color:var(--ink);font-weight:600}
+#nearbybtn[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+@media (max-width:760px){.nearby-body{grid-template-columns:1fr}.nearmap{min-height:300px}.nearlist{max-height:none}}
