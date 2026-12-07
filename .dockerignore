@@ -11,3 +11,7 @@ PROMPT.md
 README.md
 Dockerfile
 docker-compose.yml
+e2e
+playwright.config.mjs
+playwright-report
+test-results
