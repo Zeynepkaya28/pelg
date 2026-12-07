@@ -1238,13 +1238,46 @@ async function loadMarket(){
   if(!sb){ marketState="error"; renderMarket(); return; }
   const {data,error}=await sb.from("products").select("id,name,cat,species,color,price,stock,description,photos,created_at,shop:shops("+SHOP_COLS+")").order("created_at",{ascending:false}).limit(500);
   if(error){ marketState="error"; renderMarket(); return; }
-  PRODUCTS=(data||[]).map(cleanProduct).filter(Boolean); marketState="ok";
+  PRODUCTS=(data||[]).map(cleanProduct).filter(Boolean); marketState="ok"; checkFavStock();
   mTrie=new Trie();
   for(const p of PRODUCTS){ const f=BY_ID[p.species]; [p.name,p.cat,p.color,p.shop.name,p.shop.city,f?.name,...(f?.aliases||[]),p.color+" "+(f?.name||"")].forEach(t=>t&&mTrie.insert(t,p.id)); }
   const cities=[...new Set(PRODUCTS.map(p=>p.shop.city).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"tr"));
   const fc=document.getElementById("fcity"), keep=fc.value;
   fc.replaceChildren(el("option",{value:""},"Tüm şehirler"),...cities.map(c=>el("option",{value:c},c))); fc.value=cities.includes(keep)?keep:"";
   renderMarket();
+}
+/* --- favoriler: yalnızca bu tarayıcıda; ürün kimliği -> son görülen stok (yeniden stoğa girince haber vermek için) --- */
+const FAV_KEY="sera.favs";
+let favs=(()=>{ try{ const o=JSON.parse(localStorage.getItem(FAV_KEY)||"{}"); const r={};
+  if(o&&typeof o==="object") for(const [k,v] of Object.entries(o)) if(UUID_RE.test(k)) r[k]={stock:Math.max(0,Math.floor(+v?.stock||0))};
+  return r; }catch(e){ return {}; } })();
+const isFav=id=>Object.prototype.hasOwnProperty.call(favs,id);
+function saveFavs(){ try{ localStorage.setItem(FAV_KEY,JSON.stringify(favs)); }catch(e){} paintFavCount(); }
+function paintFavCount(){ const n=Object.keys(favs).length, c=document.getElementById("favcount"); if(c) c.textContent=n?`(${n})`:""; }
+function toggleFav(p){
+  if(isFav(p.id)) delete favs[p.id]; else favs[p.id]={stock:p.stock};
+  saveFavs();
+  document.querySelectorAll(`.favbtn[data-id="${p.id}"]`).forEach(b=>paintFavBtn(b,p));
+  if(document.getElementById("ffav").checked) renderMarket();
+}
+function paintFavBtn(b,p){ const on=isFav(p.id); b.setAttribute("aria-pressed",String(on)); b.setAttribute("aria-label",on?`${p.name} favorilerden çıkar`:`${p.name} favorilere ekle`); b.title=on?"Favorilerden çıkar":"Favorilere ekle"; }
+function favBtn(p,cls="favbtn"){
+  const b=el("button",{type:"button",class:cls,"data-id":p.id,onclick:e=>{ e.stopPropagation(); toggleFav(p); }},
+    svg(`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.8 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.4 0 5.6 3.3 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`));
+  paintFavBtn(b,p); return b;
+}
+// vitrin yüklenince: tükenmişken favorilenen ürün yeniden stoktaysa bildir; silinen ürünleri listeden at
+function checkFavStock(){
+  const byId=Object.fromEntries(PRODUCTS.map(p=>[p.id,p]));
+  const back=PRODUCTS.filter(p=>isFav(p.id)&&favs[p.id].stock===0&&p.stock>0);
+  for(const id of Object.keys(favs)){ if(byId[id]) favs[id].stock=byId[id].stock; else delete favs[id]; }
+  saveFavs();
+  const box=document.getElementById("favnote");
+  if(!back.length){ box.replaceChildren(); return; }
+  box.replaceChildren(el("div",{class:"favnote"},
+    el("p",null,el("strong",{text:back.length===1?"Favorindeki ürün yeniden stokta: ":`Favorilerindeki ${back.length} ürün yeniden stokta: `}),
+      ...back.slice(0,5).flatMap((p,i)=>[i?", ":"",el("button",{type:"button",class:"linkbtn",onclick:()=>openProduct(p)},`${p.name} (${p.shop.name})`)])),
+    el("button",{type:"button",class:"close","aria-label":"Bildirimi kapat",onclick:()=>box.replaceChildren()},"×")));
 }
 let shopFilter=null, shopInfo=null; // /dukkan/:id sayfasındayken o çiçekçinin kimliği
 function filteredProducts(){
@@ -1254,6 +1287,7 @@ function filteredProducts(){
   const cat=document.getElementById("fcat").value, city=document.getElementById("fcity").value, sort=document.getElementById("fsort").value;
   if(cat) list=list.filter(p=>p.cat===cat); if(city) list=list.filter(p=>p.shop.city===city);
   if(document.getElementById("fstock").checked) list=list.filter(p=>p.stock>0);
+  if(document.getElementById("ffav").checked) list=list.filter(p=>isFav(p.id));
   if(petMode) list=list.filter(p=>isPetSafe(BY_ID[p.species])); // türü bilinmeyen ürünler de gizlenir
   const by=sort==="cheap"?(a,b)=>a.price-b.price:sort==="dear"?(a,b)=>b.price-a.price:(a,b)=>b.created-a.created;
   // tükenenler her zaman sona
@@ -1389,10 +1423,11 @@ function renderMarket(){
   status.textContent = PRODUCTS.length ? `${list.length} ürün` : "";
   if(shopFilter&&!list.length&&!mQuery.trim()){ grid.replaceChildren(el("div",{class:"empty"},el("h3",{text:"Bu çiçekçinin vitrinde ürünü yok"}),el("p",{text:"Daha sonra tekrar bak ya da diğer çiçekçilere göz at."}))); return; }
   if(!PRODUCTS.length){ grid.replaceChildren(el("div",{class:"empty"},el("h3",{text:"Vitrin henüz boş"}),el("p",{text:"İlk ürünü sen ekle: Çiçekçi paneline geç, hesabını aç, dükkânını tanıt ve elindeki çiçekleri listele."}),el("a",{class:"btn",href:"#panel",style:"display:inline-block;text-decoration:none"},"Çiçekçi paneline geç"))); return; }
+  if(!list.length&&document.getElementById("ffav").checked&&!Object.keys(favs).length){ grid.replaceChildren(el("div",{class:"empty"},el("h3",{text:"Henüz favorin yok"}),el("p",{text:"Beğendiğin ürünün köşesindeki kalbe dokun; burada toplansın. Favoriler yalnızca bu tarayıcıda saklanır."}))); return; }
   if(!list.length){ grid.replaceChildren(el("div",{class:"empty"},el("h3",{text:"Bu aramaya uyan ürün yok"}),el("p",{text:"Başka bir renk ya da şehir dene, veya filtreleri temizle."}))); return; }
-  grid.replaceChildren(...list.map(p=>el("button",{class:"stake"+(p.stock>0?"":" out"),onclick:()=>openProduct(p),"aria-label":`${p.name}, ${p.shop.name}, ${fmtTL(p.price)}${p.stock>0?"":", tükendi"}`},
+  grid.replaceChildren(...list.map(p=>el("div",{class:"stakewrap"},favBtn(p),el("button",{class:"stake"+(p.stock>0?"":" out"),onclick:()=>openProduct(p),"aria-label":`${p.name}, ${p.shop.name}, ${fmtTL(p.price)}${p.stock>0?"":", tükendi"}`},
     el("div",{class:"ph"},p.photos[0]?el("img",{src:photoURL(p.photos[0]),alt:"",loading:"lazy"}):flowerThumb(p.species,p.color),p.stock>0?null:el("span",{class:"soldout",text:"Tükendi"})),
-    el("div",{class:"body"},el("div",{class:"nm",text:p.name}),el("div",{class:"shop",text:[p.shop.name,p.shop.city].filter(Boolean).join(", ")}),el("div",{class:"price",text:fmtTL(p.price)})))));
+    el("div",{class:"body"},el("div",{class:"nm",text:p.name}),el("div",{class:"shop",text:[p.shop.name,p.shop.city].filter(Boolean).join(", ")}),el("div",{class:"price",text:fmtTL(p.price)}))))));
 }
 combo(document.getElementById("mq"),document.getElementById("msugg"),{
   source:q=>{ const ids=new Set(mTrie.search(q)); return PRODUCTS.filter(p=>ids.has(p.id)).slice(0,8); },
@@ -1400,7 +1435,7 @@ combo(document.getElementById("mq"),document.getElementById("msugg"),{
   choose:(p,input)=>{ input.value=p.name; mQuery=p.name; renderMarket(); openProduct(p); }
 });
 document.getElementById("mq").addEventListener("input",e=>{ mQuery=e.target.value; renderMarket(); });
-["fcat","fcity","fsort","fstock"].forEach(id=>document.getElementById(id).addEventListener("change",renderMarket));
+["fcat","fcity","fsort","fstock","ffav"].forEach(id=>document.getElementById(id).addEventListener("change",renderMarket));
 document.getElementById("fcat").append(...CATS.map(c=>el("option",{value:c},c)));
 document.getElementById("fcat").addEventListener("change",paintCats);
 
@@ -1448,7 +1483,7 @@ function openProduct(p){
       el("div",{class:"modal-media"},big,thumbs),
       el("div",{class:"modal-info"},
         el("div",{class:"muted",text:p.cat}),
-        el("h2",{id:"pm-title",text:p.name}),
+        el("div",{class:"titlerow"},el("h2",{id:"pm-title",text:p.name}),favBtn(p,"favbtn inline")),
         el("div",{class:"price",text:fmtTL(p.price)}),
         p.desc?el("p",{text:p.desc}):null,
         el("dl",null,
@@ -2219,7 +2254,7 @@ const start=plantFromUrl();
 if(!start&&location.pathname!=="/"&&!SHOP_RE.test(location.pathname)&&!COLLECTIONS[(location.pathname.match(COLL_RE)||[])[1]]&&!AUTH_RETURN) history.replaceState(null,"","/"+location.hash); // bilinmeyen bitki adresi
 route();
 showFlower(start?.f||BY_ID.zambak,start?.ci||0,{history:start?"replace":"none"});
-loadMarket();
+loadMarket(); paintFavCount();
 paintDueBadge(); notifyDue(); loadMeanings();
 // çevrimdışı çalışma ve "ana ekrana ekle" için
 if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));

@@ -567,3 +567,20 @@ dialog.tooldlg{width:min(720px,94vw)}
 .who+.themebtn,.themebtn{margin-left:8px}
 .themebtn svg{display:none}
 .themebtn[data-mode=auto] .t-auto,.themebtn[data-mode=light] .t-light,.themebtn[data-mode=dark] .t-dark,.themebtn:not([data-mode]) .t-auto{display:block}
+
+/* ---------- favoriler ---------- */
+.stakewrap{position:relative;display:flex}
+.stakewrap .stake{flex:1}
+.favbtn{position:absolute;top:10px;right:10px;z-index:2;display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:color-mix(in srgb,var(--paper) 88%,transparent);color:var(--ink);cursor:pointer;transition:transform .2s var(--ease)}
+.favbtn:hover{transform:scale(1.08)}
+.favbtn svg{width:22px;height:22px;fill:none}
+.favbtn[aria-pressed=true]{color:var(--petal)}
+.favbtn[aria-pressed=true] svg{fill:var(--petal)}
+.favbtn.inline{position:static;flex:none;border:1.5px solid var(--line-strong)}
+.titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.titlerow h2{margin-top:0}
+.favnote{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:12px 16px;margin:0 0 16px;border-radius:var(--r-md);background:var(--ok-bg)}
+.favnote p{margin:0}
+.favnote .linkbtn{color:var(--ink);text-decoration:underline}
+.favnote .close{all:unset;cursor:pointer;font-size:1.4rem;line-height:1;padding:0 4px}
+@media (prefers-reduced-motion:reduce){.favbtn:hover{transform:none}}
