@@ -78,5 +78,11 @@
     "api/page.js": {
       "includeFiles": "index.html"
     }
-  }
+  },
+  "crons": [
+    {
+      "path": "/api/cron-push",
+      "schedule": "0 6 * * *"
+    }
+  ]
 }

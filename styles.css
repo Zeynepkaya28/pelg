@@ -665,3 +665,8 @@ svg.growth .gline{fill:none;stroke:var(--c-views);stroke-width:2;stroke-linejoin
 svg.growth .gdot{fill:var(--c-views);stroke:var(--card);stroke-width:2}
 svg.growth .glabel{fill:var(--ink);font-size:12px;font-weight:650}
 .mylist .acts{flex-wrap:wrap}
+
+/* sulama bildirimi kutusu */
+.pushbox{margin:4px 0 14px}
+.pushbox .muted{margin:0 0 8px}
+.pushbox .err{margin:6px 0 0}

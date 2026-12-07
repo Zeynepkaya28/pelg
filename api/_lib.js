@@ -157,3 +157,27 @@ export async function cachePut(key, data) {
     return r.ok;
   } catch (e) { console.warn("cachePut fail", e.name); return false; } finally { clearTimeout(t); }
 }
+
+/* ---------------- Web Push (yalnızca sunucu) ---------------- */
+// Bildirim servislerinin adresleri; başka bir adrese istek atılmaz (SSRF'e karşı). Veritabanı da aynı kalıbı denetler.
+export const PUSH_EP_RE = /^https:\/\/(fcm\.googleapis\.com|updates\.push\.services\.mozilla\.com|[a-z0-9-]+\.notify\.windows\.com|web\.push\.apple\.com)\/[A-Za-z0-9_:%/.~=+-]+$/;
+export const PUSH_P256_RE = /^[A-Za-z0-9_-]{80,100}={0,2}$/;
+export const PUSH_AUTH_RE = /^[A-Za-z0-9_-]{16,32}={0,2}$/;
+
+/** push_* fonksiyonlarını yayımlanabilir anahtarla çağırır; yetki PUSH_DB_TOKEN jetonudur. */
+export async function pushRpc(name, args) {
+  const tok = process.env.PUSH_DB_TOKEN;
+  if (!tok) return { ok: false, status: 503, data: null };
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 8000);
+  try {
+    const r = await fetch(`${SB_URL}/rest/v1/rpc/${name}`, {
+      method: "POST", signal: ctl.signal,
+      headers: { apikey: SB_PUBLISHABLE, "content-type": "application/json" },
+      body: JSON.stringify({ tok, ...args }),
+    });
+    const text = await r.text();
+    if (!r.ok) console.warn("pushRpc", name, r.status, text.slice(0, 200));
+    let data = null; try { data = text ? JSON.parse(text) : null; } catch {}
+    return { ok: r.ok, status: r.status, data };
+  } catch (e) { console.warn("pushRpc fail", name, e.name); return { ok: false, status: 502, data: null }; } finally { clearTimeout(t); }
+}

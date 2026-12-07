@@ -159,3 +159,54 @@ test("migration 008: saat düzeni veritabanı kısıtıyla aynı", async () => {
   assert.ok(!re.test(["24:00-19:00", "", "", "", "", "", ""].join(",")));
   assert.ok(!re.test(["", "", "", "", "", ""].join(",")));
 });
+
+/* ---------------- sulama bildirimleri ---------------- */
+delete process.env.PUSH_DB_TOKEN; delete process.env.VAPID_PUBLIC_KEY; delete process.env.VAPID_PRIVATE_KEY;
+process.env.CRON_SECRET = "test-cron-secret-0123456789";
+const push = await import("../api/push.js");
+const { GET: cronPush, reminderText } = await import("../api/cron-push.js");
+const SUB = {
+  endpoint: "https://fcm.googleapis.com/fcm/send/abc123:XYZ_-def",
+  keys: { p256dh: "B" + "a".repeat(86), auth: "c".repeat(22) },
+  plants: [{ n: "Paşa Kılıcı", d: "2026-12-09", e: 7 }],
+};
+const pushReq = (method, body, opts = {}) => new Request("https://sera.test/api/push", {
+  method, body: JSON.stringify(body),
+  headers: { "content-type": "application/json", host: "sera.test", origin: opts.origin ?? "https://sera.test", "x-forwarded-for": opts.ip ?? "9.9.9.9" },
+});
+
+test("/api/push: başka siteden 403, anahtar yoksa GET 503", async () => {
+  assert.equal((await push.POST(pushReq("POST", SUB, { origin: "https://evil.test" }))).status, 403);
+  assert.equal((await push.GET()).status, 503);
+});
+
+test("/api/push: yalnızca bilinen bildirim servisleri (SSRF yok)", async () => {
+  for (const endpoint of ["https://evil.test/x", "http://fcm.googleapis.com/x", "https://fcm.googleapis.com.evil.test/x", "https://169.254.169.254/latest", "https://fcm.googleapis.com/a b"])
+    assert.equal((await push.POST(pushReq("POST", { ...SUB, endpoint }, { ip: "9.9.9.1" }))).status, 400, endpoint);
+});
+
+test("/api/push: bitki listesi doğrulaması", () => {
+  assert.deepEqual(push.cleanPlants(SUB.plants), SUB.plants);
+  assert.deepEqual(push.cleanPlants([]), []);
+  assert.equal(push.cleanPlants([{ n: "<b>x</b>", d: "2026-12-09", e: 7 }]), null);
+  assert.equal(push.cleanPlants([{ n: "Gül", d: "2026-12-09", e: 6 }]), null);
+  assert.equal(push.cleanPlants([{ n: "Gül", d: "09.12.2026", e: 7 }]), null);
+  assert.equal(push.cleanPlants(Array(61).fill(SUB.plants[0])), null);
+  assert.equal(push.cleanPlants("x"), null);
+});
+
+test("/api/push: geçerli abonelik ama sunucu jetonu yoksa 503", async () => {
+  assert.equal((await push.POST(pushReq("POST", SUB, { ip: "9.9.9.2" }))).status, 503);
+});
+
+test("/api/cron-push: CRON_SECRET olmadan 401", async () => {
+  const r = (h) => cronPush(new Request("https://sera.test/api/cron-push", { headers: h }));
+  assert.equal((await r({})).status, 401);
+  assert.equal((await r({ authorization: "Bearer yanlis" })).status, 401);
+  assert.equal((await r({ authorization: "Bearer test-cron-secret-0123456789" })).status, 503); // VAPID anahtarı yok
+});
+
+test("bildirim metni", () => {
+  assert.deepEqual(reminderText(["Gül"]), { title: "Gül su istiyor", body: "Bugün sulanacak: Gül." });
+  assert.equal(reminderText(["Lale", "Gül", "Orkide", "Zambak"]).body, "Gül, Lale, Orkide ve 1 bitki daha bugün sulanmalı.");
+});

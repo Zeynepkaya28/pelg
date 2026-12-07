@@ -6,8 +6,9 @@ ENV NODE_ENV=production \
     PORT=3000
 WORKDIR /app
 
-# Uygulamanın npm bağımlılığı yok; yalnızca gereken dosyalar kopyalanır (.dockerignore da bakın)
-COPY package.json vercel.json ./
+# Yalnızca gereken dosyalar kopyalanır (.dockerignore da bakın); tek bağımlılık web-push (sulama bildirimleri)
+COPY package.json package-lock.json vercel.json ./
+RUN npm ci --omit=dev --ignore-scripts && npm cache clean --force
 COPY index.html 404.html gizlilik.html kosullar.html app.js theme.js styles.css \
      favicon.svg icon-maskable.svg manifest.webmanifest sw.js sitemap.xml robots.txt ./
 COPY api ./api

@@ -1,6 +1,6 @@
 // Sera Defteri — service worker: çevrimdışı rehber ve hızlı açılış.
 // Yalnızca kendi alan adımızdaki dosyalar ve CDN'deki iki kütüphane önbelleğe alınır; Supabase ve kişisel veri asla.
-const VERSION = "v3";
+const VERSION = "v4";
 const SHELL = `shell-${VERSION}`, DATA = `data-${VERSION}`;
 const CDN = [
   "https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js",
@@ -54,5 +54,16 @@ self.addEventListener("notificationclick", (e) => {
   e.waitUntil(self.clients.matchAll({ type: "window" }).then((ws) => {
     const w = ws.find((x) => new URL(x.url).origin === self.location.origin);
     return w ? (w.navigate("/#bitkilerim"), w.focus()) : self.clients.openWindow("/#bitkilerim");
+  }));
+});
+
+// sunucudan gelen sulama hatırlatması (site kapalıyken de). Metin düz yazı olarak gösterilir, uzunluğu sınırlanır.
+self.addEventListener("push", (e) => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch { d = {}; }
+  const txt = (v, max, def) => (typeof v === "string" && v.trim() ? v.replace(/[\u0000-\u001F\u007F]/g, " ").trim().slice(0, max) : def);
+  e.waitUntil(self.registration.showNotification(txt(d.title, 80, "Sulama günü"), {
+    body: txt(d.body, 200, "Bugün su isteyen bitkilerin var."),
+    icon: "/favicon.svg", badge: "/favicon.svg", tag: "sulama", renotify: true, lang: "tr",
   }));
 });

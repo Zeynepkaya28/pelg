@@ -2251,7 +2251,7 @@ function loadMy(){
       last:Number.isFinite(+x.last)?+x.last:Date.now(), added:Number.isFinite(+x.added)?+x.added:Date.now()}));
   }catch(e){ return []; }
 }
-function saveMy(list){ try{ localStorage.setItem(MY_KEY,JSON.stringify(list)); }catch(e){} paintDueBadge(); }
+function saveMy(list){ try{ localStorage.setItem(MY_KEY,JSON.stringify(list)); }catch(e){} paintDueBadge(); pushSync(); }
 const startOfDay=t=>{ const d=new Date(t); d.setHours(0,0,0,0); return d.getTime(); };
 const nextDue=x=>startOfDay(x.last)+x.every*DAY;
 const daysLeft=x=>Math.round((nextDue(x)-startOfDay(Date.now()))/DAY);
@@ -2301,11 +2301,10 @@ function renderMy(){
           el("button",{class:"linkbtn small",type:"button",onclick:()=>{ if(confirm(`${f.name} listenden çıkarılsın mı? Bu bitkinin günlüğü de silinir.`)){ jDelPlant(x.id); update(x.id,y=>{ y.gone=true; }); } }},"Çıkar")));
     })),
     el("div",{class:"row mytools"},
-      el("button",{class:"btn ghost",type:"button",onclick:()=>downloadIcs(list)},"Takvimime ekle (.ics)"),
-      "Notification" in window&&Notification.permission!=="granted"&&Notification.permission!=="denied"
-        ?el("button",{class:"btn ghost",type:"button",onclick:async()=>{ await Notification.requestPermission(); notifyDue(true); renderMy(); }},"Hatırlatma bildirimine izin ver"):null),
+      el("button",{class:"btn ghost",type:"button",onclick:()=>downloadIcs(list)},"Takvimime ekle (.ics)")),
+    pushBox(),
     el("p",{class:"muted",text:"Günlükteki notlar, ölçümler ve fotoğraflar yalnızca bu tarayıcıda saklanır; başka cihaza taşınmaz ve bize gönderilmez."}),
-    el("p",{class:"muted",text:"Takvim dosyası, telefonunun takviminde her bitki için tekrarlayan bir sulama hatırlatması oluşturur; site kapalıyken de çalışır. Bildirim ise site açıldığında gösterilir."}));
+    el("p",{class:"muted",text:"Takvim dosyası, telefonunun takviminde her bitki için tekrarlayan bir sulama hatırlatması oluşturur."}));
 }
 /* --- bitki günlüğü: notlar, sulama geçmişi, boy ölçümü ve fotoğraflar; yalnızca bu tarayıcıda (IndexedDB) --- */
 const JDB="sera-gunluk", JSTORE="entries";
@@ -2397,9 +2396,74 @@ function downloadIcs(list){
   const url=URL.createObjectURL(new Blob([ics],{type:"text/calendar;charset=utf-8"}));
   const a=el("a",{href:url,download:"bitkilerim.ics"}); document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),5000);
 }
+/* --- gerçek bildirim (Web Push): site kapalıyken de her sabah 09:00'da hatırlatma ---
+   Sunucuya yalnızca tarayıcının bildirim adresi ve bitki adı / sonraki sulama günü / aralık gider. */
+const PUSH_KEY="sera.push";
+const PUSH_OK="serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;
+const IS_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const pushIsOn=()=>{ try{ return localStorage.getItem(PUSH_KEY)==="1"; }catch(e){ return false; } };
+const isoDay=t=>{ const d=new Date(t); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
+const pushPlants=list=>list.map(x=>({n:BY_ID[x.id].name,d:isoDay(nextDue(x)),e:x.every}));
+function b64u(s){ const p=(s+"=".repeat((4-s.length%4)%4)).replace(/-/g,"+").replace(/_/g,"/"); return Uint8Array.from(atob(p),c=>c.charCodeAt(0)); }
+async function pushSub(){ if(!PUSH_OK) return null; try{ const reg=await navigator.serviceWorker.getRegistration(); return reg?await reg.pushManager.getSubscription():null; }catch(e){ return null; } }
+async function pushSend(sub,list=loadMy()){
+  const j=sub.toJSON();
+  const r=await fetch("/api/push",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({endpoint:j.endpoint,keys:j.keys,plants:pushPlants(list)})});
+  return r.status;
+}
+async function pushOn(){
+  if(await Notification.requestPermission()!=="granted") return "Bildirim izni verilmedi.";
+  const kr=await fetch("/api/push").catch(()=>null); if(!kr?.ok) return "Bildirim servisi şu an kapalı; daha sonra dene.";
+  const {key}=await kr.json(); if(typeof key!=="string"||!/^[A-Za-z0-9_-]{80,100}$/.test(key)) return "Bildirim servisi şu an kapalı.";
+  const reg=await navigator.serviceWorker.ready;
+  let sub=await reg.pushManager.getSubscription();
+  try{ sub??=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(key)}); }catch(e){ return "Bu tarayıcı abone olamadı."; }
+  const st=await pushSend(sub).catch(()=>0);
+  if(st===400){ await sub.unsubscribe().catch(()=>{}); return "Bu tarayıcının bildirim servisi desteklenmiyor."; }
+  if(st!==200) return "Kaydedilemedi; biraz sonra yeniden dene.";
+  try{ localStorage.setItem(PUSH_KEY,"1"); localStorage.setItem("sera.pushsync",isoDay(Date.now())); }catch(e){}
+  return null;
+}
+async function pushOff(){
+  const sub=await pushSub();
+  if(sub){ await fetch("/api/push",{method:"DELETE",headers:{"content-type":"application/json"},body:JSON.stringify({endpoint:sub.endpoint})}).catch(()=>{}); await sub.unsubscribe().catch(()=>{}); }
+  try{ localStorage.removeItem(PUSH_KEY); }catch(e){}
+}
+let pushT=0;
+/** Liste değişince (ekle, suladım, aralık, çıkar) takvimi sunucuda güncelle; boş liste aboneliği siler. */
+function pushSync(){
+  if(!pushIsOn()) return;
+  clearTimeout(pushT);
+  pushT=setTimeout(async()=>{ const sub=await pushSub();
+    if(!sub){ try{ localStorage.removeItem(PUSH_KEY); }catch(e){} return; } // tarayıcı aboneliği düşürmüş
+    if(await pushSend(sub).catch(()=>0)===200) try{ localStorage.setItem("sera.pushsync",isoDay(Date.now())); }catch(e){} },800);
+}
+function pushBox(){
+  const box=el("div",{class:"pushbox","aria-live":"polite"});
+  const say=(t,...k)=>box.replaceChildren(el("p",{class:"muted",text:t}),...k);
+  if(!PUSH_OK){
+    say(IS_IOS&&!navigator.standalone?"iPhone ve iPad’de sulama bildirimi için önce siteyi Ana Ekrana ekle (Paylaş → Ana Ekrana Ekle), sonra oradan aç.":"Bu tarayıcı bildirim desteklemiyor; takvim dosyasını kullanabilirsin.");
+    return box;
+  }
+  const paint=async()=>{
+    const on=pushIsOn()&&Notification.permission==="granted"&&await pushSub();
+    if(Notification.permission==="denied") return say("Bildirimler bu tarayıcıda engellenmiş. Açmak için adres çubuğundaki site ayarlarından bildirimlere izin ver.");
+    if(on) return say("Sulama bildirimleri açık: sulama günü gelen bitki olduğunda her sabah 09:00 civarında, site kapalıyken de haber veririz.",
+      el("button",{class:"btn ghost",type:"button",onclick:async e=>{ e.target.disabled=true; await pushOff(); paint(); }},"Bildirimleri kapat"));
+    const err=el("p",{class:"err"});
+    say("Site kapalıyken de sulama günü gelince bildirim al. Bunun için tarayıcının bildirim adresi ve bitkilerinin adı ile sulama günleri sunucumuzda saklanır; kapatınca silinir.",
+      el("button",{class:"btn",type:"button",onclick:async e=>{ e.target.disabled=true; const m=await pushOn().catch(()=>"Bir şeyler ters gitti."); if(m){ err.textContent=m; e.target.disabled=false; } else paint(); }},"Sulama bildirimlerini aç"),err);
+  };
+  paint();
+  return box;
+}
+// açık abonelik günde bir kez tazelenir (anahtar değişimi ve 180 günlük saklama süresi için)
+addEventListener("load",()=>{ try{ if(pushIsOn()&&localStorage.getItem("sera.pushsync")!==isoDay(Date.now())) pushSync(); }catch(e){} });
+
 /* site açıldığında, günde en fazla bir kez: bugün su isteyen bitkiler */
 async function notifyDue(force=false){
   if(!("Notification" in window)||Notification.permission!=="granted") return;
+  if(pushIsOn()) return; // sunucu bildirimi açıksa sabah zaten gelir; ikinci kez gösterme
   const due=loadMy().filter(x=>daysLeft(x)<=0); if(!due.length) return;
   const today=new Date().toDateString();
   try{ if(!force&&localStorage.getItem("sera.notified")===today) return; localStorage.setItem("sera.notified",today); }catch(e){}

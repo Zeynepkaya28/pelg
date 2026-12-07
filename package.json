@@ -2,10 +2,15 @@
   "name": "sera-defteri",
   "private": true,
   "type": "module",
-  "engines": { "node": "22.x" },
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "test": "node --test tests/*.test.mjs",
     "smoke": "node tests/smoke-all16.mjs"
+  },
+  "dependencies": {
+    "web-push": "3.6.7"
   }
 }
