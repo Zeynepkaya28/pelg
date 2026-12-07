@@ -2075,6 +2075,54 @@ function showDiag(d,i,plant){
       el("button",{class:"btn ghost",type:"button",onclick:()=>openDiagnosis(plant)},"Başka bir belirti"),
       el("button",{class:"btn",type:"button",onclick:()=>toolDlg.close()},"Tamam")));
 }
+/* --- İki bitkiyi karşılaştır: aynı satırda bakım, zehirlilik, yer ve renkler; adres #karsilastir=a,b ile paylaşılır --- */
+const PLACE_NAMES={ev:"Ev içi",balkon:"Balkon",bahce:"Bahçe",hediye:"Hediye"};
+const LEVEL=["","Az","Orta","Bol"];
+function easeScore(f){ return (f.care.light[0]>=3?1:0)+(f.care.water[0]>=3?1:0)+((PLACES[f.id]||[]).includes("ev")?0:1); } // 0 kolay … 3 zahmetli
+const EASE_TEXT=["Kolay","Orta","Biraz zahmetli","Zahmetli"];
+let cmpPrevHash="";
+function openCompare(a=null,b=null){
+  a=BY_ID[a?.id||a]||current||FLOWERS[0];
+  b=BY_ID[b?.id||b]||FLOWERS.find(f=>f.id!==a.id&&(PLACES[f.id]||[]).some(p=>(PLACES[a.id]||[]).includes(p)))||FLOWERS[1];
+  if(b.id===a.id) b=FLOWERS.find(f=>f.id!==a.id);
+  if(!location.hash.startsWith("#karsilastir=")) cmpPrevHash=location.hash;
+  try{ history.replaceState(null,"",`${location.pathname}#karsilastir=${a.id},${b.id}`); }catch(_){}
+  const sorted=[...FLOWERS].sort((x,y)=>x.name.localeCompare(y.name,"tr"));
+  const picker=(f,other,set)=>{ const s=el("select",{"aria-label":"Bitki seç",onchange:e=>set(BY_ID[e.target.value])},...sorted.map(x=>el("option",{value:x.id,selected:x.id===f.id,disabled:x.id===other.id},x.name))); return s; };
+  const head=f=>{ const img=el("img",{alt:"",loading:"lazy"}); thumbFor(f,img); return el("div",{class:"cmp-head"},el("span",{class:"cmp-ph"},img),el("b",{text:f.name}),el("i",{class:"muted",text:f.latin})); };
+  const diff=(x,y,more,less)=>x===y?null:el("p",{class:"cmp-note",text:x>y?more:less});
+  const pet=f=>{ const safe=isPetSafe(f); return el("div",{class:"cmp-pet "+(safe?"safe":"bad")},svg(safe?ICON.paw:ICON.warn),el("span",{text:safe?"Kedi ve köpekler için zehirsiz":(f.toxic||"Bilgi yok")})); };
+  const row=(label,fa,fb,note=null)=>[el("div",{class:"cmp-l",text:label}),el("div",{class:"cmp-c"},fa),el("div",{class:"cmp-c"},fb),note?el("div",{class:"cmp-n"},note):null];
+  const swatches=f=>el("div",{class:"cmp-sw"},...f.colors.map(c=>el("span",{class:"c",title:`${c.n}: ${c.m}`,style:`background:${safeHex(c.hex)}`},el("span",{class:"sr",text:c.n}))));
+  const lvl=(f,k)=>el("div",null,gauge(k==="light"?"sun":"drop",f.care[k][0]),el("div",{class:"small",text:`${LEVEL[f.care[k][0]]} · ${f.care[k][1]}`}));
+  const both=(a.colors.map(c=>c.n)).filter(n=>b.colors.some(c=>c.n===n));
+  toolFrame("İki bitkiyi karşılaştır",
+    el("div",{class:"cmp-pick"},picker(a,b,x=>openCompare(x,b)),
+      el("button",{type:"button",class:"chip",title:"Yer değiştir","aria-label":"Bitkilerin yerini değiştir",onclick:()=>openCompare(b,a)},"⇄"),
+      picker(b,a,x=>openCompare(a,x))),
+    el("div",{class:"cmp",role:"table","aria-label":`${a.name} ve ${b.name} karşılaştırması`},
+      el("div",{class:"cmp-l"}),head(a),head(b),
+      ...row("Tür",el("span",{text:a.kind}),el("span",{text:b.kind})),
+      ...row("Bakım",el("span",{class:"lvl lvl-"+["hi","hi","mid","no"][easeScore(a)],text:EASE_TEXT[easeScore(a)]}),el("span",{class:"lvl lvl-"+["hi","hi","mid","no"][easeScore(b)],text:EASE_TEXT[easeScore(b)]})),
+      ...row("Işık",lvl(a,"light"),lvl(b,"light"),diff(a.care.light[0],b.care.light[0],`${a.name} daha çok ışık ister.`,`${b.name} daha çok ışık ister.`)),
+      ...row("Su",lvl(a,"water"),lvl(b,"water"),diff(a.care.water[0],b.care.water[0],`${a.name} daha sık sulanır.`,`${b.name} daha sık sulanır.`)),
+      ...row("Sulama hatırlatması",el("span",{text:`${WATER_DAYS[a.care.water[0]]||7} günde bir`}),el("span",{text:`${WATER_DAYS[b.care.water[0]]||7} günde bir`})),
+      ...row("Toprak",el("span",{text:a.care.soil}),el("span",{text:b.care.soil})),
+      ...row("Sıcaklık",el("span",{text:a.care.temp}),el("span",{text:b.care.temp})),
+      ...row("Nem",el("span",{text:a.care.humidity}),el("span",{text:b.care.humidity})),
+      ...row("Evcil hayvan",pet(a),pet(b),isPetSafe(a)!==isPetSafe(b)?el("p",{class:"cmp-note",text:`Kedin ya da köpeğin varsa ${isPetSafe(a)?a.name:b.name} daha güvenli.`}):null),
+      ...row("Nerede olur",el("span",{text:(PLACES[a.id]||[]).map(p=>PLACE_NAMES[p]).join(", ")||"—"}),el("span",{text:(PLACES[b.id]||[]).map(p=>PLACE_NAMES[p]).join(", ")||"—"})),
+      ...row("Renkler",swatches(a),swatches(b),both.length?el("p",{class:"cmp-note",text:`İkisinde de var: ${both.join(", ")}`}):null)),
+    el("div",{class:"row"},
+      el("button",{class:"btn",type:"button",onclick:()=>{ toolDlg.close(); location.hash="rehber"; showFlower(a,0,{scroll:true}); }},`${a.name} bakımı`),
+      el("button",{class:"btn",type:"button",onclick:()=>{ toolDlg.close(); location.hash="rehber"; showFlower(b,0,{scroll:true}); }},`${b.name} bakımı`),
+      el("button",{class:"btn ghost",type:"button",onclick:async e=>{
+        const url=`${location.origin}/#karsilastir=${a.id},${b.id}`;
+        try{ if(navigator.share) await navigator.share({title:`${a.name} mı ${b.name} mı?`,url}); else { await navigator.clipboard.writeText(url); e.target.textContent="Bağlantı kopyalandı"; } }catch(_){}
+      }},"Karşılaştırmayı paylaş")));
+}
+toolDlg?.addEventListener("close",()=>{ if(location.hash.startsWith("#karsilastir=")) try{ history.replaceState(null,"",location.pathname+cmpPrevHash); }catch(_){} });
+document.getElementById("comparebtn")?.addEventListener("click",()=>openCompare(current));
 document.getElementById("finderbtn")?.addEventListener("click",openFinder);
 document.getElementById("diagbtn")?.addEventListener("click",()=>openDiagnosis(current&&BY_ID[current.id]?current:null));
 
@@ -2221,7 +2269,7 @@ function myPlantButton(f){
   }});
   const paint=()=>{ btn.textContent=has()?"Bitkilerimde ✓ — listeye git":"Bitkilerime ekle"; };
   paint();
-  return el("div",{class:"myplant"},btn,el("span",{class:"muted",text:`Varsayılan: ${WATER_DAYS[f.care.water[0]]||7} günde bir sulama hatırlatması`}));
+  return el("div",{class:"myplant"},btn,el("button",{type:"button",class:"btn ghost",onclick:()=>openCompare(f)},"Başka bir bitkiyle karşılaştır"),el("span",{class:"muted",text:`Varsayılan: ${WATER_DAYS[f.care.water[0]]||7} günde bir sulama hatırlatması`}));
 }
 function dueText(n){ return n<0?`${-n} gün gecikti`:n===0?"Bugün sulanmalı":n===1?"Yarın":`${n} gün sonra`; }
 function renderMy(){
@@ -2319,8 +2367,10 @@ const AUTH_RETURN=isAuthHash();
 const start=plantFromUrl();
 if(!start&&location.pathname!=="/"&&!SHOP_RE.test(location.pathname)&&!COLLECTIONS[(location.pathname.match(COLL_RE)||[])[1]]&&!AUTH_RETURN) history.replaceState(null,"","/"+location.hash); // bilinmeyen bitki adresi
 route();
+const CMP_START=(location.hash.match(/^#karsilastir=([a-z]+),([a-z]+)$/)||[]).slice(1);
 showFlower(start?.f||BY_ID.zambak,start?.ci||0,{history:start?"replace":"none"});
 loadMarket(); paintFavCount();
+if(CMP_START.length===2&&BY_ID[CMP_START[0]]&&BY_ID[CMP_START[1]]&&CMP_START[0]!==CMP_START[1]) openCompare(CMP_START[0],CMP_START[1]);
 paintDueBadge(); notifyDue(); loadMeanings();
 // çevrimdışı çalışma ve "ana ekrana ekle" için
 if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));

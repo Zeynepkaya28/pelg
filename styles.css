@@ -619,3 +619,27 @@ svg.bars .hit.on{fill:var(--ink);fill-opacity:.06}
 .stable summary{cursor:pointer;font-weight:600}
 .stable table{border-collapse:collapse;margin-top:8px;font-variant-numeric:tabular-nums;font-size:.92rem}
 .stable th,.stable td{text-align:left;padding:4px 18px 4px 0;border-bottom:1px solid var(--line)}
+
+/* ---------- iki bitkiyi karşılaştır ---------- */
+.cmp-pick{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.cmp-pick select{flex:1;min-width:140px;padding:9px 12px;border-radius:var(--r-sm);border:1.5px solid var(--line-strong);background:var(--field)}
+.cmp-pick .chip{font-size:1.1rem;padding:4px 12px}
+.cmp{display:grid;grid-template-columns:minmax(90px,.6fr) minmax(0,1fr) minmax(0,1fr);gap:0 16px;align-items:start}
+.cmp > *{padding:10px 0;border-bottom:1px solid var(--line)}
+.cmp-l{font-weight:650;font-size:.9rem;color:var(--ink-2)}
+.cmp-c{font-size:.95rem;min-width:0}
+.cmp-c .small{font-size:.85rem;color:var(--ink-2);margin-top:2px}
+.cmp-c .g svg{width:18px;height:18px}
+.cmp-n{grid-column:2/-1;padding-top:0;border-bottom:1px solid var(--line);margin-top:-1px}
+.cmp-note{margin:0;font-size:.88rem;font-weight:600;color:var(--ink)}
+.cmp-head{display:grid;gap:4px;border-bottom:0}
+.cmp-head b{font-size:1.15rem}
+.cmp-head i{font-size:.82rem}
+.cmp-ph{display:block;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--ph)}
+.cmp-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.cmp-pet{display:flex;gap:8px;align-items:flex-start;font-size:.88rem}
+.cmp-pet svg{flex:none;width:20px;height:20px}
+.cmp-sw{display:flex;gap:6px;flex-wrap:wrap}
+.cmp-sw .c{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line-2)}
+.myplant .btn+.btn{margin-left:0}
+@media (max-width:560px){.cmp{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}.cmp-l{grid-column:1/-1;padding-bottom:0;border-bottom:0}.cmp-n{grid-column:1/-1}.cmp > .cmp-l:first-child{display:none}}
