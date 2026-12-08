@@ -48,7 +48,14 @@ export function commonsLicenseOk(raw) {
 // yaprağıyla tanınan bitkilerde "flower" araması nadir çiçeklerini getirir; bunlarda "plant" aranır
 const FOLIAGE = new Set(["Monstera deliciosa", "Epipremnum aureum", "Dracaena trifasciata", "Zamioculcas zamiifolia", "Aloe vera",
   "Cactaceae", "Echeveria", "Ficus elastica", "Ficus benjamina", "Crassula ovata", "Yucca elephantipes", "Dieffenbachia",
-  "Ocimum basilicum", "Mentha spicata", "Salvia rosmarinus"]);
+  "Ocimum basilicum", "Mentha spicata", "Salvia rosmarinus",
+  "Philodendron hederaceum", "Ficus lyrata", "Dracaena fragrans", "Howea forsteriana", "Dypsis lutescens", "Cycas revoluta", "Aglaonema",
+  "Syngonium podophyllum", "Peperomia obtusifolia", "Pilea peperomioides", "Fittonia albivenis", "Maranta leuconeura", "Aspidistra elatior", "Schefflera arboricola",
+  "Codiaeum variegatum", "Coleus scutellarioides", "Tillandsia", "Tradescantia zebrina", "Alocasia", "Asparagus setaceus", "Chamaedorea elegans",
+  "Lithops", "Haworthia", "Sedum morganianum", "Senecio rowleyanus", "Dionaea muscipula", "Agave americana", "Heuchera",
+  "Hosta", "Petroselinum crispum", "Anethum graveolens", "Eruca vesicaria", "Melissa officinalis", "Coriandrum sativum", "Cymbopogon citratus",
+  "Laurus nobilis", "Stevia rebaudiana", "Ficus carica", "Acer palmatum", "Buxus sempervirens", "Phoenix canariensis", "Eucalyptus globulus",
+  "Thuja occidentalis", "Ligustrum vulgare"]);
 
 async function commons(latin, need) {
   if (need <= 0) return [];
@@ -362,6 +369,61 @@ export const HERO = {
     "https://commons.wikimedia.org/wiki/File:Bougainvillea_flower_(11215).jpg",
     "https://commons.wikimedia.org/wiki/File:Bougainvillea_flower_at_Pulikurumba.jpg",
     "https://commons.wikimedia.org/wiki/File:Bougainvillea_Flower_(15).jpg",
+  ],
+  "Strelitzia reginae": [
+    "https://commons.wikimedia.org/wiki/File:Strelitzia_reginae_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Strelitzia_reginae_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:Strelitzia_April_2015-1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Strelitzia_larger.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ave_del_para%C3%ADso_(Strelitzia_reginae),_Conservatorio_bot%C3%A1nico,_Fort_Wayne,_Indiana,_Estados_Unidos,_2012-11-12,_DD_01.jpg",
+  ],
+  "Calendula officinalis": [
+    "https://commons.wikimedia.org/wiki/File:Ringelblume_(Calendula_officinalis)_Bl%C3%BCte_focus_stack-20220619-RM-165610.jpg",
+    "https://commons.wikimedia.org/wiki/File:Calendula_officinalis_12012015.jpg",
+    "https://commons.wikimedia.org/wiki/File:Calendula_officinalis_03012015_(2).jpg",
+    "https://commons.wikimedia.org/wiki/File:Calendula-officinalis-Sitia-Crete-Greece.jpg",
+    "https://commons.wikimedia.org/wiki/File:Calendula_officinalis_27122014_(4).jpg",
+  ],
+  "Delphinium elatum": [
+    "https://www.inaturalist.org/photos/311273574",
+    "https://commons.wikimedia.org/wiki/File:Rittersporn_(Delphinium_elatum)_mit_Wassertropfen-20160612-RM-123819.jpg",
+    "https://commons.wikimedia.org/wiki/File:Delphinium_elatum-IMG_0689.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E1%83%93%E1%83%94%E1%83%96%E1%83%A3%E1%83%A0%E1%83%90_Delphinium_elatum_hoher_Rittersporn.jpg",
+    "https://commons.wikimedia.org/wiki/File:Delphinium_elatum_-_Flickr_-_peganum_(1).jpg",
+  ],
+  "Eruca vesicaria": [
+    "https://commons.wikimedia.org/wiki/File:Eruca_sativa_1_IP0206101.jpg",
+    "https://commons.wikimedia.org/wiki/File:Eruca_sativa_1.JPG",
+    "https://commons.wikimedia.org/wiki/File:Eruca_sativa_II.jpg",
+    "https://commons.wikimedia.org/wiki/File:Starr_070906-8898_Eruca_vesicaria_subsp._sativa.jpg",
+    "https://commons.wikimedia.org/wiki/File:Starr_070906-8899_Eruca_vesicaria_subsp._sativa.jpg",
+  ],
+  "Fritillaria imperialis": [
+    "https://commons.wikimedia.org/wiki/File:Crown_Imperial_(Fritillaria_imperialis)_-_geograph.org.uk_-_3433351.jpg",
+    "https://commons.wikimedia.org/wiki/File:Corona_imperial_(Fritillaria_imperialis),_Jard%C3%ADn_Bot%C3%A1nico,_M%C3%BAnich,_Alemania_2012-04-21,_DD_01.JPG",
+    "https://commons.wikimedia.org/wiki/File:Fritillaria_imperialis_in_Turckheim_(2).jpg",
+    "https://commons.wikimedia.org/wiki/File:Fritillaria_Imperialis_Iran.jpg",
+    "https://commons.wikimedia.org/wiki/File:Crown_Imperial_Fritillaria_imperialis_Rubra_Maxima_Newark_Park_Ozleworth_Gloucestershire_England_02.jpg",
+  ],
+  "Ficus carica": [
+    "https://commons.wikimedia.org/wiki/File:Ficus_carica_Figowiec_pospolity_2021-06-09_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ficus_bud.JPG",
+    "https://commons.wikimedia.org/wiki/File:Fig_(Ficus_carica)_leaves,_Parque_do_Monteiro-Mor,_Lisboa,_Portugal_julesvernex2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Reticulate_veins_in_leaf_of_Ficus_carica_IMG_9202s.jpg",
+  ],
+  "Verbena": [
+    "https://commons.wikimedia.org/wiki/File:Bloeiwijze_van_Verbena_bonariensis._07-09-2024._(d.j.b).jpg",
+    "https://commons.wikimedia.org/wiki/File:Verbena_rigida_flower.jpg",
+    "https://commons.wikimedia.org/wiki/File:Verbena_hastata_(blue_vervain)_5_(39443761561).jpg",
+    "https://commons.wikimedia.org/wiki/File:Verbena_hastata_0003.JPG",
+    "https://commons.wikimedia.org/wiki/File:Verbena_hastata_(blue_vervain)_6_(27666573389).jpg",
+  ],
+  "Ligustrum vulgare": [
+    "https://commons.wikimedia.org/wiki/File:Atlas_roslin_pl_Ligustr_pospolity_1234_7305.jpg",
+    "https://commons.wikimedia.org/wiki/File:Atlas_roslin_pl_Ligustr_pospolity_1238_7305.jpg",
+    "https://commons.wikimedia.org/wiki/File:Atlas_roslin_pl_Ligustr_pospolity_3277_7305.jpg",
+    "https://commons.wikimedia.org/wiki/File:Atlas_roslin_pl_Ligustr_pospolity_3278_7305.jpg",
+    "https://commons.wikimedia.org/wiki/File:Atlas_roslin_pl_Ligustr_pospolity_1240_7305.jpg",
   ],
 };
 
