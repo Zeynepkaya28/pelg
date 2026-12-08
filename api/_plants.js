@@ -959,5 +959,981 @@ export const PLANTS = {
    "Bougainvillea",
    "Begonvil"
   ]
+ },
+ "frezya": {
+  "name": "Frezya",
+  "latin": "Freesia × hybrida",
+  "blurb": "Tek yöne dizilen boru biçimli çiçekleri ve tatlı kokusuyla buketlerin sevilen kokulu çiçeği. Vazoda bir haftadan uzun dayanır.",
+  "colors": [
+   {
+    "n": "Beyaz",
+    "m": "masumiyet ve saflık"
+   },
+   {
+    "n": "Sarı",
+    "m": "dostluk ve neşe"
+   },
+   {
+    "n": "Pembe",
+    "m": "şefkat"
+   },
+   {
+    "n": "Mor",
+    "m": "zarafet"
+   },
+   {
+    "n": "Kırmızı",
+    "m": "güven"
+   }
+  ],
+  "lookup": [
+   "Freesia",
+   "Frezya"
+  ]
+ },
+ "sebboy": {
+  "name": "Şebboy",
+  "latin": "Matthiola incana",
+  "blurb": "Adı Farsça “gece kokusu”ndan gelir; akşamları yoğunlaşan karanfilimsi kokusuyla eski İstanbul bahçelerinin çiçeği.",
+  "colors": [
+   {
+    "n": "Mor",
+    "m": "kalıcı güzellik"
+   },
+   {
+    "n": "Pembe",
+    "m": "mutluluk"
+   },
+   {
+    "n": "Beyaz",
+    "m": "saflık"
+   },
+   {
+    "n": "Krem",
+    "m": "sakinlik"
+   }
+  ],
+  "lookup": [
+   "Matthiola incana",
+   "Şebboy"
+  ]
+ },
+ "lisyantus": {
+  "name": "Lisyantus",
+  "latin": "Eustoma grandiflorum",
+  "blurb": "Katmerli çeşitleri güle benzer ama daha narindir; düğün buketlerinin vazoda iki hafta dayanan sessiz yıldızı.",
+  "colors": [
+   {
+    "n": "Mor",
+    "m": "takdir ve hayranlık"
+   },
+   {
+    "n": "Beyaz",
+    "m": "yeni başlangıç"
+   },
+   {
+    "n": "Pembe",
+    "m": "incelik"
+   },
+   {
+    "n": "Yeşil",
+    "m": "tazelik"
+   }
+  ],
+  "lookup": [
+   "Eustoma grandiflorum",
+   "Lisyantus"
+  ]
+ },
+ "kardelen": {
+  "name": "Kardelen",
+  "latin": "Galanthus",
+  "blurb": "Karı delip çıkan ilk çiçek; ocak–mart arasında baharın geldiğini haber veren, başı eğik beyaz çan.",
+  "colors": [
+   {
+    "n": "Beyaz",
+    "m": "umut ve yeniden doğuş"
+   }
+  ],
+  "lookup": [
+   "Galanthus nivalis",
+   "Kardelen"
+  ]
+ },
+ "gelincik": {
+  "name": "Gelincik",
+  "latin": "Papaver rhoeas",
+  "blurb": "İpek kâğıdı gibi kırmızı taç yaprakları, mayısta tarlaları boyayan kır çiçeği. Tohumdan kolayca yetişir, kendi kendini yeniden eker.",
+  "colors": [
+   {
+    "n": "Kırmızı",
+    "m": "anma, hayal ve geçicilik"
+   },
+   {
+    "n": "Pembe",
+    "m": "nezaket"
+   },
+   {
+    "n": "Beyaz",
+    "m": "huzur"
+   }
+  ],
+  "lookup": [
+   "Papaver rhoeas",
+   "Gelincik"
+  ]
+ },
+ "petunya": {
+  "name": "Petunya",
+  "latin": "Petunia × atkinsiana",
+  "blurb": "Balkon saksılarından sarkan boru çiçekler; yaz boyunca durmadan açar, sarkan (surfinya) çeşitleri saksıları örter.",
+  "colors": [
+   {
+    "n": "Mor",
+    "m": "sakinlik"
+   },
+   {
+    "n": "Pembe",
+    "m": "sevgi"
+   },
+   {
+    "n": "Beyaz",
+    "m": "saflık"
+   },
+   {
+    "n": "Kırmızı",
+    "m": "tutku"
+   },
+   {
+    "n": "Mor-beyaz çizgili",
+    "m": "neşe"
+   }
+  ],
+  "lookup": [
+   "Petunia",
+   "Petunya"
+  ]
+ },
+ "kadife": {
+  "name": "Kadife çiçeği",
+  "latin": "Tagetes",
+  "blurb": "Sarı ve turuncu top çiçekleri yazdan ilk dona kadar açar; kokusu bazı zararlıları sebze bahçesinden uzak tutar.",
+  "colors": [
+   {
+    "n": "Turuncu",
+    "m": "sıcaklık ve canlılık"
+   },
+   {
+    "n": "Sarı",
+    "m": "neşe"
+   },
+   {
+    "n": "Kızıl",
+    "m": "tutku"
+   }
+  ],
+  "lookup": [
+   "Tagetes",
+   "Kadife çiçeği"
+  ]
+ },
+ "hercai": {
+  "name": "Hercai menekşe",
+  "latin": "Viola × wittrockiana",
+  "blurb": "Soğuğa dayanıklı, “yüzü” olan çiçekleriyle kışın balkonu renklendiren mevsimlik; çiçekleri yenebilir.",
+  "colors": [
+   {
+    "n": "Mor",
+    "m": "düşünce ve hatırlama"
+   },
+   {
+    "n": "Sarı",
+    "m": "neşe"
+   },
+   {
+    "n": "Beyaz",
+    "m": "masumiyet"
+   },
+   {
+    "n": "Turuncu",
+    "m": "sıcaklık"
+   },
+   {
+    "n": "Bordo",
+    "m": "derin sevgi"
+   }
+  ],
+  "lookup": [
+   "Viola × wittrockiana",
+   "Hercai menekşe"
+  ]
+ },
+ "aslanagzi": {
+  "name": "Aslanağzı",
+  "latin": "Antirrhinum majus",
+  "blurb": "Yanından sıkınca açılıp kapanan “ağız” biçimli çiçekleri çocukların oyuncağıdır; başak hâlinde dizilir.",
+  "colors": [
+   {
+    "n": "Pembe",
+    "m": "zarafet"
+   },
+   {
+    "n": "Sarı",
+    "m": "neşe"
+   },
+   {
+    "n": "Beyaz",
+    "m": "saflık"
+   },
+   {
+    "n": "Kırmızı",
+    "m": "güç"
+   },
+   {
+    "n": "Turuncu",
+    "m": "heves"
+   }
+  ],
+  "lookup": [
+   "Antirrhinum majus",
+   "Aslanağzı"
+  ]
+ },
+ "zinya": {
+  "name": "Zinya",
+  "latin": "Zinnia elegans",
+  "blurb": "Tohumdan kolay yetişen, sıcağı seven renk cümbüşü; kestikçe yenisini açar, kelebekleri çağırır.",
+  "colors": [
+   {
+    "n": "Pembe",
+    "m": "eski dostları anmak"
+   },
+   {
+    "n": "Kırmızı",
+    "m": "bağlılık"
+   },
+   {
+    "n": "Turuncu",
+    "m": "neşe"
+   },
+   {
+    "n": "Sarı",
+    "m": "günlük hatırlama"
+   },
+   {
+    "n": "Beyaz",
+    "m": "iyilik"
+   }
+  ],
+  "lookup": [
+   "Zinnia elegans",
+   "Zinya"
+  ]
+ },
+ "kozmos": {
+  "name": "Kozmos",
+  "latin": "Cosmos bipinnatus",
+  "blurb": "Tüy gibi ince yaprakların üstünde sallanan papatyamsı çiçekler; fakir toprağı sever, kendi kendini tohumlar.",
+  "colors": [
+   {
+    "n": "Pembe",
+    "m": "düzen ve uyum"
+   },
+   {
+    "n": "Beyaz",
+    "m": "saflık"
+   },
+   {
+    "n": "Bordo",
+    "m": "tutku"
+   }
+  ],
+  "lookup": [
+   "Cosmos bipinnatus",
+   "Kozmos"
+  ]
+ },
+ "gazanya": {
+  "name": "Gazanya",
+  "latin": "Gazania rigens",
+  "blurb": "Güneşte açıp bulutta kapanan, çizgili parlak çiçekler; deniz kenarında ve kurak bahçelerde zahmetsiz yetişir.",
+  "colors": [
+   {
+    "n": "Turuncu",
+    "m": "coşku"
+   },
+   {
+    "n": "Sarı",
+    "m": "neşe"
+   },
+   {
+    "n": "Kırmızı",
+    "m": "güç"
+   },
+   {
+    "n": "Pembe",
+    "m": "şefkat"
+   }
+  ],
+  "lookup": [
+   "Gazania rigens",
+   "Gazanya"
+  ]
+ },
+ "portulaka": {
+  "name": "İpek çiçeği",
+  "latin": "Portulaca grandiflora",
+  "blurb": "Etli yaprakları ve ipek gibi parlak çiçekleriyle en sıcak, en kurak balkonda bile açar; çiçekleri öğlen açar.",
+  "colors": [
+   {
+    "n": "Fuşya",
+    "m": "neşe"
+   },
+   {
+    "n": "Turuncu",
+    "m": "enerji"
+   },
+   {
+    "n": "Sarı",
+    "m": "dostluk"
+   },
+   {
+    "n": "Beyaz",
+    "m": "saflık"
+   }
+  ],
+  "lookup": [
+   "Portulaca grandiflora",
+   "İpek çiçeği"
+  ]
+ },
+ "glayol": {
+  "name": "Glayöl",
+  "latin": "Gladiolus × hortulanus",
+  "blurb": "Kılıç gibi yapraklar arasından yükselen, metre boyunda çiçek başakları; yazın bahçenin ve büyük vazoların gösterişi.",
+  "colors": [
+   {
+    "n": "Kırmızı",
+    "m": "güç ve dürüstlük"
+   },
+   {
+    "n": "Beyaz",
+    "m": "masumiyet"
+   },
+   {
+    "n": "Pembe",
+    "m": "şefkat"
+   },
+   {
+    "n": "Sarı",
+    "m": "neşe"
+   },
+   {
+    "n": "Mor",
+    "m": "zarafet"
+   }
+  ],
+  "lookup": [
+   "Gladiolus",
+   "Glayöl"
+  ]
+ },
+ "susen": {
+  "name": "Süsen",
+  "latin": "Iris germanica",
+  "blurb": "Sakallı taç yapraklarıyla mezarlıkların, eski bahçelerin ve kurak yamaçların dayanıklı çiçeği; nisan–mayısta açar.",
+  "colors": [
+   {
+    "n": "Mor",
+    "m": "bilgelik ve umut"
+   },
+   {
+    "n": "Mavi",
+    "m": "güven"
+   },
+   {
+    "n": "Beyaz",
+    "m": "saflık"
+   },
+   {
+    "n": "Sarı",
+    "m": "tutku"
+   }
+  ],
+  "lookup": [
+   "Iris germanica",
+   "Süsen"
+  ]
+ },
+ "dalya": {
+  "name": "Yıldız çiçeği",
+  "latin": "Dahlia",
+  "blurb": "Top, kaktüs ya da nilüfer biçimli dev çiçekleriyle yaz sonunun yıldızı; tabak büyüklüğünde açan çeşitleri vardır.",
+  "colors": [
+   {
+    "n": "Kırmızı",
+    "m": "bağlılık"
+   },
+   {
+    "n": "Pembe",
+    "m": "zarafet"
+   },
+   {
+    "n": "Mor",
+    "m": "asalet"
+   },
+   {
+    "n": "Sarı",
+    "m": "neşe"
+   },
+   {
+    "n": "Beyaz",
+    "m": "zarafet ve sadakat"
+   }
+  ],
+  "lookup": [
+   "Dahlia",
+   "Yıldız çiçeği"
+  ]
+ },
+ "camguzeli": {
+  "name": "Camgüzeli",
+  "latin": "Impatiens walleriana",
+  "blurb": "Gölgede bol çiçek açan az sayıdaki bitkiden; kuzey balkonları ve ağaç altlarını yaz boyu renklendirir.",
+  "colors": [
+   {
+    "n": "Pembe",
+    "m": "sabırsızlık ve heves"
+   },
+   {
+    "n": "Kırmızı",
+    "m": "tutku"
+   },
+   {
+    "n": "Beyaz",
+    "m": "saflık"
+   },
+   {
+    "n": "Turuncu",
+    "m": "neşe"
+   },
+   {
+    "n": "Mor",
+    "m": "zarafet"
+   }
+  ],
+  "lookup": [
+   "Impatiens walleriana",
+   "Camgüzeli"
+  ]
+ },
+ "kamelya": {
+  "name": "Kamelya",
+  "latin": "Camellia japonica",
+  "blurb": "Parlak koyu yaprakları ve kusursuz simetrik çiçekleriyle kışın ve erken baharda açan çalı; çay bitkisinin akrabası.",
+  "colors": [
+   {
+    "n": "Kırmızı",
+    "m": "derin sevgi"
+   },
+   {
+    "n": "Pembe",
+    "m": "özlem"
+   },
+   {
+    "n": "Beyaz",
+    "m": "hayranlık"
+   }
+  ],
+  "lookup": [
+   "Camellia japonica",
+   "Kamelya"
+  ]
+ },
+ "acelya": {
+  "name": "Açelya",
+  "latin": "Rhododendron simsii",
+  "blurb": "Kışın çiçekçilerde saksıyla satılan, dalların görünmeyeceği kadar çok açan çalı; serinde haftalarca çiçekte kalır.",
+  "colors": [
+   {
+    "n": "Pembe",
+    "m": "kadınlık ve kendine dikkat"
+   },
+   {
+    "n": "Kırmızı",
+    "m": "tutku"
+   },
+   {
+    "n": "Beyaz",
+    "m": "saflık"
+   },
+   {
+    "n": "Somon",
+    "m": "ılıklık"
+   }
+  ],
+  "lookup": [
+   "Rhododendron simsii",
+   "Açelya"
+  ]
+ },
+ "gardenya": {
+  "name": "Gardenya",
+  "latin": "Gardenia jasminoides",
+  "blurb": "Krem beyazı mumsu çiçekleri ve yoğun kokusuyla sevilen, ama ışık, nem ve kireçsiz suda titiz bir çalı.",
+  "colors": [
+   {
+    "n": "Beyaz",
+    "m": "gizli sevgi ve saflık"
+   },
+   {
+    "n": "Krem",
+    "m": "incelik"
+   }
+  ],
+  "lookup": [
+   "Gardenia jasminoides",
+   "Gardenya"
+  ]
+ },
+ "leylak": {
+  "name": "Leylak",
+  "latin": "Syringa vulgaris",
+  "blurb": "Nisan–mayısta salkım salkım açan kokulu çiçekleriyle bahçelerin nostaljik çalısı; soğuk kışı sever.",
+  "colors": [
+   {
+    "n": "Mor",
+    "m": "ilk aşk"
+   },
+   {
+    "n": "Beyaz",
+    "m": "gençlik ve masumiyet"
+   },
+   {
+    "n": "Leylak pembesi",
+    "m": "eski hatıralar"
+   }
+  ],
+  "lookup": [
+   "Syringa vulgaris",
+   "Leylak"
+  ]
+ },
+ "manolya": {
+  "name": "Manolya",
+  "latin": "Magnolia grandiflora",
+  "blurb": "Parlak, deri gibi yaprakları ve tabak büyüklüğünde kokulu beyaz çiçekleriyle parkların her dem yeşil ağacı.",
+  "colors": [
+   {
+    "n": "Beyaz",
+    "m": "asalet ve onur"
+   },
+   {
+    "n": "Pembe",
+    "m": "doğa sevgisi"
+   }
+  ],
+  "lookup": [
+   "Magnolia grandiflora",
+   "Manolya"
+  ]
+ },
+ "erguvan": {
+  "name": "Erguvan",
+  "latin": "Cercis siliquastrum",
+  "blurb": "Nisanda yapraklardan önce dallarını ve gövdesini mor-pembeye boyayan, İstanbul Boğazı'nın simge ağacı.",
+  "colors": [
+   {
+    "n": "Erguvan",
+    "m": "bahar ve yeniden uyanış"
+   },
+   {
+    "n": "Beyaz",
+    "m": "saflık"
+   }
+  ],
+  "lookup": [
+   "Cercis siliquastrum",
+   "Erguvan"
+  ]
+ },
+ "hanimeli": {
+  "name": "Hanımeli",
+  "latin": "Lonicera",
+  "blurb": "Akşamları bahçeyi kokuya boğan, çit ve pergolelere sarılan çiçekli sarmaşık; arıların ve kelebeklerin gözdesi.",
+  "colors": [
+   {
+    "n": "Beyaz-sarı",
+    "m": "sevginin bağları"
+   },
+   {
+    "n": "Pembe",
+    "m": "tatlılık"
+   },
+   {
+    "n": "Turuncu",
+    "m": "neşe"
+   }
+  ],
+  "lookup": [
+   "Lonicera",
+   "Hanımeli"
+  ]
+ },
+ "morsalkim": {
+  "name": "Mor salkım",
+  "latin": "Wisteria sinensis",
+  "blurb": "Nisanda sarkan, metre uzunluğunda kokulu mor salkımlarıyla İstanbul'un ahşap köşklerini saran güçlü sarmaşık.",
+  "colors": [
+   {
+    "n": "Mor",
+    "m": "bağlılık ve uzun ömür"
+   },
+   {
+    "n": "Beyaz",
+    "m": "nezaket"
+   }
+  ],
+  "lookup": [
+   "Wisteria sinensis",
+   "Mor salkım"
+  ]
+ },
+ "cuhacicegi": {
+  "name": "Çuha çiçeği",
+  "latin": "Primula vulgaris",
+  "blurb": "Kışın çiçekçilerde küçük saksılarda satılan, rengârenk çiçekleri yaprak rozetinin ortasından fışkıran çok yıllık.",
+  "colors": [
+   {
+    "n": "Sarı",
+    "m": "gençlik"
+   },
+   {
+    "n": "Pembe",
+    "m": "sevgi"
+   },
+   {
+    "n": "Mor",
+    "m": "zarafet"
+   },
+   {
+    "n": "Kırmızı",
+    "m": "umut"
+   },
+   {
+    "n": "Beyaz",
+    "m": "saflık"
+   }
+  ],
+  "lookup": [
+   "Primula vulgaris",
+   "Çuha çiçeği"
+  ]
+ },
+ "gala": {
+  "name": "Gala",
+  "latin": "Zantedeschia aethiopica",
+  "blurb": "Tek, kıvrık beyaz huni biçimli örtü yaprağıyla düğün buketlerinin ve gelin çiçeklerinin sade şıklığı.",
+  "colors": [
+   {
+    "n": "Beyaz",
+    "m": "saflık ve yeniden doğuş"
+   },
+   {
+    "n": "Sarı",
+    "m": "minnet"
+   },
+   {
+    "n": "Pembe",
+    "m": "hayranlık"
+   },
+   {
+    "n": "Mor",
+    "m": "tutku"
+   }
+  ],
+  "lookup": [
+   "Zantedeschia aethiopica",
+   "Gala"
+  ]
+ },
+ "amarilis": {
+  "name": "Amarilis",
+  "latin": "Hippeastrum",
+  "blurb": "İri soğanından birkaç haftada çıkan kalın sapın ucunda dev boru çiçekler açar; yılbaşı ve kış çiçeği.",
+  "colors": [
+   {
+    "n": "Kırmızı",
+    "m": "gurur ve güç"
+   },
+   {
+    "n": "Beyaz",
+    "m": "saflık"
+   },
+   {
+    "n": "Pembe",
+    "m": "sevgi"
+   },
+   {
+    "n": "Kırmızı-beyaz",
+    "m": "neşe"
+   }
+  ],
+  "lookup": [
+   "Hippeastrum",
+   "Amarilis"
+  ]
+ },
+ "kurdele": {
+  "name": "Kurdele çiçeği",
+  "latin": "Chlorophytum comosum",
+  "blurb": "Çizgili şerit yaprakları ve uzun saplarda sarkan yavrularıyla en kolay ev bitkilerinden; yavrularıyla çoğalır.",
+  "colors": [
+   {
+    "n": "Yeşil-beyaz",
+    "m": "bereket ve paylaşım"
+   },
+   {
+    "n": "Yeşil",
+    "m": "tazelik"
+   }
+  ],
+  "lookup": [
+   "Chlorophytum comosum",
+   "Kurdele çiçeği"
+  ]
+ },
+ "kalatea": {
+  "name": "Kalatea",
+  "latin": "Calathea",
+  "blurb": "Desenli yaprakları gece dua eder gibi kalkıp sabah açılır; nemi seven, biraz titiz bir salon bitkisi.",
+  "colors": [
+   {
+    "n": "Yeşil desenli",
+    "m": "yeni başlangıç"
+   },
+   {
+    "n": "Pembe çizgili",
+    "m": "incelik"
+   }
+  ],
+  "lookup": [
+   "Calathea",
+   "Kalatea"
+  ]
+ },
+ "bambu": {
+  "name": "Şans bambusu",
+  "latin": "Dracaena sanderiana",
+  "blurb": "Gerçek bambu değil, bir dracaena; suda yıllarca yaşar, kıvrılmış ya da katlı sapları hediye olarak sevilir.",
+  "colors": [
+   {
+    "n": "Yeşil",
+    "m": "şans ve bolluk"
+   }
+  ],
+  "lookup": [
+   "Dracaena sanderiana",
+   "Şans bambusu"
+  ]
+ },
+ "sarmasik": {
+  "name": "Duvar sarmaşığı",
+  "latin": "Hedera helix",
+  "blurb": "Duvarları kaplayan, saksıda sarkan her dem yeşil sarmaşık; serin iç mekânda da bahçede de yaşar.",
+  "colors": [
+   {
+    "n": "Koyu yeşil",
+    "m": "bağlılık ve dostluk"
+   },
+   {
+    "n": "Alacalı",
+    "m": "sonsuzluk"
+   }
+  ],
+  "lookup": [
+   "Hedera helix",
+   "Duvar sarmaşığı"
+  ]
+ },
+ "egrelti": {
+  "name": "Boston eğreltisi",
+  "latin": "Nephrolepis exaltata",
+  "blurb": "Kemer gibi sarkan tüylü yapraklarıyla askılı saksıların klasiği; nemli, aydınlık bir köşede gürleşir.",
+  "colors": [
+   {
+    "n": "Yeşil",
+    "m": "samimiyet ve koruma"
+   }
+  ],
+  "lookup": [
+   "Nephrolepis exaltata",
+   "Boston eğreltisi"
+  ]
+ },
+ "kekik": {
+  "name": "Kekik",
+  "latin": "Thymus vulgaris",
+  "blurb": "Güneşli, kurak yamaçların kokulu küçük çalısı; mutfakta, çayda ve balkonda en kolay yetişen otlardan.",
+  "colors": [
+   {
+    "n": "Mor",
+    "m": "cesaret"
+   },
+   {
+    "n": "Beyaz",
+    "m": "saflık"
+   }
+  ],
+  "lookup": [
+   "Thymus vulgaris",
+   "Kekik"
+  ]
+ },
+ "adacayi": {
+  "name": "Adaçayı",
+  "latin": "Salvia officinalis",
+  "blurb": "Kadifemsi gri-yeşil yapraklı, Akdeniz'in kurak yamaçlarına özgü kokulu çalı; Türkiye bu cinsin en zengin yerlerinden.",
+  "colors": [
+   {
+    "n": "Gri-yeşil",
+    "m": "bilgelik ve uzun ömür"
+   },
+   {
+    "n": "Mor",
+    "m": "saygı"
+   }
+  ],
+  "lookup": [
+   "Salvia officinalis",
+   "Adaçayı"
+  ]
+ },
+ "limon": {
+  "name": "Limon ağacı",
+  "latin": "Citrus limon",
+  "blurb": "Kokulu beyaz çiçekleri ve yıl boyu taşıdığı meyveleriyle saksıda da yetişen narenciye; yazı balkonda, kışı serin aydınlıkta geçirir.",
+  "colors": [
+   {
+    "n": "Beyaz",
+    "m": "sadakat"
+   },
+   {
+    "n": "Sarı",
+    "m": "tazelik ve dostluk"
+   }
+  ],
+  "lookup": [
+   "Citrus limon",
+   "Limon"
+  ]
+ },
+ "ranunkulus": {
+  "name": "Düğün çiçeği",
+  "latin": "Ranunculus asiaticus",
+  "blurb": "Kat kat ince taç yaprakları gülü andıran, baharın en zarif kesme çiçeği; doğal hâli Anadolu'da da yetişir.",
+  "colors": [
+   {
+    "n": "Pembe",
+    "m": "çekicilik"
+   },
+   {
+    "n": "Beyaz",
+    "m": "saflık"
+   },
+   {
+    "n": "Turuncu",
+    "m": "neşe"
+   },
+   {
+    "n": "Kırmızı",
+    "m": "tutku"
+   },
+   {
+    "n": "Sarı",
+    "m": "mutluluk"
+   }
+  ],
+  "lookup": [
+   "Ranunculus asiaticus",
+   "Düğün çiçeği"
+  ]
+ },
+ "anemon": {
+  "name": "Dağ lalesi",
+  "latin": "Anemone coronaria",
+  "blurb": "Ortası siyah, parlak renkli çiçekleriyle Anadolu'nun yerli bahar çiçeği; kesme çiçek olarak da çok sevilir.",
+  "colors": [
+   {
+    "n": "Kırmızı",
+    "m": "beklenti ve terk edilmiş sevgi"
+   },
+   {
+    "n": "Mor",
+    "m": "korunma"
+   },
+   {
+    "n": "Beyaz",
+    "m": "içtenlik"
+   },
+   {
+    "n": "Pembe",
+    "m": "umut"
+   }
+  ],
+  "lookup": [
+   "Anemone coronaria",
+   "Dağ lalesi"
+  ]
+ },
+ "fusya": {
+  "name": "Küpe çiçeği",
+  "latin": "Fuchsia",
+  "blurb": "Küpe gibi sarkan iki renkli çiçekleriyle gölgeli balkonların ve askılı saksıların zarif çiçeği; kolibri çiçeği de denir.",
+  "colors": [
+   {
+    "n": "Fuşya-mor",
+    "m": "zarafet ve güven"
+   },
+   {
+    "n": "Pembe-beyaz",
+    "m": "incelik"
+   },
+   {
+    "n": "Kırmızı-mor",
+    "m": "tutku"
+   }
+  ],
+  "lookup": [
+   "Fuchsia",
+   "Küpe çiçeği"
+  ]
+ },
+ "yilbasikaktusu": {
+  "name": "Yılbaşı kaktüsü",
+  "latin": "Schlumbergera",
+  "blurb": "Dikensiz, yassı boğumlu bir orman kaktüsü; gün kısalınca aralık–ocakta dal uçlarında sarkık çiçekler açar.",
+  "colors": [
+   {
+    "n": "Pembe",
+    "m": "sevinç"
+   },
+   {
+    "n": "Kırmızı",
+    "m": "sıcaklık"
+   },
+   {
+    "n": "Beyaz",
+    "m": "huzur"
+   },
+   {
+    "n": "Somon",
+    "m": "dostluk"
+   }
+  ],
+  "lookup": [
+   "Schlumbergera",
+   "Yılbaşı kaktüsü"
+  ]
  }
 };

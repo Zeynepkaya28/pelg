@@ -45,7 +45,7 @@ test("tema düğmesi: sistem → karanlık → aydınlık → sistem, seçim kor
   expect(seen).toEqual(["dark", "light", null]);
   await btn.click(); // karanlık
   await expect(html).toHaveAttribute("data-theme", "dark");
-  await page.reload();
+  await page.goto("/", { waitUntil: "domcontentloaded" }); // yeniden açınca seçim korunmalı
   await expect(html).toHaveAttribute("data-theme", "dark");
   await expect(btn).toHaveAttribute("aria-label", /karanlık/);
 });
