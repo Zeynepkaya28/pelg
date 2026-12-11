@@ -46,7 +46,8 @@ export function commonsLicenseOk(raw) {
 }
 
 // yaprağıyla tanınan bitkilerde "flower" araması nadir çiçeklerini getirir; bunlarda "plant" aranır
-const FOLIAGE = new Set(["Monstera deliciosa", "Epipremnum aureum", "Dracaena trifasciata", "Zamioculcas zamiifolia", "Aloe vera",
+const FOLIAGE = new Set(["Rhipsalis baccifera", "Stromanthe sanguinea", "Ceropegia woodii", "Beaucarnea recurvata", "Asplenium nidus", "Adiantum", "Aeonium arboreum", "Gasteria", "Persea americana", "Musa", "Ananas comosus", "Lactuca sativa", "Spinacia oleracea", "Lepidium sativum", "Zingiber officinale", "Raphanus sativus", "Daucus carota", "Platanus orientalis", "Quercus robur", "Pinus pinea", "Cupressus sempervirens", "Salix babylonica", "Ginkgo biloba", "Cedrus libani", "Phyllostachys aurea", "Juglans regia", "Artemisia dracunculus", "Urtica dioica",
+  "Monstera deliciosa", "Epipremnum aureum", "Dracaena trifasciata", "Zamioculcas zamiifolia", "Aloe vera",
   "Cactaceae", "Echeveria", "Ficus elastica", "Ficus benjamina", "Crassula ovata", "Yucca elephantipes", "Dieffenbachia",
   "Ocimum basilicum", "Mentha spicata", "Salvia rosmarinus",
   "Philodendron hederaceum", "Ficus lyrata", "Dracaena fragrans", "Howea forsteriana", "Dypsis lutescens", "Cycas revoluta", "Aglaonema",
@@ -495,6 +496,105 @@ export const HERO = {
     "https://commons.wikimedia.org/wiki/File:Abutilon_pycnodon_1DS-II_3-0595.jpg",
     "https://commons.wikimedia.org/wiki/File:Abutilon_x_hybridum_%27Moonchimes%27_Flower_2800px.jpg",
     "https://commons.wikimedia.org/wiki/File:Abutilon_fraseri_flower.jpg",
+  ],
+  "Beaucarnea recurvata": [
+    "https://commons.wikimedia.org/wiki/File:Beaucarnea_recurvata_-_Lyman_Plant_House,_Smith_College_-_DSC04345.JPG",
+    "https://commons.wikimedia.org/wiki/File:Beaucarnea_recurvata_Bokarnea_odgi%C4%99ta_2023-02-24_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:Beaucarnea_recurvata,_Ocampo,_Tamaulipas,_Mexico_1.jpg",
+  ],
+  "Adiantum": [
+    "https://commons.wikimedia.org/wiki/File:Flora_of_Wayanad_0112.jpg",
+    "https://commons.wikimedia.org/wiki/File:Adiantum_Sp_5511.jpg",
+    "https://commons.wikimedia.org/wiki/File:Adiantum_incisum-2-ghatroad-yercaud-salem-India.JPG",
+    "https://www.inaturalist.org/photos/135557325",
+  ],
+  "Gasteria": [
+    "https://commons.wikimedia.org/wiki/File:Gasteria_bicolor_var._liliputana_kz01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Asphodelaceae_Gasteria_disticha_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Gasteria_batesiana_kz01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Gasteria_gracilis_Baker.JPG",
+  ],
+  "Vaccinium corymbosum": [
+    "https://commons.wikimedia.org/wiki/File:Vaccinium_corymbosum_Bl%C3%BCten.jpg",
+    "https://commons.wikimedia.org/wiki/File:Vaccinium_corymbosum_Northland_1zz.jpg",
+    "https://commons.wikimedia.org/wiki/File:Vaccinium_corymbosum_Patriot_1zz.jpg",
+  ],
+  "Malus domestica": [
+    "https://commons.wikimedia.org/wiki/File:Flowers_of_Malus_domestica_(26).jpg",
+    "https://commons.wikimedia.org/wiki/File:Malus_domestica_a1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Flowers_of_Malus_domestica_(25).jpg",
+    "https://commons.wikimedia.org/wiki/File:Malus_domestica_(Apple)_flowers.jpg",
+  ],
+  "Lactuca sativa": [
+    "https://commons.wikimedia.org/wiki/File:Lactuca_sativa_var._(2).jpg",
+    "https://commons.wikimedia.org/wiki/File:Lactuca_sativa_%27Ashbrook%27.jpg",
+    "https://commons.wikimedia.org/wiki/File:Lactuca_sativa_%27Lollo_Bionda%27.jpg",
+  ],
+  "Spinacia oleracea": [
+    "https://commons.wikimedia.org/wiki/File:Spinach_plant_4in.jpg",
+    "https://commons.wikimedia.org/wiki/File:Palak_-_spinach_plant_from_lalbagh_2350.JPG",
+    "https://commons.wikimedia.org/wiki/File:Newly_planted_Spinach.jpg",
+    "https://commons.wikimedia.org/wiki/File:Spinazie_vrouwelijke_plant_(Spinacia_oleracea_female_plant).jpg",
+  ],
+  "Cucurbita pepo": [
+    "https://commons.wikimedia.org/wiki/File:Cucurbita_pepo_Zucchini_flower_and_plant.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cucurbita_pepo_flower.jpg",
+    "https://commons.wikimedia.org/wiki/File:Starr_080815-9758_Cucurbita_pepo.jpg",
+    "https://commons.wikimedia.org/wiki/File:Starr_080815-9761_Cucurbita_pepo.jpg",
+  ],
+  "Solanum melongena": [
+    "https://commons.wikimedia.org/wiki/File:Solanum_melongena_flower_on_white_background.jpg",
+    "https://commons.wikimedia.org/wiki/File:Flower_of_brinjal,_solanum_melongena.jpg",
+    "https://commons.wikimedia.org/wiki/File:Solanum_melongena_flower_on_black_background.jpg",
+    "https://commons.wikimedia.org/wiki/File:Solanum_melongena_flower.JPG",
+  ],
+  "Ceropegia woodii": [
+    "https://commons.wikimedia.org/wiki/File:Ceropegia_linearis_subsp._woodii_(22656199466).jpg",
+    "https://commons.wikimedia.org/wiki/File:Ceropegia_woodii_2017-09-27_5141.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ceropegia_woodii_2017-09-27_5145.jpg",
+  ],
+  "Daucus carota": [
+    "https://commons.wikimedia.org/wiki/File:Wilde_peen_(Daucus_carota)._06-09-2023._(actm.)_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Wilde_peen_(Daucus_carota)._06-09-2023._(actm.)_03.jpg",
+    "https://commons.wikimedia.org/wiki/File:Wild_carrot_(74901).jpg",
+  ],
+  "Lepidium sativum": [
+    "https://commons.wikimedia.org/wiki/File:Lepidium_sativum_sl23.jpg",
+    "https://commons.wikimedia.org/wiki/File:Lepidium_sativum_sl28.jpg",
+    "https://commons.wikimedia.org/wiki/File:Lepidium_sativum_sl13.jpg",
+  ],
+  "Zingiber officinale": [
+    "https://commons.wikimedia.org/wiki/File:Ginger_Plant_vs.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ingwer_(Zingiber_officinale)_Freiland_Anbau_Pflanze-3-Josef_Schlaghecken.jpg",
+    "https://commons.wikimedia.org/wiki/File:A_lush_clump_of_green_Zingiber_officinale_stalks,_locally_known_as_Ada_in_Assam,_growing_in_a_backyard_herb_garden.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ingwer_(Zingiber_officinale)_Freiland_Anbau_Pflanze-1-Josef_Schlaghecken.jpg",
+  ],
+  "Pimpinella anisum": [
+    "https://commons.wikimedia.org/wiki/File:Pimpinella_anisum_(anise),_close-up_of_delicate_white_flower_umbels_(SaatPilot).jpg",
+    "https://commons.wikimedia.org/wiki/File:Pimpinella_anisum_(anise),_anise_with_white_umbels_and_finely_divided_leaves_in_a_garden_(SaatPilot).jpg",
+    "https://commons.wikimedia.org/wiki/File:Pimpinella_anisum-2-hrs-yercaud-salem-India.jpg",
+  ],
+  "Sambucus nigra": [
+    "https://commons.wikimedia.org/wiki/File:00_3775_Schwarzer_Hollunder_(Sambucus_nigra).jpg",
+    "https://commons.wikimedia.org/wiki/File:Elder_flower_(Sambucus_nigra),_Bishopstone_-_geograph.org.uk_-_1360308.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sambucus_nigra_kz19.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sambucus_nigra_139168420.jpg",
+  ],
+  "Pinus pinea": [
+    "https://commons.wikimedia.org/wiki/File:Pinus_pinea_Sosna_pinia_2024-01-20_Malaga_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Pinus_pinea_Sosna_pinia_2024-01-20_Malaga_11.jpg",
+    "https://commons.wikimedia.org/wiki/File:Pinus_pinea_Sosna_pinia_2024-01-20_Malaga_05.jpg",
+    "https://commons.wikimedia.org/wiki/File:Pinus_pinea_MHNT.2022.4.1.jpg",
+  ],
+  "Cupressus sempervirens": [
+    "https://commons.wikimedia.org/wiki/File:Starr_040828-0001_Cupressus_sempervirens.jpg",
+    "https://commons.wikimedia.org/wiki/File:Starr_020630-0048_Cupressus_sempervirens.jpg",
+  ],
+  "Ginkgo biloba": [
+    "https://commons.wikimedia.org/wiki/File:Ginkgo_biloba_PAN.JPG",
+    "https://commons.wikimedia.org/wiki/File:Ginkgo_biloba.004_-_Ponferrada.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ginkgo_biloba_PAN_6.JPG",
+    "https://commons.wikimedia.org/wiki/File:Ginkgo_biloba_PAN_5.JPG",
   ],
 };
 
