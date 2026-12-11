@@ -425,6 +425,77 @@ export const HERO = {
     "https://commons.wikimedia.org/wiki/File:Atlas_roslin_pl_Ligustr_pospolity_3278_7305.jpg",
     "https://commons.wikimedia.org/wiki/File:Atlas_roslin_pl_Ligustr_pospolity_1240_7305.jpg",
   ],
+  "Polianthes tuberosa": [
+    "https://commons.wikimedia.org/wiki/File:Polianthes_tuberosa_flower.jpg",
+    "https://commons.wikimedia.org/wiki/File:Starr_070906-9086_Polianthes_tuberosa.jpg",
+    "https://commons.wikimedia.org/wiki/File:Polianthes_tuberosa,_Burdwan,_West_Bengal,_India_25_10_2012.jpg",
+    "https://commons.wikimedia.org/wiki/File:Polianthes_tuberosa,_Burdwan,_West_Bengal,_India_31_01_2013.jpg",
+  ],
+  "Hypericum perforatum": [
+    "https://www.inaturalist.org/photos/174199401",
+    "https://www.inaturalist.org/photos/80103101",
+    "https://commons.wikimedia.org/wiki/File:(MHNT)_Hypericum_perforatum_flower_and_buttons.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hypericum_perforatum_kz07.jpg",
+  ],
+  "Osteospermum": [
+    "https://commons.wikimedia.org/wiki/File:African_Cape_Daisy_(Osteospermum_barberiae).jpg",
+    "https://commons.wikimedia.org/wiki/File:African_daisy_(Osteospermum_sp._%27Pink_Whirls%27).jpg",
+    "https://commons.wikimedia.org/wiki/File:Osteospermum_flower_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Osteospermum_flower.jpg",
+    "https://commons.wikimedia.org/wiki/File:Osteospermum_hybrid_August_2026-8.jpg",
+  ],
+  "Bidens ferulifolia": [
+    "https://commons.wikimedia.org/wiki/File:Bidens_ferulifolia_2019-07-17_2954.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bidens_Ferulifolia_Beaming_Bright_(106297143).jpeg",
+    "https://commons.wikimedia.org/wiki/File:Beaming_Bidens_(187858753).jpeg",
+    "https://commons.wikimedia.org/wiki/File:Bidens_ferulifolia_2019-08-11_3697.jpg",
+    "https://commons.wikimedia.org/wiki/File:Wild_Ferulifolia_(147311123).jpeg",
+  ],
+  "Valeriana officinalis": [
+    "https://commons.wikimedia.org/wiki/File:Spotted_longhorn_(Rutpela_maculata)_female_on_common_valerian_(Valeriana_officinalis)_Ruggeller_Riet.jpg",
+    "https://commons.wikimedia.org/wiki/File:Valeriana_officinalis_jfg1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Valeriana_officinalis_Bl%C3%BCten.jpg",
+    "https://commons.wikimedia.org/wiki/File:Valeriana_officinalis_inflorescence_-_Niitv%C3%A4lja.jpg",
+  ],
+  "Jasminum nudiflorum": [
+    "https://commons.wikimedia.org/wiki/File:%E8%BF%8E%E6%98%A5%E8%8A%B1_Jasminum_nudiflorum_-%E9%A6%99%E6%B8%AF%E8%8A%B1%E5%B1%95_Hong_Kong_Flower_Show-_(9213337429).jpg",
+    "https://commons.wikimedia.org/wiki/File:Jasminum_nudiflorum_HD.JPG",
+    "https://commons.wikimedia.org/wiki/File:%E8%BF%8E%E6%98%A5%E8%8A%B1-%E9%87%8D%E7%93%A3_Jasminum_nudiflorum_-%E9%A6%99%E6%B8%AF%E5%8B%95%E6%A4%8D%E7%89%A9%E5%85%AC%E5%9C%92_Hong_Kong_Botanical_Garden-_(9216112892).jpg",
+    "https://commons.wikimedia.org/wiki/File:Jasminum_nudiflorum_in_Gers_(1).jpg",
+  ],
+  "Plumbago auriculata": [
+    "https://commons.wikimedia.org/wiki/File:Bloem_van_een_Plumbago_auriculata._04-10-2024._(d.j.b).jpg",
+    "https://commons.wikimedia.org/wiki/File:Plumbago_auriculata_July_2026-3.jpg",
+    "https://commons.wikimedia.org/wiki/File:Blue_plumbago_(Plumbago_auriculata)._Astypalaia,_Greece.jpg",
+    "https://commons.wikimedia.org/wiki/File:Plumbago_auriculata_2718.jpg",
+    "https://commons.wikimedia.org/wiki/File:Fleur_Plumbago_Auriculata_Zaghouan_NP.jpg",
+  ],
+  "Catharanthus roseus": [
+    "https://commons.wikimedia.org/wiki/File:Catharanthus_roseus_flower_with_rain_droplets.jpg",
+    "https://commons.wikimedia.org/wiki/File:Catharanthus_roseus24_08_2012_(2).JPG",
+    "https://commons.wikimedia.org/wiki/File:Catharanthus_roseus_08806.JPG",
+    "https://commons.wikimedia.org/wiki/File:Catharanthus_roseus_01498.JPG",
+    "https://commons.wikimedia.org/wiki/File:Catharanthus_roseus_26_10_2009.jpg",
+  ],
+  "Nigella damascena": [
+    "https://commons.wikimedia.org/wiki/File:Nigella_damascena_BW_2014-06-08_16-38-13.jpg",
+    "https://commons.wikimedia.org/wiki/File:Nigella_damascena_BW_2014-06-08_16-37-48.jpg",
+    "https://commons.wikimedia.org/wiki/File:Nigella_damascena_in_Stari_Grad,_Hvar,_Croatia_20230529.jpg",
+    "https://commons.wikimedia.org/wiki/File:Nigella_damascena_in_Stari_Grad,_Hvar,_Croatia_20230527_03.jpg",
+    "https://commons.wikimedia.org/wiki/File:Nigella_damascena_BW_2014-06-08_16-38-00.jpg",
+  ],
+  "Erica carnea": [
+    "https://commons.wikimedia.org/wiki/File:Erica_carnea_IP0803009.jpg",
+    "https://commons.wikimedia.org/wiki/File:Erica_carnea_kz02.jpg",
+    "https://commons.wikimedia.org/wiki/File:Erica_carnea_kz01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Erica_carnea_%27Challenger%27_(Ericaceae)_flower.jpg",
+  ],
+  "Abutilon": [
+    "https://commons.wikimedia.org/wiki/File:Abutilon_pycnodon_1DS-II_3-0594.jpg",
+    "https://commons.wikimedia.org/wiki/File:Abutilon_pycnodon_1DS-II_3-0595.jpg",
+    "https://commons.wikimedia.org/wiki/File:Abutilon_x_hybridum_%27Moonchimes%27_Flower_2800px.jpg",
+    "https://commons.wikimedia.org/wiki/File:Abutilon_fraseri_flower.jpg",
+  ],
 };
 
 export async function heroFirst(latin, photos) {
