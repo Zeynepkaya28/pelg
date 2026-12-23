@@ -7037,5 +7037,1095 @@ export const PLANTS = {
    "Pachira aquatica",
    "Pachira aquatica"
   ]
+ },
+ "hasekikupesi": {
+  "name": "Haseki küpesi",
+  "latin": "Aquilegia vulgaris",
+  "blurb": "Mahmuzlu, sarkık çiçekleriyle ilkbahar sonunun en zarif gölge çiçeği; tohumunu kendi döker.",
+  "colors": [
+   {
+    "n": "Mor",
+    "m": "kararlılık"
+   },
+   {
+    "n": "Pembe",
+    "m": "sevgi"
+   },
+   {
+    "n": "Beyaz",
+    "m": "saflık"
+   }
+  ],
+  "lookup": [
+   "Aquilegia vulgaris",
+   "Aquilegia"
+  ]
+ },
+ "kizkalbi": {
+  "name": "Kız kalbi",
+  "latin": "Lamprocapnos spectabilis",
+  "blurb": "Eğik dallara dizilmiş pembe kalplerle açan, yazın uykuya çekilen gölge çiçeği.",
+  "colors": [
+   {
+    "n": "Pembe",
+    "m": "içten sevgi"
+   },
+   {
+    "n": "Beyaz",
+    "m": "masum aşk"
+   }
+  ],
+  "lookup": [
+   "Lamprocapnos spectabilis",
+   "Lamprocapnos spectabilis"
+  ]
+ },
+ "kaliforniyahashhasi": {
+  "name": "Kaliforniya haşhaşı",
+  "latin": "Eschscholzia californica",
+  "blurb": "Güneşte açılıp akşam kapanan ipeksi turuncu çiçekler; kurak toprakta kendi kendine yayılır.",
+  "colors": [
+   {
+    "n": "Turuncu",
+    "m": "neşe"
+   },
+   {
+    "n": "Sarı",
+    "m": "ışık"
+   },
+   {
+    "n": "Krem",
+    "m": "huzur"
+   }
+  ],
+  "lookup": [
+   "Eschscholzia californica",
+   "Eschscholzia californica"
+  ]
+ },
+ "nemofila": {
+  "name": "Nemofila",
+  "latin": "Nemophila menziesii",
+  "blurb": "Japonya'daki ünlü mavi tepelerin çiçeği; serin baharda gök mavisi bir halı serer.",
+  "colors": [
+   {
+    "n": "Gök mavisi",
+    "m": "huzur"
+   },
+   {
+    "n": "Beyaz",
+    "m": "saflık"
+   }
+  ],
+  "lookup": [
+   "Nemophila menziesii",
+   "Nemophila menziesii"
+  ]
+ },
+ "karagozlusuzan": {
+  "name": "Kara gözlü Suzan",
+  "latin": "Thunbergia alata",
+  "blurb": "Ortası simsiyah turuncu çiçekleriyle bir yazda çiti saran hızlı sarmaşık.",
+  "colors": [
+   {
+    "n": "Turuncu",
+    "m": "neşe"
+   },
+   {
+    "n": "Sarı",
+    "m": "dostluk"
+   },
+   {
+    "n": "Beyaz",
+    "m": "açıklık"
+   }
+  ],
+  "lookup": [
+   "Thunbergia alata",
+   "Thunbergia"
+  ]
+ },
+ "solanumyasemini": {
+  "name": "Patates yasemini",
+  "latin": "Solanum laxum",
+  "blurb": "Yazdan kışa beyaz yıldız salkımlarıyla açan, çok hızlı büyüyen Akdeniz sarmaşığı.",
+  "colors": [
+   {
+    "n": "Beyaz",
+    "m": "saflık"
+   },
+   {
+    "n": "Açık mavi",
+    "m": "dinginlik"
+   }
+  ],
+  "lookup": [
+   "Solanum laxum",
+   "Solanum laxum"
+  ]
+ },
+ "kalibrahoa": {
+  "name": "Kalibrahoa",
+  "latin": "Calibrachoa",
+  "blurb": "Petunyanın minyatürü; solanı koparmadan bütün yaz yüzlerce küçük çanla dolar.",
+  "colors": [
+   {
+    "n": "Pembe",
+    "m": "neşe"
+   },
+   {
+    "n": "Mor",
+    "m": "zarafet"
+   },
+   {
+    "n": "Sarı",
+    "m": "sıcaklık"
+   },
+   {
+    "n": "Turuncu",
+    "m": "coşku"
+   }
+  ],
+  "lookup": [
+   "Calibrachoa",
+   "Calibrachoa"
+  ]
+ },
+ "angelonya": {
+  "name": "Angelonya",
+  "latin": "Angelonia angustifolia",
+  "blurb": "Sıcağa ve kısa kuraklığa aldırmayan, küçük orkideleri andıran dik başaklı yaz çiçeği.",
+  "colors": [
+   {
+    "n": "Mor",
+    "m": "incelik"
+   },
+   {
+    "n": "Pembe",
+    "m": "sevgi"
+   },
+   {
+    "n": "Beyaz",
+    "m": "saflık"
+   }
+  ],
+  "lookup": [
+   "Angelonia angustifolia",
+   "Angelonia"
+  ]
+ },
+ "skaevola": {
+  "name": "Yelpaze çiçeği",
+  "latin": "Scaevola aemula",
+  "blurb": "Yarısı kesilmiş gibi duran mor yelpazeleriyle sıcak balkonların dayanıklı sarkanı.",
+  "colors": [
+   {
+    "n": "Mor-mavi",
+    "m": "özgünlük"
+   },
+   {
+    "n": "Beyaz",
+    "m": "sadelik"
+   }
+  ],
+  "lookup": [
+   "Scaevola aemula",
+   "Scaevola aemula"
+  ]
+ },
+ "pentas": {
+  "name": "Pentas",
+  "latin": "Pentas lanceolata",
+  "blurb": "Yıldız demetleriyle kelebekleri çağıran, sıcak seven saksı ve bahçe çiçeği.",
+  "colors": [
+   {
+    "n": "Kırmızı",
+    "m": "tutku"
+   },
+   {
+    "n": "Pembe",
+    "m": "sevgi"
+   },
+   {
+    "n": "Beyaz",
+    "m": "saflık"
+   }
+  ],
+  "lookup": [
+   "Pentas lanceolata",
+   "Pentas lanceolata"
+  ]
+ },
+ "iksora": {
+  "name": "İksora",
+  "latin": "Ixora coccinea",
+  "blurb": "Parlak yapraklar üstünde top top kırmızı-turuncu çiçekler açan tropik çalı.",
+  "colors": [
+   {
+    "n": "Kırmızı",
+    "m": "tutku"
+   },
+   {
+    "n": "Turuncu",
+    "m": "coşku"
+   },
+   {
+    "n": "Sarı",
+    "m": "neşe"
+   }
+  ],
+  "lookup": [
+   "Ixora coccinea",
+   "Ixora coccinea"
+  ]
+ },
+ "medinilla": {
+  "name": "Medinilla",
+  "latin": "Medinilla magnifica",
+  "blurb": "Pembe avize gibi sarkan salkımlarıyla en gösterişli ev çiçeklerinden; nem ister.",
+  "colors": [
+   {
+    "n": "Pembe",
+    "m": "hayranlık"
+   }
+  ],
+  "lookup": [
+   "Medinilla magnifica",
+   "Medinilla magnifica"
+  ]
+ },
+ "streptokarpus": {
+  "name": "Streptokarpus",
+  "latin": "Streptocarpus",
+  "blurb": "Afrika menekşesinin iri çiçekli akrabası; serin ve aydınlık pencerede aylarca açar.",
+  "colors": [
+   {
+    "n": "Mor",
+    "m": "sadakat"
+   },
+   {
+    "n": "Pembe",
+    "m": "şefkat"
+   },
+   {
+    "n": "Beyaz",
+    "m": "saflık"
+   }
+  ],
+  "lookup": [
+   "Streptocarpus",
+   "Streptocarpus"
+  ]
+ },
+ "ahimenes": {
+  "name": "Ahimenes",
+  "latin": "Achimenes",
+  "blurb": "Küçük pul gibi yumrulardan çıkıp yaz boyu boru biçimli çiçeklerle taşan askılı saksı bitkisi.",
+  "colors": [
+   {
+    "n": "Mor",
+    "m": "büyü"
+   },
+   {
+    "n": "Pembe",
+    "m": "neşe"
+   }
+  ],
+  "lookup": [
+   "Achimenes",
+   "Achimenes"
+  ]
+ },
+ "sinerarya": {
+  "name": "Sinerarya",
+  "latin": "Pericallis hybrida",
+  "blurb": "Kış sonunda papatya biçimli, göz alıcı mavi ve mor çiçeklerle kubbe olan serin mevsim bitkisi.",
+  "colors": [
+   {
+    "n": "Mavi",
+    "m": "canlılık"
+   },
+   {
+    "n": "Mor",
+    "m": "sevinç"
+   },
+   {
+    "n": "Pembe",
+    "m": "neşe"
+   }
+  ],
+  "lookup": [
+   "Pericallis hybrida",
+   "Pericallis"
+  ]
+ },
+ "kalseolarya": {
+  "name": "Çanta çiçeği",
+  "latin": "Calceolaria",
+  "blurb": "Minik şişkin keselere benzeyen benekli sarı çiçekleriyle baharın en şaşırtıcı saksısı.",
+  "colors": [
+   {
+    "n": "Sarı",
+    "m": "neşe"
+   },
+   {
+    "n": "Kırmızı",
+    "m": "canlılık"
+   },
+   {
+    "n": "Turuncu",
+    "m": "coşku"
+   }
+  ],
+  "lookup": [
+   "Calceolaria",
+   "Calceolaria"
+  ]
+ },
+ "ekzakum": {
+  "name": "Ekzakum",
+  "latin": "Exacum affine",
+  "blurb": "Ortası parlak sarı, hafif kokulu mor çiçeklerle dolu küçücük bir top.",
+  "colors": [
+   {
+    "n": "Mor",
+    "m": "incelik"
+   },
+   {
+    "n": "Beyaz",
+    "m": "saflık"
+   }
+  ],
+  "lookup": [
+   "Exacum affine",
+   "Exacum affine"
+  ]
+ },
+ "krosandra": {
+  "name": "Krosandra",
+  "latin": "Crossandra infundibuliformis",
+  "blurb": "Koyu parlak yapraklar üstünde aylarca açan somon-turuncu yelpaze çiçekler.",
+  "colors": [
+   {
+    "n": "Somon",
+    "m": "sıcaklık"
+   },
+   {
+    "n": "Sarı",
+    "m": "neşe"
+   }
+  ],
+  "lookup": [
+   "Crossandra infundibuliformis",
+   "Crossandra"
+  ]
+ },
+ "altinkarides": {
+  "name": "Altın karides",
+  "latin": "Pachystachys lutea",
+  "blurb": "Altın sarısı dik başaklardan çıkan beyaz dillerle yazdan güze renk veren çalımsı bitki.",
+  "colors": [
+   {
+    "n": "Sarı",
+    "m": "sevinç"
+   }
+  ],
+  "lookup": [
+   "Pachystachys lutea",
+   "Pachystachys"
+  ]
+ },
+ "karidescicegi": {
+  "name": "Karides çiçeği",
+  "latin": "Justicia brandegeeana",
+  "blurb": "Karidesi andıran bakır-pembe pullu başaklarla neredeyse bütün yıl süslenen çalı.",
+  "colors": [
+   {
+    "n": "Bakır-pembe",
+    "m": "özgünlük"
+   },
+   {
+    "n": "Sarı-yeşil",
+    "m": "tazelik"
+   }
+  ],
+  "lookup": [
+   "Justicia brandegeeana",
+   "Justicia brandegeeana"
+  ]
+ },
+ "helikonya": {
+  "name": "Helikonya",
+  "latin": "Heliconia psittacorum",
+  "blurb": "Papağan gagası gibi turuncu bürgüleriyle vazoda haftalarca duran tropik çiçek.",
+  "colors": [
+   {
+    "n": "Turuncu",
+    "m": "coşku"
+   },
+   {
+    "n": "Kırmızı",
+    "m": "tutku"
+   }
+  ],
+  "lookup": [
+   "Heliconia psittacorum",
+   "Heliconia"
+  ]
+ },
+ "okaris": {
+  "name": "Amazon zambağı",
+  "latin": "Eucharis amazonica",
+  "blurb": "Gölgeye yakın köşede bile bembeyaz, limon kokulu, nergis gibi sarkık çiçekler açar.",
+  "colors": [
+   {
+    "n": "Beyaz",
+    "m": "saflık ve zarafet"
+   }
+  ],
+  "lookup": [
+   "Eucharis amazonica",
+   "Eucharis"
+  ]
+ },
+ "nerin": {
+  "name": "Nerin",
+  "latin": "Nerine bowdenii",
+  "blurb": "Bahçe solarken, ekim–kasımda kıvrık pembe taçlarla açan sürpriz soğanlı.",
+  "colors": [
+   {
+    "n": "Pembe",
+    "m": "özgürlük"
+   },
+   {
+    "n": "Beyaz",
+    "m": "zarafet"
+   }
+  ],
+  "lookup": [
+   "Nerine bowdenii",
+   "Nerine"
+  ]
+ },
+ "iksia": {
+  "name": "İksia",
+  "latin": "Ixia",
+  "blurb": "Tel gibi ince saplarda güneşle açılan parlak yıldızlar; ılık kıyı bahçelerinin soğanlısı.",
+  "colors": [
+   {
+    "n": "Pembe",
+    "m": "mutluluk"
+   },
+   {
+    "n": "Sarı",
+    "m": "neşe"
+   },
+   {
+    "n": "Krem",
+    "m": "incelik"
+   }
+  ],
+  "lookup": [
+   "Ixia",
+   "Ixia"
+  ]
+ },
+ "kamasya": {
+  "name": "Kamasya",
+  "latin": "Camassia leichtlinii",
+  "blurb": "Laleler biterken mavi yıldız kuleleri yükselten, nemli çayırları seven soğanlı.",
+  "colors": [
+   {
+    "n": "Mavi",
+    "m": "dinginlik"
+   },
+   {
+    "n": "Krem",
+    "m": "sadelik"
+   }
+  ],
+  "lookup": [
+   "Camassia leichtlinii",
+   "Camassia"
+  ]
+ },
+ "tilkikuyrugu": {
+  "name": "Tilki kuyruğu zambağı",
+  "latin": "Eremurus",
+  "blurb": "İki metreye varan mum gibi çiçek kuleleriyle haziranın en görkemli bitkisi.",
+  "colors": [
+   {
+    "n": "Sarı",
+    "m": "gurur"
+   },
+   {
+    "n": "Somon",
+    "m": "sıcaklık"
+   },
+   {
+    "n": "Beyaz",
+    "m": "asalet"
+   }
+  ],
+  "lookup": [
+   "Eremurus",
+   "Eremurus"
+  ]
+ },
+ "kisakoniti": {
+  "name": "Kış akoniti",
+  "latin": "Eranthis hyemalis",
+  "blurb": "Karların arasından ocak–şubatta yeşil yakalı altın düğmeler gibi çıkan erken çiçek.",
+  "colors": [
+   {
+    "n": "Sarı",
+    "m": "umut"
+   }
+  ],
+  "lookup": [
+   "Eranthis hyemalis",
+   "Eranthis hyemalis"
+  ]
+ },
+ "pulsatilla": {
+  "name": "Pulsatilla",
+  "latin": "Pulsatilla vulgaris",
+  "blurb": "Tüylü tomurcuklarından mor çanlar açan, sonra gümüş tüylü tohum topları bırakan bahar çiçeği.",
+  "colors": [
+   {
+    "n": "Mor",
+    "m": "yenilenme"
+   },
+   {
+    "n": "Kırmızı",
+    "m": "canlılık"
+   },
+   {
+    "n": "Beyaz",
+    "m": "saflık"
+   }
+  ],
+  "lookup": [
+   "Pulsatilla vulgaris",
+   "Pulsatilla vulgaris"
+  ]
+ },
+ "helenyum": {
+  "name": "Helenyum",
+  "latin": "Helenium autumnale",
+  "blurb": "Yaz sonunda bakır, kızıl ve sarı papatyalarla sınır bahçelerini ısıtan dayanıklı çiçek.",
+  "colors": [
+   {
+    "n": "Kızıl",
+    "m": "sıcaklık"
+   },
+   {
+    "n": "Sarı",
+    "m": "neşe"
+   },
+   {
+    "n": "Turuncu",
+    "m": "coşku"
+   }
+  ],
+  "lookup": [
+   "Helenium autumnale",
+   "Helenium"
+  ]
+ },
+ "monarda": {
+  "name": "Monarda",
+  "latin": "Monarda didyma",
+  "blurb": "Havai fişek gibi kırmızı çiçekleri ve bergamot kokan yapraklarıyla arıların gözdesi.",
+  "colors": [
+   {
+    "n": "Kırmızı",
+    "m": "coşku"
+   },
+   {
+    "n": "Pembe",
+    "m": "şefkat"
+   },
+   {
+    "n": "Mor",
+    "m": "zarafet"
+   }
+  ],
+  "lookup": [
+   "Monarda didyma",
+   "Monarda"
+  ]
+ },
+ "penstemon": {
+  "name": "Penstemon",
+  "latin": "Penstemon",
+  "blurb": "Yüksük otunu andıran, içi benekli boru çiçekleriyle hazirandan ekime açan bahçe bitkisi.",
+  "colors": [
+   {
+    "n": "Pembe",
+    "m": "cesaret"
+   },
+   {
+    "n": "Mor",
+    "m": "zarafet"
+   },
+   {
+    "n": "Kırmızı",
+    "m": "tutku"
+   }
+  ],
+  "lookup": [
+   "Penstemon",
+   "Penstemon"
+  ]
+ },
+ "gaura": {
+  "name": "Gaura",
+  "latin": "Oenothera lindheimeri",
+  "blurb": "İnce dallarda uçuşan beyaz-pembe kelebekler; kuraklıkta bile sonbahara kadar açar.",
+  "colors": [
+   {
+    "n": "Beyaz",
+    "m": "hafiflik"
+   },
+   {
+    "n": "Pembe",
+    "m": "neşe"
+   }
+  ],
+  "lookup": [
+   "Oenothera lindheimeri",
+   "Oenothera lindheimeri"
+  ]
+ },
+ "bergenya": {
+  "name": "Bergenya",
+  "latin": "Bergenia cordifolia",
+  "blurb": "İri deri gibi yaprakları kışın kızaran, mart–nisanda pembe salkımlar açan sorunsuz bitki.",
+  "colors": [
+   {
+    "n": "Pembe",
+    "m": "sevgi"
+   },
+   {
+    "n": "Beyaz",
+    "m": "saflık"
+   }
+  ],
+  "lookup": [
+   "Bergenia cordifolia",
+   "Bergenia"
+  ]
+ },
+ "turnagagasi": {
+  "name": "Turnagagası",
+  "latin": "Geranium sanguineum",
+  "blurb": "Gerçek geranyum budur: kışa dayanıklı, alçak, macenta çiçekli bir yer örtücü.",
+  "colors": [
+   {
+    "n": "Macenta",
+    "m": "dostluk"
+   },
+   {
+    "n": "Açık pembe",
+    "m": "şefkat"
+   },
+   {
+    "n": "Beyaz",
+    "m": "saflık"
+   }
+  ],
+  "lookup": [
+   "Geranium sanguineum",
+   "Turnagagası"
+  ]
+ },
+ "platikodon": {
+  "name": "Balon çiçeği",
+  "latin": "Platycodon grandiflorus",
+  "blurb": "Tomurcukları balon gibi şişip mavi yıldız olarak patlayan uzun ömürlü bahçe çiçeği.",
+  "colors": [
+   {
+    "n": "Mavi",
+    "m": "sonsuz sevgi"
+   },
+   {
+    "n": "Beyaz",
+    "m": "saflık"
+   },
+   {
+    "n": "Pembe",
+    "m": "incelik"
+   }
+  ],
+  "lookup": [
+   "Platycodon grandiflorus",
+   "Platycodon grandiflorus"
+  ]
+ },
+ "cigerotu": {
+  "name": "Ciğerotu",
+  "latin": "Pulmonaria officinalis",
+  "blurb": "Pembe açıp maviye dönen çiçekleri ve gümüş benekli yapraklarıyla gölgenin erken neşesi.",
+  "colors": [
+   {
+    "n": "Pembe-mavi",
+    "m": "bağlılık"
+   },
+   {
+    "n": "Mavi",
+    "m": "huzur"
+   }
+  ],
+  "lookup": [
+   "Pulmonaria officinalis",
+   "Pulmonaria officinalis"
+  ]
+ },
+ "brunnera": {
+  "name": "Brunnera",
+  "latin": "Brunnera macrophylla",
+  "blurb": "Unutmabeniye benzeyen minik mavi çiçekler ve gümüş damarlı yürek yapraklar; anavatanı Kafkasya ve Anadolu.",
+  "colors": [
+   {
+    "n": "Mavi",
+    "m": "hatırlanma"
+   },
+   {
+    "n": "Beyaz",
+    "m": "saflık"
+   }
+  ],
+  "lookup": [
+   "Brunnera macrophylla",
+   "Brunnera macrophylla"
+  ]
+ },
+ "veronika": {
+  "name": "Veronika",
+  "latin": "Veronica spicata",
+  "blurb": "İnce uzun mavi başaklarıyla arı çeken, bakımı kolay sınır bitkisi.",
+  "colors": [
+   {
+    "n": "Mavi",
+    "m": "sadakat"
+   },
+   {
+    "n": "Pembe",
+    "m": "sevgi"
+   },
+   {
+    "n": "Beyaz",
+    "m": "saflık"
+   }
+  ],
+  "lookup": [
+   "Veronica spicata",
+   "Veronica spicata"
+  ]
+ },
+ "maviadacayi": {
+  "name": "Mavi salvia",
+  "latin": "Salvia farinacea",
+  "blurb": "Lavantayı andıran koyu mavi başaklarla hazirandan dona kadar açan sıcak sever.",
+  "colors": [
+   {
+    "n": "Mavi",
+    "m": "bilgelik"
+   },
+   {
+    "n": "Beyaz",
+    "m": "saflık"
+   }
+  ],
+  "lookup": [
+   "Salvia farinacea",
+   "Salvia farinacea"
+  ]
+ },
+ "kedinanesi": {
+  "name": "Süs kedinanesi",
+  "latin": "Nepeta racemosa",
+  "blurb": "Gri-yeşil kokulu yapraklar üstünde lavanta mavisi bir bulut; kediler bayılır.",
+  "colors": [
+   {
+    "n": "Lavanta mavisi",
+    "m": "neşe"
+   },
+   {
+    "n": "Beyaz",
+    "m": "sadelik"
+   }
+  ],
+  "lookup": [
+   "Nepeta racemosa",
+   "Nepeta"
+  ]
+ },
+ "mahmuzcicegi": {
+  "name": "Mahmuz çiçeği",
+  "latin": "Centranthus ruber",
+  "blurb": "Taş duvar çatlaklarında bile büyüyen, mayıstan güze açan Akdeniz çiçeği.",
+  "colors": [
+   {
+    "n": "Koyu pembe",
+    "m": "canlılık"
+   },
+   {
+    "n": "Beyaz",
+    "m": "saflık"
+   }
+  ],
+  "lookup": [
+   "Centranthus ruber",
+   "Centranthus ruber"
+  ]
+ },
+ "armerya": {
+  "name": "Armerya",
+  "latin": "Armeria maritima",
+  "blurb": "Çim yastığı üstünde pembe ponponlar; tuza, rüzgâra ve kuraklığa dayanır.",
+  "colors": [
+   {
+    "n": "Pembe",
+    "m": "sevecenlik"
+   },
+   {
+    "n": "Beyaz",
+    "m": "saflık"
+   }
+  ],
+  "lookup": [
+   "Armeria maritima",
+   "Armeria maritima"
+  ]
+ },
+ "obriyeta": {
+  "name": "Obriyeta",
+  "latin": "Aubrieta deltoidea",
+  "blurb": "Nisanda duvarlardan mor şelale gibi dökülen, alçak ve sık yer örtücü.",
+  "colors": [
+   {
+    "n": "Mor",
+    "m": "zarafet"
+   },
+   {
+    "n": "Pembe",
+    "m": "neşe"
+   }
+  ],
+  "lookup": [
+   "Aubrieta deltoidea",
+   "Aubrieta"
+  ]
+ },
+ "iberis": {
+  "name": "İberis",
+  "latin": "Iberis sempervirens",
+  "blurb": "İlkbaharda koyu yeşil yaprakları kar yağmış gibi bembeyaz örten alçak çalımsı bitki.",
+  "colors": [
+   {
+    "n": "Beyaz",
+    "m": "saflık"
+   }
+  ],
+  "lookup": [
+   "Iberis sempervirens",
+   "Iberis"
+  ]
+ },
+ "alisum": {
+  "name": "Alisum",
+  "latin": "Lobularia maritima",
+  "blurb": "Bal kokan minik beyaz çiçeklerle saksı kenarlarından taşan, tohumdan kolay bitki.",
+  "colors": [
+   {
+    "n": "Beyaz",
+    "m": "iç güzellik"
+   },
+   {
+    "n": "Mor",
+    "m": "zarafet"
+   },
+   {
+    "n": "Pembe",
+    "m": "tatlılık"
+   }
+  ],
+  "lookup": [
+   "Lobularia maritima",
+   "Lobularia maritima"
+  ]
+ },
+ "damkorugu": {
+  "name": "Güz damkoruğu",
+  "latin": "Hylotelephium spectabile",
+  "blurb": "Etli yaprakları ve eylülde pembeden bakıra dönen şemsiyeleriyle kelebek durağı.",
+  "colors": [
+   {
+    "n": "Pembe",
+    "m": "huzur"
+   },
+   {
+    "n": "Bakır",
+    "m": "olgunluk"
+   }
+  ],
+  "lookup": [
+   "Hylotelephium spectabile",
+   "Hylotelephium"
+  ]
+ },
+ "buzcicegi": {
+  "name": "Buz çiçeği",
+  "latin": "Delosperma cooperi",
+  "blurb": "Güneşte ışıldayan mor papatyalarla yamacı kaplayan, soğuğa dayanıklı etli yapraklı bitki.",
+  "colors": [
+   {
+    "n": "Mor-pembe",
+    "m": "ışıltı"
+   },
+   {
+    "n": "Sarı",
+    "m": "neşe"
+   },
+   {
+    "n": "Turuncu",
+    "m": "coşku"
+   }
+  ],
+  "lookup": [
+   "Delosperma cooperi",
+   "Delosperma cooperi"
+  ]
+ },
+ "filbahri": {
+  "name": "Filbahri",
+  "latin": "Philadelphus coronarius",
+  "blurb": "Haziranda portakal çiçeği gibi kokan bembeyaz çiçeklerle dolan eski bahçelerin çalısı.",
+  "colors": [
+   {
+    "n": "Beyaz",
+    "m": "anı ve özlem"
+   }
+  ],
+  "lookup": [
+   "Philadelphus coronarius",
+   "Filbahri"
+  ]
+ },
+ "vegela": {
+  "name": "Vegela",
+  "latin": "Weigela florida",
+  "blurb": "Mayıs–haziranda boru biçimli pembe çiçeklerle eğilen, yetiştirmesi kolay çalı.",
+  "colors": [
+   {
+    "n": "Pembe",
+    "m": "içten sevgi"
+   },
+   {
+    "n": "Kırmızı",
+    "m": "tutku"
+   },
+   {
+    "n": "Beyaz",
+    "m": "saflık"
+   }
+  ],
+  "lookup": [
+   "Weigela florida",
+   "Weigela"
+  ]
+ },
+ "fircacalisi": {
+  "name": "Fırça çalısı",
+  "latin": "Melaleuca citrina",
+  "blurb": "Şişe fırçasını andıran kıpkırmızı çiçekleriyle sıcak kıyıların her dem yeşil çalısı.",
+  "colors": [
+   {
+    "n": "Kırmızı",
+    "m": "canlılık"
+   },
+   {
+    "n": "Pembe",
+    "m": "neşe"
+   }
+  ],
+  "lookup": [
+   "Melaleuca citrina",
+   "Melaleuca"
+  ]
+ },
+ "jakaranda": {
+  "name": "Jakaranda",
+  "latin": "Jacaranda mimosifolia",
+  "blurb": "Mayıs–haziranda yapraksız dallarda mor bir bulut; Antalya ve İzmir sokaklarının gözdesi.",
+  "colors": [
+   {
+    "n": "Mor-mavi",
+    "m": "bilgelik ve yeniden doğuş"
+   }
+  ],
+  "lookup": [
+   "Jacaranda mimosifolia",
+   "Jacaranda"
+  ]
+ },
+ "sarisalkim": {
+  "name": "Sarısalkım",
+  "latin": "Laburnum anagyroides",
+  "blurb": "Mayısta altın yağmuru gibi sarkan sarı salkımlarıyla küçük ama çok zehirli bir ağaç.",
+  "colors": [
+   {
+    "n": "Sarı",
+    "m": "düşünceli güzellik"
+   }
+  ],
+  "lookup": [
+   "Laburnum anagyroides",
+   "Laburnum"
+  ]
+ },
+ "ormangulu": {
+  "name": "Orman gülü",
+  "latin": "Rhododendron ponticum",
+  "blurb": "Karadeniz yamaçlarını mayısta mora boyayan, her dem yeşil iri çiçekli çalı.",
+  "colors": [
+   {
+    "n": "Mor",
+    "m": "dikkat ve ihtişam"
+   },
+   {
+    "n": "Pembe",
+    "m": "incelik"
+   },
+   {
+    "n": "Beyaz",
+    "m": "saflık"
+   }
+  ],
+  "lookup": [
+   "Rhododendron ponticum",
+   "Rhododendron ponticum"
+  ]
+ },
+ "piyeris": {
+  "name": "Piyeris",
+  "latin": "Pieris japonica",
+  "blurb": "İnci dizisi gibi sarkan beyaz çiçekler ve kıpkırmızı taze yapraklarla baharı açan gölge çalısı.",
+  "colors": [
+   {
+    "n": "Beyaz",
+    "m": "saflık"
+   },
+   {
+    "n": "Pembe",
+    "m": "şefkat"
+   }
+  ],
+  "lookup": [
+   "Pieris japonica",
+   "Pieris japonica"
+  ]
  }
 };

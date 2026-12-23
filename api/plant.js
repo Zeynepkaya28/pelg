@@ -818,6 +818,284 @@ export const HERO = {
     "https://commons.wikimedia.org/wiki/File:Helbra,_Forsythia_%C3%97_intermedia_in_flower.jpg",
     "https://commons.wikimedia.org/wiki/File:Forsythia_x_intermedia_1zz.jpg",
   ],
+  "Aquilegia vulgaris": [
+    "https://commons.wikimedia.org/wiki/File:Aquilegia_vulgaris_Gaffard.jpg",
+    "https://commons.wikimedia.org/wiki/File:Aquilegia_vulgaris_(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:Aquilegia_vulgaris_01_by_Line1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Aquilegia_vulgaris_100503b.jpg",
+  ],
+  "Lamprocapnos spectabilis": [
+    "https://commons.wikimedia.org/wiki/File:Tr%C3%A4nendes_Herz_5284.JPG",
+    "https://commons.wikimedia.org/wiki/File:Bleeding_heart_(Lamprocapnos_spectabilis)_04.JPG",
+    "https://commons.wikimedia.org/wiki/File:Dicentra-spectabilis.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bleeding_heart_(Lamprocapnos_spectabilis)_01.JPG",
+  ],
+  "Eschscholzia californica": [
+    "https://commons.wikimedia.org/wiki/File:Kaldari_Eschscholzia_californica_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Eschscholtzia_californica_001.JPG",
+    "https://commons.wikimedia.org/wiki/File:Efremov_-_2025_-_Eschscholzia_californica_at_evening_sunlight.jpg",
+    "https://commons.wikimedia.org/wiki/File:Eschscholzia_californica_kz10.jpg",
+  ],
+  "Nemophila menziesii": [
+    "https://www.inaturalist.org/photos/40638993",
+    "https://commons.wikimedia.org/wiki/File:Nemophila_menziesii_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Menzies%27_Baby_Blue_Eyes_(Nemophila_menziesii)_Flower_-_Double_Butte.jpg",
+  ],
+  "Thunbergia alata": [
+    "https://commons.wikimedia.org/wiki/File:Starr_010419-0035_Thunbergia_alata.jpg",
+    "https://commons.wikimedia.org/wiki/File:Starr_010419-0036_Thunbergia_alata.jpg",
+    "https://commons.wikimedia.org/wiki/File:Thunbergia_alata_-_plant_(aka).jpg",
+  ],
+  "Solanum laxum": [
+    "https://commons.wikimedia.org/wiki/File:2006-10-18Solanum_laxum02.jpg",
+    "https://commons.wikimedia.org/wiki/File:Solanum_2.JPG",
+    "https://commons.wikimedia.org/wiki/File:Solanum_jasminoides.jpg",
+  ],
+  "Calibrachoa": [
+    "https://www.inaturalist.org/photos/248380347",
+    "https://commons.wikimedia.org/wiki/File:Calibrachoas_-_Million_Bells_(7735576646).jpg",
+    "https://commons.wikimedia.org/wiki/File:Calibrachoa_sp._cropped_(14079277865).jpg",
+    "https://commons.wikimedia.org/wiki/File:Calibrachoa_flower_red.jpg",
+  ],
+  "Angelonia angustifolia": [
+    "https://www.inaturalist.org/photos/28866452",
+    "https://commons.wikimedia.org/wiki/File:Angelonia_angustifolia_(4203123128).jpg",
+    "https://commons.wikimedia.org/wiki/File:Angelonia_angustifolia_(4203127108).jpg",
+    "https://commons.wikimedia.org/wiki/File:Starr_070906-8412_Angelonia_angustifolia.jpg",
+  ],
+  "Scaevola aemula": [
+    "https://commons.wikimedia.org/wiki/File:Scaevola_aemula_Botanical_Garden_Heidelberg.JPG",
+    "https://www.inaturalist.org/photos/96463533",
+    "https://www.inaturalist.org/photos/73924320",
+  ],
+  "Pentas lanceolata": [
+    "https://commons.wikimedia.org/wiki/File:Pentas_flowers.jpg",
+    "https://commons.wikimedia.org/wiki/File:Pentas_lanceolata_(6369404573).jpg",
+    "https://commons.wikimedia.org/wiki/File:Penta.JPG",
+    "https://commons.wikimedia.org/wiki/File:Pentas_lanceolata_2.jpg",
+  ],
+  "Ixora coccinea": [
+    "https://commons.wikimedia.org/wiki/File:Ixora_Coccinea_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ixora_coccinea_-_%E0%B4%9A%E0%B5%86%E0%B4%A4%E0%B5%8D%E0%B4%A4%E0%B4%BF-2.JPG",
+    "https://www.inaturalist.org/photos/569822172",
+  ],
+  "Medinilla magnifica": [
+    "https://commons.wikimedia.org/wiki/File:Medinilla_magnifica_flor.jpg",
+    "https://commons.wikimedia.org/wiki/File:Medinilla_magnifica_Bl%C3%BCten.JPG",
+    "https://www.inaturalist.org/photos/652163477",
+  ],
+  "Streptocarpus": [
+    "https://commons.wikimedia.org/wiki/File:Streptocarpus_Galaxy_Jason_0zz.jpg",
+    "https://commons.wikimedia.org/wiki/File:2007-03-20Streptocarpus03.jpg",
+    "https://commons.wikimedia.org/wiki/File:Streptocarpus_Galaxy_Jason_1zz.jpg",
+  ],
+  "Achimenes": [
+    "https://commons.wikimedia.org/wiki/File:Achimenes_1.JPG",
+    "https://commons.wikimedia.org/wiki/File:Achimenes_sp..JPG_-_Photo_by_V_C_Balakrishnan.jpg",
+    "https://commons.wikimedia.org/wiki/File:Achimenes_erecta_in_cultivation.jpg",
+  ],
+  "Pericallis hybrida": [
+    "https://commons.wikimedia.org/wiki/File:Cineraria2.jpg",
+    "https://www.inaturalist.org/photos/303495",
+    "https://commons.wikimedia.org/wiki/File:Red_Cineraria_Pericallis_2.jpg",
+  ],
+  "Calceolaria": [
+    "https://commons.wikimedia.org/wiki/File:%E8%8D%B7%E5%8C%85%E8%8A%B1_Calceolaria_x_herbeohybrida_-%E9%A6%99%E6%B8%AF%E6%B2%99%E7%94%B0%E4%B8%AD%E5%A4%AE%E5%85%AC%E5%9C%92_Shatin_Central_Park,_Hong_Kong-_(9213340557).jpg",
+    "https://commons.wikimedia.org/wiki/File:%E8%8D%B7%E5%8C%85%E8%8A%B1_Calceolaria_x_herbeohybrida_-%E6%98%86%E6%98%8E%E9%87%91%E6%AE%BF%E6%A4%8D%E7%89%A9%E5%9C%92_Kunming_YuanLin_Botanic_Gardens,_China-_(9252462911).jpg",
+    "https://www.inaturalist.org/photos/136438577",
+  ],
+  "Exacum affine": [
+    "https://commons.wikimedia.org/wiki/File:Flower-010.jpg",
+    "https://www.inaturalist.org/photos/1859658",
+    "https://commons.wikimedia.org/wiki/File:Exacum_affine_4zz.jpg",
+    "https://commons.wikimedia.org/wiki/File:Persian_violet_(Exacum_affine)_1.jpg",
+  ],
+  "Crossandra infundibuliformis": [
+    "https://commons.wikimedia.org/wiki/File:Crossandra_infundibuliformis_2008.JPG",
+    "https://commons.wikimedia.org/wiki/File:Crossandra_infundibuliformis_kanakambaram_Madhurawada_Visakhapatnam.JPG",
+    "https://commons.wikimedia.org/wiki/File:Crossandra_infundibuliformis_-_Missouri_Botanical_Garden.jpg",
+  ],
+  "Pachystachys lutea": [
+    "https://commons.wikimedia.org/wiki/File:Pachystachys_lutea_2_RBGK.JPG",
+    "https://commons.wikimedia.org/wiki/File:Golden_shrimp_plant_(40079).jpg",
+    "https://www.inaturalist.org/photos/53569411",
+  ],
+  "Justicia brandegeeana": [
+    "https://commons.wikimedia.org/wiki/File:Justicia_brandegeeana_bokeh.jpg",
+    "https://commons.wikimedia.org/wiki/File:Justicia_brandegeeana_2020_Wa%C5%82brzych_kz01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Justicia_brandegeeana_(1).jpg",
+  ],
+  "Heliconia psittacorum": [
+    "https://commons.wikimedia.org/wiki/File:Heliconia_psittacorum_(Heliconia).jpg",
+    "https://commons.wikimedia.org/wiki/File:Heliconia_psittacorum_%C3%97_Heliconia_spathocircinata.jpg",
+    "https://commons.wikimedia.org/wiki/File:Heliconia_psittacorum_(11136337093).jpg",
+  ],
+  "Eucharis amazonica": [
+    "https://www.inaturalist.org/photos/454739334",
+    "https://commons.wikimedia.org/wiki/File:Eucharis_amazonica.jpg",
+    "https://commons.wikimedia.org/wiki/File:Eucharis_amazonica_-_Berlin_Botanical_Garden_-_IMG_8702.JPG",
+    "https://commons.wikimedia.org/wiki/File:Eucharis_amazonica1MTFL.jpg",
+  ],
+  "Nerine bowdenii": [
+    "https://commons.wikimedia.org/wiki/File:Nerine_bowdenii_HRM2.JPG",
+    "https://commons.wikimedia.org/wiki/File:Nerine_bowdenii.JPG",
+    "https://commons.wikimedia.org/wiki/File:Nerine_bowdenii_HRM1.JPG",
+  ],
+  "Ixia": [
+    "https://commons.wikimedia.org/wiki/File:Ixia_African_Corn_Lilies.jpg",
+    "https://www.inaturalist.org/photos/101101499",
+    "https://commons.wikimedia.org/wiki/File:Ixia_polystachya-2.jpg",
+    "https://www.inaturalist.org/photos/59270038",
+  ],
+  "Camassia leichtlinii": [
+    "https://commons.wikimedia.org/wiki/File:Camassia_leichtlinii_inflorescence.jpg",
+    "https://commons.wikimedia.org/wiki/File:Camassia_leichtlini_a1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Camas_flower_plant_petals_camassia_leichtlinii.jpg",
+  ],
+  "Eremurus": [
+    "https://commons.wikimedia.org/wiki/File:Foxtail_lily_(lat.Eremurus_robustus).jpg",
+    "https://commons.wikimedia.org/wiki/File:Eremurus_himalaicus2C2000.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E7%8D%A8%E5%B0%BE%E8%8D%89_Eremurus_Rexona_-%E8%8B%B1%E6%A0%BC%E8%98%AD_Wisley_Gardens,_England-_(9213324317).jpg",
+    "https://commons.wikimedia.org/wiki/File:Eremurus_Shelford_2.JPG",
+  ],
+  "Eranthis hyemalis": [
+    "https://commons.wikimedia.org/wiki/File:Eranthis_hyemalis_aka_winter_aconite_2005_5th_april_in_tradgardsforeningen_gothenburg_sweden.jpg",
+    "https://commons.wikimedia.org/wiki/File:Winterling-Bluete-70.jpg",
+    "https://commons.wikimedia.org/wiki/File:Eranthis_hyemalis_at_campus_Frescati.jpg",
+  ],
+  "Pulsatilla vulgaris": [
+    "https://commons.wikimedia.org/wiki/File:Pasque_Flower_(Pulsatilla_vulgaris)_(17022184800).jpg",
+    "https://commons.wikimedia.org/wiki/File:Anemone_pulsatilla_MS_0164.jpg",
+    "https://commons.wikimedia.org/wiki/File:Pulsatilla_vulgaris-700px.jpg",
+    "https://www.inaturalist.org/photos/187716844",
+  ],
+  "Helenium autumnale": [
+    "https://commons.wikimedia.org/wiki/File:Helenium_autumnale0.jpg",
+    "https://commons.wikimedia.org/wiki/File:Helenium_autumnale_(6157516008).jpg",
+    "https://commons.wikimedia.org/wiki/File:Common_Sneezeweed_(Helenium_autumnale)_-_Flickr_-_wackybadger.jpg",
+  ],
+  "Monarda didyma": [
+    "https://commons.wikimedia.org/wiki/File:Monarda-didyma.JPG",
+    "https://commons.wikimedia.org/wiki/File:2013.07.13.083631_Indianernessel_Monarda_didyma_Heidelberg_Germany.jpg",
+    "https://commons.wikimedia.org/wiki/File:Goldmelisse_(Monarda_didyma).JPG",
+  ],
+  "Penstemon": [
+    "https://commons.wikimedia.org/wiki/File:Penstemon_nitidus_-_Patrick_Alexander_square.jpg",
+    "https://commons.wikimedia.org/wiki/File:Penstemon_osterhoutii_-_Anders_Hastings_04.jpg",
+    "https://www.inaturalist.org/photos/2105100",
+    "https://commons.wikimedia.org/wiki/File:Penstemon_bicolor_7.jpg",
+  ],
+  "Oenothera lindheimeri": [
+    "https://commons.wikimedia.org/wiki/File:(MHNT)_Oenothera_lindheimeri.jpg",
+    "https://commons.wikimedia.org/wiki/File:Gaura_lindheimeri4.jpg",
+  ],
+  "Bergenia cordifolia": [
+    "https://commons.wikimedia.org/wiki/File:Bergenia_cordifolia_%27Purpurea%27.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bergenia_crassifolia_a1.jpg",
+  ],
+  "Geranium sanguineum": [
+    "https://commons.wikimedia.org/wiki/File:Geranium_sanguineum004.jpg",
+    "https://commons.wikimedia.org/wiki/File:(MHNT)_Geranium_sanguineum_-_Flower_and_leaf_-_Les_Martels,_Giroussens_Tarn.jpg",
+    "https://commons.wikimedia.org/wiki/File:2012-07-03_Bloody_Crane%27s-bill,_Hauxley,_Northumberland_1.jpg",
+  ],
+  "Platycodon grandiflorus": [
+    "https://commons.wikimedia.org/wiki/File:Platycodon_grandiflorum2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Flowers_5231.jpg",
+    "https://www.inaturalist.org/photos/517818",
+  ],
+  "Pulmonaria officinalis": [
+    "https://www.inaturalist.org/photos/1783957",
+    "https://commons.wikimedia.org/wiki/File:Bombus_pascuorum_Pulmonaria_officinalis_3.jpg",
+    "https://www.inaturalist.org/photos/68844390",
+  ],
+  "Brunnera macrophylla": [
+    "https://commons.wikimedia.org/wiki/File:(MHNT)_Brunnera_macrophylla,_flowers_-_Les_Martels,_Giroussens_Tarn.jpg",
+    "https://commons.wikimedia.org/wiki/File:Brunnera_macrophylla.jpg",
+    "https://commons.wikimedia.org/wiki/File:Brunnera_macrophylla_-_Floraison-2.jpg",
+  ],
+  "Veronica spicata": [
+    "https://commons.wikimedia.org/wiki/File:Veronica_spicata_Glory_2.jpg",
+    "https://www.inaturalist.org/photos/313497891",
+    "https://commons.wikimedia.org/wiki/File:Veronica_spicata01.jpg",
+  ],
+  "Salvia farinacea": [
+    "https://www.inaturalist.org/photos/3172030",
+    "https://commons.wikimedia.org/wiki/File:Salvia_Farinacea_Sequential_Blossom.jpg",
+    "https://commons.wikimedia.org/wiki/File:Salvia_farinacea_HC2.jpg",
+  ],
+  "Nepeta racemosa": [
+    "https://commons.wikimedia.org/wiki/File:Nepeta_racemosa_-_detail_of_flower,_in_a_shadow_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Nepeta_racemosa_-_detail_of_flower,_sunny.jpg",
+    "https://www.inaturalist.org/photos/295280452",
+  ],
+  "Centranthus ruber": [
+    "https://www.inaturalist.org/photos/524544124",
+    "https://www.inaturalist.org/photos/509354665",
+    "https://www.inaturalist.org/photos/524544102",
+    "https://www.inaturalist.org/photos/524544137",
+  ],
+  "Armeria maritima": [
+    "https://commons.wikimedia.org/wiki/File:Armeria_maritima_(plants).jpg",
+    "https://www.inaturalist.org/photos/550558829",
+    "https://commons.wikimedia.org/wiki/File:Armeria_maritima.jpeg",
+    "https://commons.wikimedia.org/wiki/File:Armeria_maritima_Dunnet_Head.jpg",
+  ],
+  "Aubrieta deltoidea": [
+    "https://commons.wikimedia.org/wiki/File:Aubrieta_deltoidea_1.JPG",
+    "https://commons.wikimedia.org/wiki/File:Aubrieta_deltoidea_bluete.jpeg",
+    "https://commons.wikimedia.org/wiki/File:Aubrieta_deltoidea_4.jpg",
+  ],
+  "Iberis sempervirens": [
+    "https://commons.wikimedia.org/wiki/File:Iberis_sempervirens.jpg",
+    "https://commons.wikimedia.org/wiki/File:Schleifenblume_(Iberis_sempervirens).jpg",
+    "https://commons.wikimedia.org/wiki/File:Iberis_sempervirens_L_01HD.jpg",
+  ],
+  "Lobularia maritima": [
+    "https://commons.wikimedia.org/wiki/File:Smagliczka_nadmorska_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Lobularia_maritima1.jpg",
+    "https://www.inaturalist.org/photos/78141315",
+  ],
+  "Hylotelephium spectabile": [
+    "https://commons.wikimedia.org/wiki/File:Sedum_telephium_200907.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sedum_spectabile_-_blossom_top_(aka).jpg",
+    "https://commons.wikimedia.org/wiki/File:S%C3%A9dum_remarquable_(Hylotelephium_spectabile).jpg",
+  ],
+  "Delosperma cooperi": [
+    "https://commons.wikimedia.org/wiki/File:Delosperma_March_2015-2.jpg",
+    "https://commons.wikimedia.org/wiki/File:(MHNT)_Delosperma_cooperi_-_Flower_and_leaves.jpg",
+  ],
+  "Philadelphus coronarius": [
+    "https://commons.wikimedia.org/wiki/File:Philadelphus_coronarius_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Philadelphus_coronarius.jpg",
+    "https://commons.wikimedia.org/wiki/File:P1000519-Philadelphus_coronarius.JPG",
+  ],
+  "Weigela florida": [
+    "https://commons.wikimedia.org/wiki/File:Weigela_florida_03.JPG",
+    "https://www.inaturalist.org/photos/30086642",
+  ],
+  "Melaleuca citrina": [
+    "https://commons.wikimedia.org/wiki/File:Melaleuca_citrina_close-up_flower_in_Marimurtra_Botanical_Garden_2012.jpg",
+    "https://commons.wikimedia.org/wiki/File:Red_bottlebrush_(Melaleuca_citrina)_in_Mexico.jpg",
+    "https://commons.wikimedia.org/wiki/File:Melaleuca_citrina_in_Marimurtra_Botanical_Garden_2012.jpg",
+  ],
+  "Jacaranda mimosifolia": [
+    "https://www.inaturalist.org/photos/57156533",
+    "https://commons.wikimedia.org/wiki/File:Jacaranda-mimosifolia-Mascarin.jpg",
+  ],
+  "Laburnum anagyroides": [
+    "https://commons.wikimedia.org/wiki/File:Golden_rain_(Laburnum_anagyroides).jpg",
+    "https://commons.wikimedia.org/wiki/File:Laburnum_anagyroides_flowering.jpg",
+    "https://commons.wikimedia.org/wiki/File:Inflorescence_of_Laburnum_anagyroides_in_May.jpg",
+  ],
+  "Rhododendron ponticum": [
+    "https://www.inaturalist.org/photos/2040616",
+    "https://commons.wikimedia.org/wiki/File:Pontische_rododendron_struik_(Rhododendron_ponticum).jpg",
+  ],
+  "Pieris japonica": [
+    "https://commons.wikimedia.org/wiki/File:Pieris_japonica_10.jpg",
+    "https://commons.wikimedia.org/wiki/File:Pieris_japonica_9.jpg",
+    "https://www.inaturalist.org/photos/117211029",
+  ],
 };
 
 export async function heroFirst(latin, photos) {
