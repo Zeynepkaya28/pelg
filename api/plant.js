@@ -56,18 +56,32 @@ const FOLIAGE = new Set(["Rhipsalis baccifera", "Stromanthe sanguinea", "Ceropeg
   "Lithops", "Haworthia", "Sedum morganianum", "Senecio rowleyanus", "Dionaea muscipula", "Agave americana", "Heuchera",
   "Hosta", "Petroselinum crispum", "Anethum graveolens", "Eruca vesicaria", "Melissa officinalis", "Coriandrum sativum", "Cymbopogon citratus",
   "Laurus nobilis", "Stevia rebaudiana", "Ficus carica", "Acer palmatum", "Buxus sempervirens", "Phoenix canariensis", "Eucalyptus globulus",
-  "Thuja occidentalis", "Ligustrum vulgare"]);
+  "Thuja occidentalis", "Ligustrum vulgare",
+  "Allium cepa", "Allium sativum", "Solanum tuberosum", "Pisum sativum", "Vicia faba", "Abelmoschus esculentus", "Brassica oleracea", "Allium porrum", "Apium graveolens", "Beta vulgaris", "Cynara cardunculus", "Zea mays", "Citrullus lanatus", "Cucumis melo", "Portulaca oleracea", "Citrus sinensis", "Citrus reticulata", "Corylus avellana", "Pistacia vera", "Castanea sativa", "Mangifera indica", "Betula pendula", "Pinus nigra", "Picea abies", "Capparis spinosa", "Pachira aquatica"]);
 
-async function commons(latin, need) {
-  if (need <= 0) return [];
+async function commonsQuery(params) {
   const u = new URL("https://commons.wikimedia.org/w/api.php");
   Object.entries({
-    action: "query", format: "json", generator: "search",
-    gsrsearch: `${latin} ${FOLIAGE.has(latin) ? "plant" : "flower"} filetype:bitmap`, gsrnamespace: "6", gsrlimit: "40",
+    action: "query", format: "json", ...params,
     prop: "imageinfo", iiprop: "url|extmetadata", iiurlwidth: "1200",
     iiextmetadatafilter: "LicenseShortName|Artist|LicenseUrl",
   }).forEach(([k, v]) => u.searchParams.set(k, v));
-  return commonsPhotos(await getJSON(u.toString()), need);
+  const r = await getJSON(u.toString());
+  // yoğunlukta Commons 200 ile { error: { code: "cirrussearch-too-busy-error" } } döner; bu "sonuç yok" demek değildir
+  return r && !r.error ? r : null;
+}
+
+/** Arama çalışmıyorsa türün kategorisindeki dosyalar gelir; ok: false ise sonuç eksik olabilir. */
+export async function commons(latin, need) {
+  if (need <= 0) return { photos: [], ok: true };
+  const found = await commonsQuery({
+    generator: "search", gsrsearch: `${latin} ${FOLIAGE.has(latin) ? "plant" : "flower"} filetype:bitmap`, gsrnamespace: "6", gsrlimit: "40",
+  });
+  if (found) return { photos: commonsPhotos(found, need), ok: true };
+  const cat = await commonsQuery({ generator: "categorymembers", gcmtitle: `Category:${latin}`, gcmtype: "file", gcmlimit: "50" });
+  // kategoride pul, çizim, belge de olur: yalnızca adında tür adı geçen fotoğraflar
+  const pages = Object.values(cat?.query?.pages || {}).filter((p) => /\.(jpe?g|png)$/i.test(p.title || "") && p.title.toLowerCase().includes(latin.toLowerCase()));
+  return { photos: commonsPhotos({ query: { pages } }, need), ok: false };
 }
 
 /** Commons API yanıtındaki dosyalardan lisansı uygun olanlar (arama ya da tek dosya sorgusu için ortak). */
@@ -596,23 +610,225 @@ export const HERO = {
     "https://commons.wikimedia.org/wiki/File:Ginkgo_biloba_PAN_6.JPG",
     "https://commons.wikimedia.org/wiki/File:Ginkgo_biloba_PAN_5.JPG",
   ],
+  "Allium cepa": [
+    "https://www.inaturalist.org/photos/136608710",
+    "https://www.inaturalist.org/photos/136608711",
+    "https://commons.wikimedia.org/wiki/File:ARS_red_onion.jpg",
+    "https://commons.wikimedia.org/wiki/File:Mixed_onions.jpg",
+  ],
+  "Allium sativum": [
+    "https://commons.wikimedia.org/wiki/File:Garlic_bulbs_and_cloves.jpg",
+    "https://commons.wikimedia.org/wiki/File:Allium_sativum_004.JPG",
+    "https://commons.wikimedia.org/wiki/File:Allium_sativum_-_Copenhagen_Botanical_Garden_-_DSC07941.JPG",
+    "https://www.inaturalist.org/photos/75692",
+  ],
+  "Solanum tuberosum": [
+    "https://commons.wikimedia.org/wiki/File:Patates.jpg",
+    "https://commons.wikimedia.org/wiki/File:S._tuberosum-5.JPG",
+    "https://commons.wikimedia.org/wiki/File:Solanum_tuberosum_Mannheim.jpg",
+  ],
+  "Allium porrum": [
+    "https://commons.wikimedia.org/wiki/File:Poireaux.JPG",
+    "https://commons.wikimedia.org/wiki/File:Leek_on_white_background_-_0947.jpg",
+    "https://commons.wikimedia.org/wiki/File:Lauchbluete-korrekt.jpg",
+    "https://www.inaturalist.org/photos/33827926",
+  ],
+  "Apium graveolens": [
+    "https://commons.wikimedia.org/wiki/File:Celery_1.jpg",
+    "https://www.inaturalist.org/photos/452349106",
+    "https://www.inaturalist.org/photos/5132987",
+  ],
+  "Brassica oleracea": [
+    "https://commons.wikimedia.org/wiki/File:Kalkar_-_Wei%C3%9Fkohl_01_ies.jpg",
+    "https://commons.wikimedia.org/wiki/File:Romanesco_Brassica_oleracea_Richard_Bartz.jpg",
+  ],
+  "Beta vulgaris": [
+    "https://commons.wikimedia.org/wiki/File:Detroitdarkredbeets.png",
+    "https://commons.wikimedia.org/wiki/File:Beta_vulgaris_-_Parc_Floral.jpg",
+    "https://www.inaturalist.org/photos/626652",
+  ],
+  "Citrullus lanatus": [
+    "https://commons.wikimedia.org/wiki/File:Taiwan_2009_Tainan_City_Organic_Farm_Watermelon_FRD_7962.jpg",
+    "https://commons.wikimedia.org/wiki/File:Watermelons.jpg",
+    "https://commons.wikimedia.org/wiki/File:Watermelon-garden.jpg",
+    "https://commons.wikimedia.org/wiki/File:Citrullus_lanatus_03.JPG",
+  ],
+  "Cucumis melo": [
+    "https://commons.wikimedia.org/wiki/File:Cucumis_melo_var._reticulatus_(photo_by_Scott_Bauer).jpg",
+    "https://commons.wikimedia.org/wiki/File:Cucumis_melo_(1505177097).jpg",
+    "https://commons.wikimedia.org/wiki/File:Cucumis_melo_(1566586471).jpg",
+    "https://commons.wikimedia.org/wiki/File:Cantaloupe_and_canary_melon.jpg",
+  ],
+  "Prunus cerasus": [
+    "https://www.inaturalist.org/photos/9194400",
+    "https://commons.wikimedia.org/wiki/File:Rosales_-_Prunus_cerasus_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:-_Prunus_cerasus_-.jpg",
+  ],
+  "Pyrus communis": [
+    "https://commons.wikimedia.org/wiki/File:Pears.jpg",
+    "https://www.inaturalist.org/photos/16453411",
+    "https://commons.wikimedia.org/wiki/File:(MHNT)_Poirier_Fleurs_et_feuilles.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cherves-Richemont_16_Poirier_2014.jpg",
+  ],
+  "Citrus sinensis": [
+    "https://commons.wikimedia.org/wiki/File:OrangeBloss_wb.jpg",
+    "https://commons.wikimedia.org/wiki/File:Oranges_-_whole-halved-segment.jpg",
+    "https://www.inaturalist.org/photos/111754703",
+  ],
+  "Citrus reticulata": [
+    "https://commons.wikimedia.org/wiki/File:Citrus_reticulata_April_2013_Nordbaden.JPG",
+    "https://commons.wikimedia.org/wiki/File:Citrus_reticulata_Mandarynka_2023-10-31_01.jpg",
+  ],
+  "Corylus avellana": [
+    "https://commons.wikimedia.org/wiki/File:Hazelnuts_(Corylus_avellana)_-_whole_with_kernels_(cropped2).jpg",
+    "https://www.inaturalist.org/photos/27607570",
+    "https://commons.wikimedia.org/wiki/File:Corylus_avellana_(3).JPG",
+  ],
+  "Pistacia vera": [
+    "https://commons.wikimedia.org/wiki/File:Pistacia_napoletana_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Pistachio_vera.jpg",
+    "https://commons.wikimedia.org/wiki/File:Antep_Pistachio_Tree.jpg",
+  ],
+  "Castanea sativa": [
+    "https://commons.wikimedia.org/wiki/File:Edelkastanie_(Castanea_sativa)_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Castanea_sativa_A.jpg",
+    "https://commons.wikimedia.org/wiki/File:Castanea_sativa_inflorescence.jpg",
+  ],
+  "Eriobotrya japonica": [
+    "https://commons.wikimedia.org/wiki/File:Eriobotrya_japonica_JPG1b.jpg",
+    "https://commons.wikimedia.org/wiki/File:Loquat-0.jpg",
+    "https://commons.wikimedia.org/wiki/File:Eriobotrya_japonica_-_Loquat_03.jpg",
+  ],
+  "Cornus mas": [
+    "https://www.inaturalist.org/photos/13214014",
+    "https://commons.wikimedia.org/wiki/File:CornusMas_Fruits_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cornus_mas_(1).jpg",
+  ],
+  "Selenicereus undatus": [
+    "https://commons.wikimedia.org/wiki/File:Starr_030702-0004_Hylocereus_undatus.jpg",
+    "https://commons.wikimedia.org/wiki/File:Pitaya_cross_section_ed2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Dragonfruit_plant.jpg",
+    "https://commons.wikimedia.org/wiki/File:Fruits_m%C3%BBrs.JPG",
+  ],
+  "Aesculus hippocastanum": [
+    "https://commons.wikimedia.org/wiki/File:Horse_chestnut_(Aesculus_hippocastanum)_-_flowers_-_geograph.org.uk_-_5395895.jpg",
+    "https://commons.wikimedia.org/wiki/File:Horse-chestnut_800.jpg",
+    "https://commons.wikimedia.org/wiki/File:Aesculus_hippocastanum_fruit_in_capsule_in_Armenia.jpg",
+  ],
+  "Betula pendula": [
+    "https://commons.wikimedia.org/wiki/File:Betula_pendula_Finland.jpg",
+    "https://commons.wikimedia.org/wiki/File:Betula_Pendula_at_Stockholm_University_2005-07-01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Betula_pendula_tree_Bulgaria.jpg",
+  ],
+  "Picea abies": [
+    "https://commons.wikimedia.org/wiki/File:Picea_abies.jpg",
+    "https://www.inaturalist.org/photos/369736539",
+    "https://www.inaturalist.org/photos/424612110",
+  ],
+  "Lagerstroemia indica": [
+    "https://commons.wikimedia.org/wiki/File:Lagerstroemia_indica_(7825619620).jpg",
+    "https://commons.wikimedia.org/wiki/File:Lagerstroemia_indica_(7825620946).jpg",
+    "https://commons.wikimedia.org/wiki/File:Flower_of_lagerstroemia_indica.jpg",
+    "https://commons.wikimedia.org/wiki/File:Lagerstroemia_indica_MHNT_Jardin_des_Plantes_de_Toulouse.jpg",
+  ],
+  "Prunus laurocerasus": [
+    "https://commons.wikimedia.org/wiki/File:Karayemi%C5%9F-8.jpg",
+    "https://commons.wikimedia.org/wiki/File:Prunus_laurocerasus_-_Taflan,_Giresun_2017-07-05_01-2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Karayemi%C5%9F-2.JPG",
+  ],
+  "Pachira aquatica": [
+    "https://commons.wikimedia.org/wiki/File:Flickr_-_archer10_(Dennis)_-_Guatemala-1376.jpg",
+    "https://commons.wikimedia.org/wiki/File:Pachira_aquatica_(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:Pachira_aquatica_(fruit).jpg",
+  ],
+  "Abelmoschus esculentus": [
+    "https://commons.wikimedia.org/wiki/File:Hong_Kong_Okra_Aug_25_2012.JPG",
+    "https://commons.wikimedia.org/wiki/File:Okra_flower.JPG",
+    "https://commons.wikimedia.org/wiki/File:Bucket_of_raw_okra_pods.jpg",
+  ],
+  "Portulaca oleracea": [
+    "https://www.inaturalist.org/photos/114512221",
+    "https://commons.wikimedia.org/wiki/File:Portulaca_oleracea_MHNT.jpg",
+  ],
+  "Prunus domestica": [
+    "https://www.inaturalist.org/photos/31217474",
+    "https://www.inaturalist.org/photos/340356965",
+  ],
+  "Cydonia oblonga": [
+    "https://commons.wikimedia.org/wiki/File:Blooming_quince_(Cydonia_oblonga).jpg",
+    "https://www.inaturalist.org/photos/336907233",
+  ],
+  "Rubus fruticosus": [
+    "https://www.inaturalist.org/photos/169157153",
+    "https://www.inaturalist.org/photos/169157156",
+  ],
+  "Rosa canina": [
+    "https://www.inaturalist.org/photos/135491508",
+    "https://www.inaturalist.org/photos/322158952",
+    "https://www.inaturalist.org/photos/5899774",
+  ],
+  "Mangifera indica": [
+    "https://commons.wikimedia.org/wiki/File:Mangos_-_single_and_halved.jpg",
+    "https://commons.wikimedia.org/wiki/File:Mango_tree_flowers,_Umaria_district,_MP,_India.jpg",
+  ],
+  "Robinia pseudoacacia": [
+    "https://www.inaturalist.org/photos/80871861",
+    "https://commons.wikimedia.org/wiki/File:Robinia_pseudoacacia_blossom.jpg",
+    "https://www.inaturalist.org/photos/53512529",
+  ],
+  "Elaeagnus angustifolia": [
+    "https://commons.wikimedia.org/wiki/File:Elaeagnus_angustifolia_20050608_852.jpg",
+    "https://www.inaturalist.org/photos/12098230",
+    "https://www.inaturalist.org/photos/22759438",
+  ],
+  "Crataegus monogyna": [
+    "https://commons.wikimedia.org/wiki/File:(MHNT)_Crataegus_monogyna_-_flowers_and_buds.jpg",
+    "https://www.inaturalist.org/photos/169763327",
+    "https://commons.wikimedia.org/wiki/File:Blooming_hawthorn_(Crataegus_monogyna).jpg",
+  ],
+  "Hibiscus syriacus": [
+    "https://commons.wikimedia.org/wiki/File:Hibiscus_syriacus_colore_esterno_viola_e_interno_fucsia.jpg",
+    "https://commons.wikimedia.org/wiki/File:(MHNT)_Hibiscus_syriacus_Pink_Rose_of_Sharon_hibiscus_flower_-_Les_Martels,_Giroussens_Tarn.jpg",
+    "https://commons.wikimedia.org/wiki/File:(MHNT)_Hibiscus_syriacus_White_Chiffon_Rose_of_Sharon_flower_-_Les_Martels,_Giroussens_Tarn.jpg",
+  ],
+  "Crocus sativus": [
+    "https://www.inaturalist.org/photos/28500558",
+    "https://www.inaturalist.org/photos/28500579",
+    "https://commons.wikimedia.org/wiki/File:Crocus_sativus_sahuran.jpg",
+  ],
+  "Taraxacum officinale": [
+    "https://www.inaturalist.org/photos/270994509",
+    "https://www.inaturalist.org/photos/127729932",
+  ],
+  "Nigella sativa": [
+    "https://www.inaturalist.org/photos/1551624",
+    "https://www.inaturalist.org/photos/43983194",
+  ],
+  "Capparis spinosa": [
+    "https://commons.wikimedia.org/wiki/File:Capparis_spinosa-IMG_3417.jpg",
+    "https://commons.wikimedia.org/wiki/File:Capparis_spinosa_Ichkeul_National_Parc.jpg",
+  ],
+  "Cynara cardunculus": [
+    "https://commons.wikimedia.org/wiki/File:Cynara_cardunculus_008.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cardoon_Bud_--_Cynara_cardunculus.jpg",
+  ],
+  "Forsythia intermedia": [
+    "https://www.inaturalist.org/photos/3369427",
+    "https://commons.wikimedia.org/wiki/File:Forsythia_x_intermedia_01.JPG",
+    "https://commons.wikimedia.org/wiki/File:Helbra,_Forsythia_%C3%97_intermedia_in_flower.jpg",
+    "https://commons.wikimedia.org/wiki/File:Forsythia_x_intermedia_1zz.jpg",
+  ],
 };
 
 export async function heroFirst(latin, photos) {
   const picks = HERO[latin];
   if (!picks) return photos;
   let list = [...photos];
-  if (!list.some((p) => p.page === picks[0])) {
-    // ana fotoğraf aramada yoksa: Commons dosyasını adıyla getir (aynı lisans süzgecinden geçer)
-    const m = picks[0].match(/^https:\/\/commons\.wikimedia\.org\/wiki\/(File:.+)$/);
-    if (m) {
-      const u = new URL("https://commons.wikimedia.org/w/api.php");
-      Object.entries({ action: "query", format: "json", titles: decodeURIComponent(m[1]).replace(/_/g, " "), prop: "imageinfo",
-        iiprop: "url|extmetadata", iiurlwidth: "1200", iiextmetadatafilter: "LicenseShortName|Artist|LicenseUrl" }).forEach(([k, v]) => u.searchParams.set(k, v));
-      const [h] = commonsPhotos(await getJSON(u.toString()), 1);
-      if (h) list = [h, ...list];
-    }
-  }
+  // seçilenlerden aramada çıkmayan Commons dosyaları adıyla, tek istekte gelir (aynı lisans süzgecinden geçer)
+  const titles = picks.filter((pg) => !list.some((p) => p.page === pg))
+    .map((pg) => pg.match(/^https:\/\/commons\.wikimedia\.org\/wiki\/(File:.+)$/)?.[1]).filter(Boolean)
+    .map((t) => decodeURIComponent(t).replace(/_/g, " "));
+  if (titles.length) list = [...commonsPhotos(await commonsQuery({ titles: titles.join("|") }), titles.length), ...list];
   // seçilenler (bulunanlar) bu sırayla başa, kalanlar arkaya
   const chosen = picks.map((pg) => list.find((p) => p.page === pg)).filter(Boolean);
   return [...chosen, ...list.filter((p) => !chosen.includes(p))].slice(0, MAX_PHOTOS);
@@ -636,8 +852,8 @@ export async function GET(request) {
   const [nat, wiki] = await Promise.all([inaturalist(latin), wikiTr(tr)]);
   // iNaturalist'in seçtikleri önce; galeri Commons'taki lisansı uygun fotoğraflarla 24'e tamamlanır
   const extra = await commons(latin, MAX_PHOTOS - nat.photos.length);
-  const photos = await heroFirst(latin, dedupe([...nat.photos, ...extra]).slice(0, MAX_PHOTOS));
-  // hiçbir kaynaktan veri gelmediyse kısa süre önbelleğe al (geçici kesinti olabilir)
-  const empty = !photos.length && !wiki;
-  return json({ latin, taxon: nat.taxon, photos, wiki }, 200, empty ? "public, s-maxage=600" : CACHE);
+  const photos = await heroFirst(latin, dedupe([...nat.photos, ...extra.photos]).slice(0, MAX_PHOTOS));
+  // hiçbir kaynaktan veri gelmediyse ya da Commons araması yanıt vermediyse kısa süre önbelleğe al (geçici kesinti)
+  const partial = !extra.ok || (!photos.length && !wiki);
+  return json({ latin, taxon: nat.taxon, photos, wiki }, 200, partial ? "public, s-maxage=600" : CACHE);
 }

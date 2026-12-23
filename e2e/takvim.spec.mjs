@@ -33,7 +33,7 @@ test("tüm bitkiler: arama, yer, sıralama ve temizleme", async ({ page }) => {
   await page.goto("/#bitkiler");
   const q = page.getByRole("searchbox", { name: "Listede ara" });
   await q.fill("citrus");
-  await expect(page.locator(".pcard b")).toHaveText(["Limon ağacı"]);
+  await expect(page.locator(".pcard b")).toHaveText(["Limon ağacı", "Mandalina ağacı", "Portakal ağacı"]);
   await expect(q).toBeFocused();
   await q.fill("yokboylebirsey");
   await expect(page.getByText("Bu seçime uyan bitki yok")).toBeVisible();
@@ -44,7 +44,7 @@ test("tüm bitkiler: arama, yer, sıralama ve temizleme", async ({ page }) => {
   expect(await page.locator(".pcard").count()).toBeLessThan(all);
   await page.getByLabel("Nerede yetişecek").selectOption("");
   await page.getByLabel("Sırala", { exact: true }).and(page.locator("#bsort")).selectOption("new");
-  await expect(page.locator(".pcard b").first()).toHaveText("Bahçe bambusu");
+  await expect(page.locator(".pcard b").first()).toHaveText("Örgü para ağacı");
 });
 
 test("yedek: indir, veriyi sil, geri yükle; ikinci yükleme çoğaltmaz", async ({ page }) => {

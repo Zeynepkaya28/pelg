@@ -249,3 +249,36 @@ test("/api/page: gerçek bitki sayfası yapılandırılmış veri içerir", asyn
   assert.equal(ld[0].about.name, "Lale");
   assert.equal(ld[0].url, "https://pelg.vercel.app/bitki/lale");
 });
+
+test("/api/plant: Commons araması yoğunsa kategori fotoğrafları gelir, sonuç kısa süre önbelleğe alınır", async () => {
+  const real = globalThis.fetch;
+  const file = (title, license = "CC BY 4.0") => ({
+    title, imageinfo: [{
+      thumburl: `https://upload.wikimedia.org/thumb/${encodeURIComponent(title)}/1200px-a.jpg`,
+      descriptionurl: `https://commons.wikimedia.org/wiki/${encodeURIComponent(title)}`,
+      extmetadata: { LicenseShortName: { value: license }, Artist: { value: "Biri" } },
+    }],
+  });
+  let busy = true;
+  globalThis.fetch = async (u) => {
+    const url = new URL(String(u));
+    if (url.hostname !== "commons.wikimedia.org") return new Response("{}", { status: 503 });
+    if (url.searchParams.get("generator") === "search") {
+      return Response.json(busy ? { error: { code: "cirrussearch-too-busy-error" } } : { query: { pages: { 1: file("File:Aranan.jpg") } } });
+    }
+    return Response.json({ query: { pages: {
+      1: file("File:Deneme bitkisi dal.jpg"), 2: file("File:Pul 1998.jpg"),
+      3: file("File:Deneme bitkisi çizim.svg"), 4: file("File:Deneme bitkisi ticari.jpg", "CC BY-NC 4.0"),
+    } } });
+  };
+  try {
+    const get = () => plant(new Request("https://x/api/plant?latin=Deneme%20bitkisi"));
+    let r = await get();
+    assert.deepEqual((await r.json()).photos.map((p) => decodeURIComponent(p.page)), ["https://commons.wikimedia.org/wiki/File:Deneme bitkisi dal.jpg"]);
+    assert.match(r.headers.get("cache-control"), /s-maxage=600\b/);
+    busy = false;
+    r = await get();
+    assert.equal((await r.json()).photos.length, 1);
+    assert.match(r.headers.get("cache-control"), /s-maxage=604800/);
+  } finally { globalThis.fetch = real; }
+});

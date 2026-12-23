@@ -6067,5 +6067,975 @@ export const PLANTS = {
    "Phyllostachys aurea",
    "Bambu"
   ]
+ },
+ "sogan": {
+  "name": "Soğan",
+  "latin": "Allium cepa",
+  "blurb": "Arpacıktan kolayca yetişen mutfak sebzesi; saksıda taze soğan olarak birkaç haftada hazırdır.",
+  "colors": [
+   {
+    "n": "Sarı",
+    "m": "bereket"
+   },
+   {
+    "n": "Kırmızı",
+    "m": "güç"
+   },
+   {
+    "n": "Beyaz",
+    "m": "sadelik"
+   }
+  ],
+  "lookup": [
+   "Allium cepa",
+   "Soğan"
+  ]
+ },
+ "sarimsak": {
+  "name": "Sarımsak",
+  "latin": "Allium sativum",
+  "blurb": "Sonbaharda dikilen tek dişten yazın koca bir baş veren, bakımı en kolay sebzelerden.",
+  "colors": [
+   {
+    "n": "Beyaz",
+    "m": "korunma"
+   },
+   {
+    "n": "Mor",
+    "m": "güç"
+   }
+  ],
+  "lookup": [
+   "Allium sativum",
+   "Sarımsak"
+  ]
+ },
+ "patates": {
+  "name": "Patates",
+  "latin": "Solanum tuberosum",
+  "blurb": "Derin saksıda, hatta çuvalda bile yetişen yumrulu sebze; beyaz ve mor çiçekleri de güzeldir.",
+  "colors": [
+   {
+    "n": "Beyaz (çiçek)",
+    "m": "tokluk"
+   },
+   {
+    "n": "Mor (çiçek)",
+    "m": "bolluk"
+   }
+  ],
+  "lookup": [
+   "Solanum tuberosum",
+   "Patates"
+  ]
+ },
+ "bezelye": {
+  "name": "Bezelye",
+  "latin": "Pisum sativum",
+  "blurb": "Serin havayı seven, filesine tırmanan tatlı sebze; çocuklarla yetiştirmek için de uygundur.",
+  "colors": [
+   {
+    "n": "Beyaz (çiçek)",
+    "m": "masumiyet"
+   },
+   {
+    "n": "Yeşil",
+    "m": "tazelik"
+   }
+  ],
+  "lookup": [
+   "Pisum sativum",
+   "Bezelye"
+  ]
+ },
+ "bakla": {
+  "name": "Bakla",
+  "latin": "Vicia faba",
+  "blurb": "Kışı dışarıda geçirip baharda siyah benekli beyaz çiçekler açan, toprağı zenginleştiren sebze.",
+  "colors": [
+   {
+    "n": "Beyaz-siyah",
+    "m": "sabır"
+   },
+   {
+    "n": "Yeşil",
+    "m": "tazelik"
+   }
+  ],
+  "lookup": [
+   "Vicia faba",
+   "Bakla"
+  ]
+ },
+ "bamya": {
+  "name": "Bamya",
+  "latin": "Abelmoschus esculentus",
+  "blurb": "Ebegümeciyle akraba, krem rengi iri çiçekler açan sıcak iklim sebzesi.",
+  "colors": [
+   {
+    "n": "Krem (çiçek)",
+    "m": "zarafet"
+   },
+   {
+    "n": "Yeşil",
+    "m": "tazelik"
+   }
+  ],
+  "lookup": [
+   "Abelmoschus esculentus",
+   "Bamya"
+  ]
+ },
+ "lahana": {
+  "name": "Lahana",
+  "latin": "Brassica oleracea",
+  "blurb": "Sonbahar ve kışın serininde lezzetlenen, soğuğa dayanıklı yaprak sebzesi.",
+  "colors": [
+   {
+    "n": "Yeşil",
+    "m": "bereket"
+   },
+   {
+    "n": "Mor",
+    "m": "bolluk"
+   }
+  ],
+  "lookup": [
+   "Brassica oleracea",
+   "Lahana"
+  ]
+ },
+ "pirasa": {
+  "name": "Pırasa",
+  "latin": "Allium porrum",
+  "blurb": "Kış ortasında bile topraktan taze sökülebilen, az sorunlu kış sebzesi.",
+  "colors": [
+   {
+    "n": "Yeşil-beyaz",
+    "m": "dayanıklılık"
+   },
+   {
+    "n": "Mor (çiçek)",
+    "m": "zarafet"
+   }
+  ],
+  "lookup": [
+   "Allium porrum",
+   "Pırasa"
+  ]
+ },
+ "kereviz": {
+  "name": "Kereviz",
+  "latin": "Apium graveolens",
+  "blurb": "Kökü, sapı ve yaprağı kullanılan, neme düşkün kokulu sebze.",
+  "colors": [
+   {
+    "n": "Yeşil",
+    "m": "tazelik"
+   },
+   {
+    "n": "Krem (kök)",
+    "m": "sadelik"
+   }
+  ],
+  "lookup": [
+   "Apium graveolens",
+   "Kereviz"
+  ]
+ },
+ "pancar": {
+  "name": "Pancar",
+  "latin": "Beta vulgaris",
+  "blurb": "Hem kökü hem yaprağı yenen, saksıda da kolay sebze; pazı da aynı türdendir.",
+  "colors": [
+   {
+    "n": "Bordo",
+    "m": "canlılık"
+   },
+   {
+    "n": "Sarı",
+    "m": "neşe"
+   }
+  ],
+  "lookup": [
+   "Beta vulgaris",
+   "Pancar"
+  ]
+ },
+ "enginar": {
+  "name": "Enginar",
+  "latin": "Cynara cardunculus",
+  "blurb": "Gümüşi yaprakları ve mor devedikeni çiçeğiyle süs bitkisi kadar güzel, çok yıllık sebze.",
+  "colors": [
+   {
+    "n": "Mor",
+    "m": "umut"
+   },
+   {
+    "n": "Yeşil",
+    "m": "bereket"
+   }
+  ],
+  "lookup": [
+   "Cynara cardunculus",
+   "Enginar"
+  ]
+ },
+ "misir": {
+  "name": "Mısır",
+  "latin": "Zea mays",
+  "blurb": "Rüzgârla tozlaşan, bu yüzden tek sıra değil küme hâlinde ekilen uzun boylu yaz bitkisi.",
+  "colors": [
+   {
+    "n": "Sarı",
+    "m": "bereket"
+   },
+   {
+    "n": "Mor",
+    "m": "bolluk"
+   }
+  ],
+  "lookup": [
+   "Zea mays",
+   "Mısır (bitki)"
+  ]
+ },
+ "karpuz": {
+  "name": "Karpuz",
+  "latin": "Citrullus lanatus",
+  "blurb": "Geniş yer, bol güneş ve sıcak isteyen yazın simgesi; küçük çeşitleri filede de büyür.",
+  "colors": [
+   {
+    "n": "Kırmızı",
+    "m": "yaz sevinci"
+   },
+   {
+    "n": "Sarı (çiçek)",
+    "m": "neşe"
+   }
+  ],
+  "lookup": [
+   "Citrullus lanatus",
+   "Karpuz"
+  ]
+ },
+ "kavun": {
+  "name": "Kavun",
+  "latin": "Cucumis melo",
+  "blurb": "Olgunlaştığını kokusuyla haber veren, sıcak ve kuru havada tatlanan yaz meyvesi.",
+  "colors": [
+   {
+    "n": "Sarı",
+    "m": "tatlılık"
+   },
+   {
+    "n": "Turuncu",
+    "m": "sıcaklık"
+   }
+  ],
+  "lookup": [
+   "Cucumis melo",
+   "Kavun"
+  ]
+ },
+ "semizotu": {
+  "name": "Semizotu",
+  "latin": "Portulaca oleracea",
+  "blurb": "Etli yaprakları yoğurtla sevilen, sıcakta bile hızla büyüyen yaz yeşilliği.",
+  "colors": [
+   {
+    "n": "Yeşil",
+    "m": "tazelik"
+   },
+   {
+    "n": "Sarı (çiçek)",
+    "m": "neşe"
+   }
+  ],
+  "lookup": [
+   "Portulaca oleracea",
+   "Semizotu"
+  ]
+ },
+ "kiraz": {
+  "name": "Kiraz",
+  "latin": "Prunus avium",
+  "blurb": "Nisanda bembeyaz açan, haziranda ilk meyveleri veren ağaç; çoğu çeşit yanında tozlayıcı ister.",
+  "colors": [
+   {
+    "n": "Beyaz (çiçek)",
+    "m": "yenilenme"
+   },
+   {
+    "n": "Kırmızı (meyve)",
+    "m": "tatlı başlangıç"
+   }
+  ],
+  "lookup": [
+   "Prunus avium",
+   "Kiraz"
+  ]
+ },
+ "visne": {
+  "name": "Vişne",
+  "latin": "Prunus cerasus",
+  "blurb": "Kirazdan küçük ve dayanıklı; çoğu çeşidi tek başına meyve verir.",
+  "colors": [
+   {
+    "n": "Beyaz (çiçek)",
+    "m": "saflık"
+   },
+   {
+    "n": "Koyu kırmızı (meyve)",
+    "m": "canlılık"
+   }
+  ],
+  "lookup": [
+   "Prunus cerasus",
+   "Vişne"
+  ]
+ },
+ "seftali": {
+  "name": "Şeftali",
+  "latin": "Prunus persica",
+  "blurb": "Pembe çiçekleriyle baharı erken karşılayan, dikimden 2–3 yıl sonra meyve veren ağaç.",
+  "colors": [
+   {
+    "n": "Pembe (çiçek)",
+    "m": "uzun ömür"
+   },
+   {
+    "n": "Turuncu (meyve)",
+    "m": "tatlılık"
+   }
+  ],
+  "lookup": [
+   "Prunus persica",
+   "Şeftali"
+  ]
+ },
+ "kayisi": {
+  "name": "Kayısı",
+  "latin": "Prunus armeniaca",
+  "blurb": "Malatya'nın simgesi; martta açtığı için geç dondan en çok etkilenen meyvelerden.",
+  "colors": [
+   {
+    "n": "Açık pembe (çiçek)",
+    "m": "umut"
+   },
+   {
+    "n": "Turuncu (meyve)",
+    "m": "bereket"
+   }
+  ],
+  "lookup": [
+   "Prunus armeniaca",
+   "Kayısı"
+  ]
+ },
+ "erik": {
+  "name": "Erik",
+  "latin": "Prunus domestica",
+  "blurb": "Ekşi yeşilinden tatlı mürdümüne kadar çeşidi bol, bakımı kolay meyve ağacı.",
+  "colors": [
+   {
+    "n": "Beyaz (çiçek)",
+    "m": "dayanıklılık"
+   },
+   {
+    "n": "Mor (meyve)",
+    "m": "bolluk"
+   }
+  ],
+  "lookup": [
+   "Prunus domestica",
+   "Erik"
+  ]
+ },
+ "armut": {
+  "name": "Armut",
+  "latin": "Pyrus communis",
+  "blurb": "Beyaz çiçekli, uzun ömürlü ağaç; meyvesi dalda değil toplandıktan sonra olgunlaşır.",
+  "colors": [
+   {
+    "n": "Beyaz (çiçek)",
+    "m": "rahatlık"
+   },
+   {
+    "n": "Yeşil-sarı (meyve)",
+    "m": "uzun ömür"
+   }
+  ],
+  "lookup": [
+   "Pyrus communis",
+   "Armut"
+  ]
+ },
+ "ayva": {
+  "name": "Ayva",
+  "latin": "Cydonia oblonga",
+  "blurb": "Mayısta iri açık pembe çiçekler, ekimde mis kokulu sarı meyveler veren küçük ağaç.",
+  "colors": [
+   {
+    "n": "Açık pembe (çiçek)",
+    "m": "sevgi"
+   },
+   {
+    "n": "Sarı (meyve)",
+    "m": "bereket"
+   }
+  ],
+  "lookup": [
+   "Cydonia oblonga",
+   "Ayva"
+  ]
+ },
+ "portakal": {
+  "name": "Portakal ağacı",
+  "latin": "Citrus sinensis",
+  "blurb": "Kokulu beyaz çiçeği ve kış boyu dalda duran meyvesiyle ılık bölgelerin ağacı; saksıda da yaşar.",
+  "colors": [
+   {
+    "n": "Beyaz (çiçek)",
+    "m": "masumiyet ve evlilik"
+   },
+   {
+    "n": "Turuncu (meyve)",
+    "m": "bolluk"
+   }
+  ],
+  "lookup": [
+   "Citrus sinensis",
+   "Portakal"
+  ]
+ },
+ "mandalina": {
+  "name": "Mandalina ağacı",
+  "latin": "Citrus reticulata",
+  "blurb": "Turunçgillerin soğuğa en dayanıklılarından; kompakt boyuyla saksıya da uygundur.",
+  "colors": [
+   {
+    "n": "Beyaz (çiçek)",
+    "m": "saflık"
+   },
+   {
+    "n": "Turuncu (meyve)",
+    "m": "şans"
+   }
+  ],
+  "lookup": [
+   "Citrus reticulata",
+   "Mandalina"
+  ]
+ },
+ "bogurtlen": {
+  "name": "Böğürtlen",
+  "latin": "Rubus fruticosus",
+  "blurb": "Çit boyunca uzanan dalları yaz sonunda siyah meyveyle dolan, çok kolay çalı.",
+  "colors": [
+   {
+    "n": "Beyaz-pembe (çiçek)",
+    "m": "koruma"
+   },
+   {
+    "n": "Siyah (meyve)",
+    "m": "bolluk"
+   }
+  ],
+  "lookup": [
+   "Rubus fruticosus",
+   "Böğürtlen"
+  ]
+ },
+ "findik": {
+  "name": "Fındık",
+  "latin": "Corylus avellana",
+  "blurb": "Karadeniz'in simgesi; kışın sarı püsküller sarkıtan, çok gövdeli büyük çalı.",
+  "colors": [
+   {
+    "n": "Sarı (püskül)",
+    "m": "bilgelik"
+   },
+   {
+    "n": "Kahverengi (meyve)",
+    "m": "bereket"
+   }
+  ],
+  "lookup": [
+   "Corylus avellana",
+   "Fındık"
+  ]
+ },
+ "antepfistigi": {
+  "name": "Antep fıstığı",
+  "latin": "Pistacia vera",
+  "blurb": "Kurak ve sıcak yazın ağacı; meyve için bir erkek ve bir dişi ağaç gerekir.",
+  "colors": [
+   {
+    "n": "Yeşil (iç)",
+    "m": "bolluk"
+   },
+   {
+    "n": "Pembe (salkım)",
+    "m": "bereket"
+   }
+  ],
+  "lookup": [
+   "Pistacia vera",
+   "Antep fıstığı"
+  ]
+ },
+ "kestane": {
+  "name": "Kestane",
+  "latin": "Castanea sativa",
+  "blurb": "Haziranda krem püsküller, sonbaharda dikenli kabuklar içinde meyve veren görkemli orman ağacı.",
+  "colors": [
+   {
+    "n": "Krem (çiçek)",
+    "m": "adalet"
+   },
+   {
+    "n": "Kahverengi (meyve)",
+    "m": "bolluk"
+   }
+  ],
+  "lookup": [
+   "Castanea sativa",
+   "Kestane"
+  ]
+ },
+ "yenidunya": {
+  "name": "Yeni dünya",
+  "latin": "Eriobotrya japonica",
+  "blurb": "Sonbaharda açıp ilkbaharda ilk meyveyi veren, iri yapraklı her dem yeşil Akdeniz ağacı.",
+  "colors": [
+   {
+    "n": "Krem (çiçek)",
+    "m": "tatlı bekleyiş"
+   },
+   {
+    "n": "Turuncu (meyve)",
+    "m": "bereket"
+   }
+  ],
+  "lookup": [
+   "Eriobotrya japonica",
+   "Malta eriği"
+  ]
+ },
+ "kizilcik": {
+  "name": "Kızılcık",
+  "latin": "Cornus mas",
+  "blurb": "Şubat sonunda yapraksız dallarda sarı açan, yaz sonunda ekşi kırmızı meyve veren dayanıklı ağaççık.",
+  "colors": [
+   {
+    "n": "Sarı (çiçek)",
+    "m": "dayanıklılık"
+   },
+   {
+    "n": "Kırmızı (meyve)",
+    "m": "sağlık dileği"
+   }
+  ],
+  "lookup": [
+   "Cornus mas",
+   "Cornus mas"
+  ]
+ },
+ "kusburnu": {
+  "name": "Kuşburnu",
+  "latin": "Rosa canina",
+  "blurb": "Haziranda açık pembe yalınkat güller, sonbaharda kırmızı meyveler veren yabani gül.",
+  "colors": [
+   {
+    "n": "Açık pembe (çiçek)",
+    "m": "sade sevgi"
+   },
+   {
+    "n": "Kırmızı (meyve)",
+    "m": "canlılık"
+   }
+  ],
+  "lookup": [
+   "Rosa canina",
+   "Kuşburnu"
+  ]
+ },
+ "mango": {
+  "name": "Mango",
+  "latin": "Mangifera indica",
+  "blurb": "Çekirdekten kolay çimlenen tropik ağaç; evde yaprak bitkisi olarak yaşar, meyve vermesi zordur.",
+  "colors": [
+   {
+    "n": "Kızıl yeşil",
+    "m": "bolluk"
+   },
+   {
+    "n": "Turuncu (meyve)",
+    "m": "sevgi"
+   }
+  ],
+  "lookup": [
+   "Mangifera indica",
+   "Mango"
+  ]
+ },
+ "ejdermeyvesi": {
+  "name": "Ejder meyvesi",
+  "latin": "Selenicereus undatus",
+  "blurb": "Gece açan dev beyaz çiçekleri ve pembe meyvesiyle tırmanıcı kaktüs; Akdeniz seralarında yetişir.",
+  "colors": [
+   {
+    "n": "Beyaz (çiçek)",
+    "m": "gece güzelliği"
+   },
+   {
+    "n": "Pembe (meyve)",
+    "m": "cesaret"
+   }
+  ],
+  "lookup": [
+   "Selenicereus undatus",
+   "Pitaya"
+  ]
+ },
+ "akasya": {
+  "name": "Yalancı akasya",
+  "latin": "Robinia pseudoacacia",
+  "blurb": "Mayısta bal kokulu beyaz salkımlarla dolan, akasya balının kaynağı hızlı büyüyen ağaç.",
+  "colors": [
+   {
+    "n": "Beyaz",
+    "m": "gizli sevgi"
+   },
+   {
+    "n": "Pembe",
+    "m": "zarafet"
+   }
+  ],
+  "lookup": [
+   "Robinia pseudoacacia",
+   "Yalancı akasya"
+  ]
+ },
+ "atkestanesi": {
+  "name": "At kestanesi",
+  "latin": "Aesculus hippocastanum",
+  "blurb": "Mayısta mum gibi dikilen beyaz çiçekleriyle parkların büyük gölge ağacı; meyvesi yenmez.",
+  "colors": [
+   {
+    "n": "Beyaz",
+    "m": "görkem"
+   },
+   {
+    "n": "Pembe",
+    "m": "canlılık"
+   }
+  ],
+  "lookup": [
+   "Aesculus hippocastanum",
+   "At kestanesi"
+  ]
+ },
+ "hus": {
+  "name": "Huş ağacı",
+  "latin": "Betula pendula",
+  "blurb": "Beyaz gövdesi ve titreyen ince yapraklarıyla kışın bile güzel, zarif bir ağaç.",
+  "colors": [
+   {
+    "n": "Beyaz (gövde)",
+    "m": "yeni başlangıç"
+   },
+   {
+    "n": "Sarı (sonbahar)",
+    "m": "ışık"
+   }
+  ],
+  "lookup": [
+   "Betula pendula",
+   "Huş"
+  ]
+ },
+ "karacam": {
+  "name": "Karaçam",
+  "latin": "Pinus nigra",
+  "blurb": "Anadolu dağlarının koyu yeşil çamı; soğuğa, kuraklığa ve rüzgâra dayanıklıdır.",
+  "colors": [
+   {
+    "n": "Koyu yeşil",
+    "m": "dayanıklılık"
+   },
+   {
+    "n": "Kahverengi (kozalak)",
+    "m": "kalıcılık"
+   }
+  ],
+  "lookup": [
+   "Pinus nigra",
+   "Karaçam"
+  ]
+ },
+ "ladin": {
+  "name": "Ladin",
+  "latin": "Picea abies",
+  "blurb": "Koni biçimli, serin iklim ağacı; saksılısı yılbaşında kısa süre içeride durabilir.",
+  "colors": [
+   {
+    "n": "Yeşil",
+    "m": "umut"
+   },
+   {
+    "n": "Mavi-gri",
+    "m": "huzur"
+   }
+  ],
+  "lookup": [
+   "Picea abies",
+   "Avrupa ladini"
+  ]
+ },
+ "igde": {
+  "name": "İğde",
+  "latin": "Elaeagnus angustifolia",
+  "blurb": "Gümüşi yaprağı ve mayıs sonunda bütün sokağı saran kokusuyla İç Anadolu'nun ağacı.",
+  "colors": [
+   {
+    "n": "Sarı (çiçek)",
+    "m": "özlem"
+   },
+   {
+    "n": "Gümüşi",
+    "m": "dayanıklılık"
+   }
+  ],
+  "lookup": [
+   "Elaeagnus angustifolia",
+   "İğde"
+  ]
+ },
+ "alic": {
+  "name": "Alıç",
+  "latin": "Crataegus monogyna",
+  "blurb": "Mayısta bembeyaz açan, sonbaharda küçük kırmızı meyveler veren dikenli ağaççık.",
+  "colors": [
+   {
+    "n": "Beyaz (çiçek)",
+    "m": "umut"
+   },
+   {
+    "n": "Kırmızı (meyve)",
+    "m": "kalp"
+   }
+  ],
+  "lookup": [
+   "Crataegus monogyna",
+   "Adi alıç"
+  ]
+ },
+ "oyaagaci": {
+  "name": "Oya ağacı",
+  "latin": "Lagerstroemia indica",
+  "blurb": "Yazın en sıcağında krep gibi buruşuk pembe salkımlar açan, küçük bahçeye uygun ağaç.",
+  "colors": [
+   {
+    "n": "Pembe",
+    "m": "zarafet"
+   },
+   {
+    "n": "Mor",
+    "m": "incelik"
+   },
+   {
+    "n": "Beyaz",
+    "m": "saflık"
+   },
+   {
+    "n": "Kırmızı",
+    "m": "tutku"
+   }
+  ],
+  "lookup": [
+   "Lagerstroemia indica",
+   "Oya ağacı"
+  ]
+ },
+ "gulibrisim": {
+  "name": "Gülibrişim",
+  "latin": "Albizia julibrissin",
+  "blurb": "Haziran–ağustosta pembe ipek püskülü gibi açan, yaprakları gece kapanan gölge ağacı.",
+  "colors": [
+   {
+    "n": "Pembe",
+    "m": "mutlu yuva"
+   },
+   {
+    "n": "Krem",
+    "m": "huzur"
+   }
+  ],
+  "lookup": [
+   "Albizia julibrissin",
+   "Gülibrişim"
+  ]
+ },
+ "forsitya": {
+  "name": "Forsitya",
+  "latin": "Forsythia × intermedia",
+  "blurb": "Mart başında yapraktan önce sapsarı açan, baharı ilk haber veren çalı.",
+  "colors": [
+   {
+    "n": "Sarı",
+    "m": "beklenti ve bahar"
+   },
+   {
+    "n": "Açık sarı",
+    "m": "neşe"
+   }
+  ],
+  "lookup": [
+   "Forsythia intermedia",
+   "Forsythia"
+  ]
+ },
+ "karayemis": {
+  "name": "Karayemiş",
+  "latin": "Prunus laurocerasus",
+  "blurb": "Parlak, her dem yeşil yapraklarıyla sık çit yapan; Karadeniz'de olgun meyvesi yenen çalı.",
+  "colors": [
+   {
+    "n": "Beyaz (çiçek)",
+    "m": "zafer"
+   },
+   {
+    "n": "Siyah (meyve)",
+    "m": "bereket"
+   }
+  ],
+  "lookup": [
+   "Prunus laurocerasus",
+   "Karayemiş"
+  ]
+ },
+ "agachatmi": {
+  "name": "Ağaç hatmi",
+  "latin": "Hibiscus syriacus",
+  "blurb": "Temmuzdan ekime kadar durmadan açan, Çin gülünün soğuğa dayanıklı akrabası.",
+  "colors": [
+   {
+    "n": "Mor",
+    "m": "incelik"
+   },
+   {
+    "n": "Beyaz",
+    "m": "saflık"
+   },
+   {
+    "n": "Pembe",
+    "m": "kalıcı güzellik"
+   },
+   {
+    "n": "Mavi",
+    "m": "dinginlik"
+   }
+  ],
+  "lookup": [
+   "Hibiscus syriacus",
+   "Ağaç hatmi"
+  ]
+ },
+ "kapari": {
+  "name": "Kapari",
+  "latin": "Capparis spinosa",
+  "blurb": "Taş duvarlarda, susuz toprakta büyüyen; uzun mor ercikli beyaz çiçekleri bir gün açan çalı.",
+  "colors": [
+   {
+    "n": "Beyaz-mor",
+    "m": "direnç"
+   },
+   {
+    "n": "Yeşil",
+    "m": "sadelik"
+   }
+  ],
+  "lookup": [
+   "Capparis spinosa",
+   "Kapari"
+  ]
+ },
+ "safran": {
+  "name": "Safran",
+  "latin": "Crocus sativus",
+  "blurb": "Ekim sonunda açan mor çiçeğinin üç kırmızı tepeciği dünyanın en pahalı baharatı olan çiğdem.",
+  "colors": [
+   {
+    "n": "Mor",
+    "m": "neşe ve değer"
+   },
+   {
+    "n": "Kırmızı (tepecik)",
+    "m": "kıymet"
+   }
+  ],
+  "lookup": [
+   "Crocus sativus",
+   "Safran"
+  ]
+ },
+ "karahindiba": {
+  "name": "Karahindiba",
+  "latin": "Taraxacum officinale",
+  "blurb": "Baharda çayırları sarıya boyayan, üflenince uçuşan tohumlarıyla bilinen yenebilir yabani ot.",
+  "colors": [
+   {
+    "n": "Sarı",
+    "m": "dilek ve umut"
+   },
+   {
+    "n": "Beyaz (tohum)",
+    "m": "dileğin gerçekleşmesi"
+   }
+  ],
+  "lookup": [
+   "Taraxacum officinale",
+   "Karahindiba"
+  ]
+ },
+ "corekotu": {
+  "name": "Çörek otu",
+  "latin": "Nigella sativa",
+  "blurb": "İnce yaprakları arasında açık mavi çiçekler açan, siyah tohumları çöreklere serpilen bitki.",
+  "colors": [
+   {
+    "n": "Açık mavi",
+    "m": "şifa dileği"
+   },
+   {
+    "n": "Beyaz",
+    "m": "sadelik"
+   }
+  ],
+  "lookup": [
+   "Nigella sativa",
+   "Çörek otu"
+  ]
+ },
+ "pasira": {
+  "name": "Örgü para ağacı",
+  "latin": "Pachira aquatica",
+  "blurb": "Örülmüş gövdesi ve el biçimli yapraklarıyla şans getirdiğine inanılan kolay ev ağacı.",
+  "colors": [
+   {
+    "n": "Yeşil",
+    "m": "şans ve bereket"
+   },
+   {
+    "n": "Krem (çiçek)",
+    "m": "bolluk"
+   }
+  ],
+  "lookup": [
+   "Pachira aquatica",
+   "Pachira aquatica"
+  ]
  }
 };
