@@ -2701,6 +2701,7 @@ function setPetMode(on){
   if(document.getElementById("v-renkler").classList.contains("on")) renderColors();
   if(document.getElementById("v-pazar").classList.contains("on")) renderMarket();
   if(document.getElementById("v-bitkiler").classList.contains("on")) renderBrowse();
+  if(document.getElementById("v-ozel-gunler").classList.contains("on")) renderOccasions();
 }
 document.querySelectorAll("input.petmode").forEach(c=>{ c.checked=petMode; c.addEventListener("change",()=>setPetMode(c.checked)); });
 
@@ -2980,6 +2981,76 @@ function renderCalendar(){
 }
 
 /* =========================================================
+   8e. ÖZEL GÜN REHBERİ — hangi gün, hangi çiçek; anlamlar bitkinin renk verisinden gelir
+   ========================================================= */
+/* ozelgun-basla */
+const nthSunday=(y,m,n)=>{ const first=new Date(y,m,1).getDay(); return new Date(y,m,1+(7-first)%7+(n-1)*7); };
+// p: [bitki, renk adı, neden]
+const OCCASIONS=[
+  {k:"sevgililer",t:"Sevgililer Günü",on:y=>new Date(y,1,14),d:"Kırmızı gül klasiktir ama tek seçenek değil. O hafta çiçekçiler yoğun olur; birkaç gün önceden ayırt.",
+    p:[["gul","Kırmızı","En bilinen aşk çiçeği."],["lale","Kırmızı","Güle göre sade; şubat tam mevsimi."],["orkide","Pembe","Buketten çok daha uzun, haftalarca açık kalır."],["antoryum","Kırmızı","Kalp biçimli, evde yaşamaya devam eder."],["karanfil","Kırmızı","Vazoda en uzun dayananlardan."]]},
+  {k:"kadinlar",t:"Dünya Kadınlar Günü",on:y=>new Date(y,2,8),d:"Birçok ülkede 8 Mart'ın simgesi mimozadır.",
+    p:[["mimoza","Sarı","Günün geleneksel çiçeği."],["lale","Mor","Mart ayında mevsiminde."],["frezya","Sarı","Hoş kokulu ve zarif."],["gerbera","Turuncu","Canlı renkli, neşeli bir seçim."]]},
+  {k:"anneler",t:"Anneler Günü",on:y=>nthSunday(y,4,2),d:"Mayısın ikinci pazarı. Saksı bitkisi, buketten uzun ömürlü bir hatıra olur.",
+    p:[["karanfil","Pembe","Bu günün geleneksel çiçeği."],["sakayik","Pembe","Mayıs, en güzel zamanı."],["orkide","Beyaz","Haftalarca çiçekte kalır."],["ortanca","Pembe","Çiçeği geçince bahçeye dikilebilir."],["menekse","Mor","Pencere önünde yıl boyu açar."]]},
+  {k:"babalar",t:"Babalar Günü",on:y=>nthSunday(y,5,3),d:"Haziranın üçüncü pazarı. Bakımı kolay ya da işe yarayan bitkiler iyi gider.",
+    p:[["zeytin","Yeşil","Yıllarca yaşar, balkonda da olur."],["aycicegi","Sarı","Haziranda mevsiminde."],["biberiye","Yeşil","Mangalın yanına yakışır."],["zz","Yeşil","Sulamayı unutana göre."],["sukulent","Mavi-yeşil","Masa üstünde az ilgi ister."]]},
+  {k:"ogretmenler",t:"Öğretmenler Günü",on:y=>new Date(y,10,24),d:"Sınıfça alınacaksa tek bir saksı, küçük buketlerden daha kalıcı olur.",
+    p:[["kasimpati","Sarı","Kasım ayının çiçeği."],["gerbera","Pembe","Hayranlık anlatan tek dal bile yeter."],["orkide","Mor","Birlikte alınacak kalıcı bir hediye."],["menekse","Mor","Masaya sığan küçük saksı."]]},
+  {k:"yilbasi",t:"Yılbaşı",on:y=>new Date(y,11,31),d:"Kışın açan saksılar sofrayı süsler, yeni yılda da büyür.",
+    p:[["ataturkcicegi","Kırmızı","Yılbaşının simgesi; soğukta bekletme, taşırken sar."],["yilbasikaktusu","Pembe","Aralık ayında açar."],["amarilis","Kırmızı","Büyük ve gösterişli."],["siklamen","Kırmızı","Serin odayı sever."],["bambu","Yeşil","Yeni yıla şans dileği."]]},
+  {k:"dogumgunu",t:"Doğum günü",d:"Sevdiği rengi biliyorsan ondan başla; bilmiyorsan neşeli renkler güvenlidir.",
+    p:[["gerbera","Sarı","Neşeli ve uzun ömürlü."],["gul","Pembe","Hayranlık ve minnet."],["lale","Sarı","Kış sonu ve bahar doğum günleri için."],["orkide","Pembe","Uzun süre kalacak bir hediye."]]},
+  {k:"yeniev",t:"Yeni ev",d:"Ev sahibinin bakım tecrübesini bilmiyorsan zor ölen bir bitki seç.",
+    p:[["zeytin","Yeşil","Balkonu ya da bahçesi olana."],["paraagaci","Yeşil","Bolluk ve bereket dileği."],["pasakilici","Sarı kenarlı","Az ışıkta, az suyla yaşar."],["kurdele","Yeşil-beyaz","Kolay çoğalır, evcil hayvana zararsız."],["feslegen","Yeşil","Mutfağa küçük bir hediye."]]},
+  {k:"yeniis",t:"Yeni iş ve açılış",d:"Ofiste gün ışığı azdır; dayanıklı, büyük yapraklılar uzun kalır.",
+    p:[["bambu","Yeşil","Şans dileği, masaya sığar."],["zz","Yeşil","Az ışığa ve tatil haftalarına dayanır."],["kaucuk","Koyu yeşil","Girişe yakışan boylu bitki."],["orkide","Mor","Resmî ve şık."]]},
+  {k:"gecmisolsun",t:"Geçmiş olsun",d:"Hastaneler çiçek kabul etmeyebilir, önce sor. Yoğun kokulu ve çok polenli çiçeklerden kaçın.",
+    p:[["gerbera","Turuncu","Neredeyse kokusuz, neşeli."],["orkide","Beyaz","Kokusu hafif, bakımı az."],["sukulent","Mavi-yeşil","Kokusuz ve küçük; eve de götürülür."],["menekse","Mor","Kokusuz küçük saksı."]]},
+  {k:"ozur",t:"Özür ve gönül alma",d:"Çiçeğin yanına iki satır not eklemek, büyük buketten etkilidir.",
+    p:[["sumbul","Mor","Çiçek dilinde açıkça af dileme."],["lale","Beyaz","Af ve saygı."],["ortanca","Mavi","Anlayış ve af."],["barisicegi","Beyaz","Adı üstünde."]]},
+  {k:"bassagligi",t:"Başsağlığı",d:"Sade ve beyaz ağırlıklı seçimler uygundur. Aile çelenk yerine bağış istiyorsa ona uy.",
+    p:[["gala","Beyaz","Sade ve ağırbaşlı."],["orkide","Beyaz","Zarafet ve saygı."],["zambak","Beyaz","Geleneksel taziye çiçeği; kedili eve gönderme."],["kasimpati","Beyaz","Birçok kültürde anma çiçeği."]]}
+];
+function nextOccasions(now){ // tarihi olanlar, en yakından başlayarak
+  const day=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  return OCCASIONS.filter(o=>o.on).map(o=>{ let d=o.on(day.getFullYear()); if(d<day) d=o.on(day.getFullYear()+1); return {o,d,left:Math.round((d-day)/864e5)}; }).sort((a,b)=>a.left-b.left);
+}
+/* ozelgun-bitir */
+const leftText=n=>n===0?"Bugün":n===1?"Yarın":`${n} gün kaldı`;
+let occKey=null;
+function renderOccasions(){
+  const up=nextOccasions(new Date()), order=[...up.map(x=>x.o),...OCCASIONS.filter(o=>!o.on)];
+  occKey??=order[0].k;
+  const o=OCCASIONS.find(x=>x.k===occKey), when=up.find(x=>x.o===o);
+  document.title=`Özel gün rehberi — ${SITE_TITLE}`;
+  const pet=el("label",{class:"chip check"},el("input",{type:"checkbox",class:"petmode",onchange:e=>{ setPetMode(e.target.checked); document.querySelector("#occchips input")?.focus(); }}),"Evcil hayvan dostu");
+  pet.querySelector("input").checked=petMode;
+  document.getElementById("occchips").replaceChildren(
+    ...order.map(x=>el("button",{type:"button",class:"chip","aria-pressed":String(x===o),onclick:()=>{ occKey=x.k; renderOccasions(); document.querySelector('#occchips [aria-pressed="true"]')?.focus(); }},x.t)),pet);
+  const picks=o.p.map(([id,color,why])=>({f:BY_ID[id],ci:Math.max(0,BY_ID[id].colors.findIndex(c=>c.n===color)),why})), shown=petMode?picks.filter(x=>isPetSafe(x.f)):picks;
+  const open=(x,e)=>{ e.preventDefault(); history.pushState(null,"",plantPath(x.f,x.ci)); showFlower(x.f,x.ci,{history:"none"}); route(); scrollTo({top:0}); };
+  const shop=x=>{ mQuery=x.f.name; document.getElementById("mq").value=x.f.name; for(const id of ["fcat","fcity"]) document.getElementById(id).value=""; for(const id of ["fstock","ffav"]) document.getElementById(id).checked=false; location.hash="pazar"; };
+  document.getElementById("occbox").replaceChildren(...nodes(
+    el("h2",null,o.t,when?el("span",{class:"muted",text:`${new Intl.DateTimeFormat("tr-TR",{day:"numeric",month:"long",weekday:"long"}).format(when.d)} · ${leftText(when.left)}`}):null),
+    el("p",{class:"occ-tip",text:o.d}),
+    shown.length?el("div",{class:"pgrid"},...shown.map(x=>{ const c=x.f.colors[x.ci], img=el("img",{alt:"",decoding:"async"}); browseThumb(x.f,img);
+      return el("article",{class:"pcard occ"},
+        el("span",{class:"pc-ph"},img,isPetSafe(x.f)?el("span",{class:"pc-pet",title:"Kedi ve köpekler için zehirsiz"},svg(ICON.paw)):null),
+        el("div",{class:"pc-body"},el("a",{class:"occ-nm",href:plantPath(x.f,x.ci),onclick:e=>open(x,e)},x.f.name),
+          el("span",{class:"occ-color"},el("span",{class:"dot",style:`background:${safeHex(c.hex)}`}),`${c.n}: ${c.m}`),
+          el("p",{text:x.why}),
+          el("button",{type:"button",class:"linkbtn small",onclick:()=>shop(x),"aria-label":`${x.f.name}: çiçekçilerde ara`},"Çiçekçilerde ara"))); }))
+      :el("div",{class:"empty"},el("h3",{text:"Bu gün için evcil hayvan dostu önerimiz yok"}),el("p",{text:"Süzgeci kapatırsan bütün önerileri görürsün."})),
+    petMode&&picks.length>shown.length&&shown.length?el("p",{class:"muted",text:`${picks.length-shown.length} zehirli bitki gizlendi.`}):null));
+}
+function paintOccasionLink(){
+  const a=document.getElementById("occlink"), n=nextOccasions(new Date())[0]; if(!a) return;
+  a.textContent=n.left<=30?`${n.o.t} çiçekleri: ${leftText(n.left).toLocaleLowerCase("tr")}`:"Özel gün rehberi";
+  a.onclick=()=>{ if(n.left<=30) occKey=n.o.k; };
+}
+
+/* =========================================================
    9a. KAYDIRINCA SAÇILAN TAÇ YAPRAKLAR (2B tuval, hafif)
    Aşağı kaydırdıkça seçili çiçeğin renginde yapraklar sahneden kopup ekrana dağılır.
    prefers-reduced-motion açıksa hiç çalışmaz; sekme gizliyken durur.
@@ -3042,7 +3113,7 @@ function cleanMy(raw){ // tarayıcıdaki kayıt da, yedek dosyası da güvenilme
   return (Array.isArray(raw)?raw:[]).filter(x=>x&&typeof x.id==="string"&&Object.hasOwn(BY_ID,x.id)&&!seen.has(x.id)&&seen.add(x.id)).filter(x=>x&&BY_ID[x.id]).slice(0,60).map(x=>({
       id:x.id, ci:Math.max(0,Math.min(BY_ID[x.id].colors.length-1,Math.floor(+x.ci||0))),
       every:INTERVALS.includes(+x.every)?+x.every:WATER_DAYS[BY_ID[x.id].care.water[0]]||7,
-      last:validTime(x.last)?+x.last:Date.now(), added:validTime(x.added)?+x.added:Date.now()}));
+      last:validTime(x.last)?+x.last:Date.now(), added:validTime(x.added)?+x.added:Date.now(), ...(x.in===true?{in:true}:{})})); // in: "içeri aldım" denmiş
 }
 const validTime=t=>Number.isFinite(+t)&&+t>0&&+t<=Date.now()+DAY;
 function loadMy(){ try{ return cleanMy(JSON.parse(localStorage.getItem(MY_KEY)||"[]")); }catch(e){ return []; } }
@@ -3080,6 +3151,7 @@ function renderMy(){
   const fmt=t=>new Intl.DateTimeFormat("tr-TR",{weekday:"long",day:"numeric",month:"long"}).format(t);
   const update=(id,fn)=>{ const l=loadMy(); const x=l.find(y=>y.id===id); if(x){ fn(x,l); saveMy(l.filter(y=>!y.gone)); } renderMy(); };
   box.replaceChildren(
+    weatherBox(list),
     el("ul",{class:"mylist"},...list.map(x=>{
       const f=BY_ID[x.id], c=f.colors[x.ci], n=daysLeft(x);
       const sel=el("select",{"aria-label":`${f.name} sulama aralığı`,onchange:e=>update(x.id,y=>{ y.every=+e.target.value; })},
@@ -3094,6 +3166,7 @@ function renderMy(){
           el("button",{class:n<=0?"btn":"btn ghost",type:"button",onclick:()=>{ jAdd({plant:x.id,t:Date.now(),kind:"water",text:"",h:0,photo:null}); update(x.id,y=>{ y.last=Date.now(); }); }},"Suladım"),
           sel,
           el("button",{class:"btn ghost jbtn",type:"button","data-id":x.id,onclick:()=>openJournal(x)},"Günlük"),
+          x.in?el("button",{class:"linkbtn small",type:"button",title:"İçerideyken don ve sıcak uyarısı verilmez",onclick:()=>update(x.id,y=>{ delete y.in; })},"Dışarı çıkardım"):null,
           el("button",{class:"linkbtn small",type:"button",onclick:()=>{ if(confirm(`${f.name} listenden çıkarılsın mı? Bu bitkinin günlüğü de silinir.`)){ jDelPlant(x.id); update(x.id,y=>{ y.gone=true; }); } }},"Çıkar")));
     })),
     el("div",{class:"row mytools"},
@@ -3101,6 +3174,73 @@ function renderMy(){
     pushBox(),
     backupBox(true),
     el("p",{class:"muted",text:"Takvim dosyası, telefonunun takviminde her bitki için tekrarlayan bir sulama hatırlatması oluşturur."}));
+}
+/* --- don ve sıcak uyarısı: seçilen ilin tahmini × bitkinin soğuk eşiği --- */
+/* hava-basla */
+// Bu sıcaklıkta ya da altında dışarıdaki bitki korunmalı (°C). Bakım kartında "−15–30 °C" gibi eksi alt sınır yazanlar oradan okunur.
+const COLD={
+  "10":"pasakilici feslegen dikenlertaci plumeria zencefil zerdecal kolius mandevilla hibiskus begonya muz",
+  "5":"kaktus aloe sukulent paraagaci yukka kalanso esekkuyrugu orkidekaktusu fenercicegi melekborusu begonvil gerbera cennetkusu avokado domates biber patlican salatalik kabak fasulye atescicegi horozibigi gomfrena rozetcicegi tere limonotu stevya fusya lantana sardunya plumbago camguzeli torenya sumbulteber alevzambagi kana",
+  "2":"limon sikas aeonium petunya kadife zinya kozmos portulaka mine bakopa lobelya bidens vapurdumani latincicegi gunduzsefasi aycicegi glayol dalya gala aksamsefasi anason siklamen cancicegi agapantus",
+  "-2":"gazanya nemesya diasya afrikapapatyasi agav protea ranunkulus anemon frezya limonyum olmezcicek lisyantus cuhacicegi marul kisnis dereotu kumzambagi alstromerya kokulubezelye",
+  "-5":"cilek nane biberiye yasemin zakkum kamelya aslanagzi sebboy aynisefa karanfil kasimpati mercankosk adacayi kekik rezene maydanoz roka turp havuc ispanak melisa ortanca caypapatyasi"
+};
+const COLD_BY_ID=Object.fromEntries(Object.entries(COLD).flatMap(([t,ids])=>ids.split(" ").map(id=>[id,+t])));
+const coldLimit=f=>{ const m=f.care.temp.match(/^[−-](\d+)/); return COLD_BY_ID[f.id]??(m?-m[1]:null); }; // null: soğuğa dayanıklı
+const HOT_DAY=35;
+const heatShy=f=>{ const m=f.care.temp.match(/[–-](\d+) °C/); return f.care.water[0]===3||(!!m&&+m[1]<=25); };
+const isOutdoor=f=>(PLACES[f.id]||[]).some(p=>p==="balkon"||p==="bahce");
+function weatherAlerts(plants,w){
+  const cold=[], heat=[], out=plants.filter(isOutdoor);
+  for(const f of out){
+    const lim=coldLimit(f), n=lim===null?null:w.nights.find(x=>x.min<=lim);
+    if(n) cold.push({f,n,todo:lim>=2?((PLACES[f.id].includes("bahce")?"Saksıdaysa içeri al, topraktaysa üstünü ört.":"Dışarıdaysa içeri al.")):"Kökünü malçla; saksıdaysa duvar dibine çek ve sar."});
+    const h=heatShy(f)?w.days.find(x=>x.max>=HOT_DAY):null;
+    if(h) heat.push({f,n:h,todo:"Sabah erken derin sula, öğle güneşinden koru."});
+  }
+  return {cold:cold.sort((a,b)=>a.n.d<b.n.d?-1:a.n.d>b.n.d?1:0),heat};
+}
+/* hava-bitir */
+const CITY_NAMES="Adana,Adıyaman,Afyonkarahisar,Ağrı,Aksaray,Amasya,Ankara,Antalya,Ardahan,Artvin,Aydın,Balıkesir,Bartın,Batman,Bayburt,Bilecik,Bingöl,Bitlis,Bolu,Burdur,Bursa,Çanakkale,Çankırı,Çorum,Denizli,Diyarbakır,Düzce,Edirne,Elazığ,Erzincan,Erzurum,Eskişehir,Gaziantep,Giresun,Gümüşhane,Hakkari,Hatay,Iğdır,Isparta,İstanbul,İzmir,Kahramanmaraş,Karabük,Karaman,Kars,Kastamonu,Kayseri,Kilis,Kırıkkale,Kırklareli,Kırşehir,Kocaeli,Konya,Kütahya,Malatya,Manisa,Mardin,Mersin,Muğla,Muş,Nevşehir,Niğde,Ordu,Osmaniye,Rize,Sakarya,Samsun,Siirt,Sinop,Sivas,Şanlıurfa,Şırnak,Tekirdağ,Tokat,Trabzon,Tunceli,Uşak,Van,Yalova,Yozgat,Zonguldak".split(",");
+const CITY_KEY="sera.sehir.v1", CITY_BY_KEY=new Map(CITY_NAMES.map(n=>[norm(n),n]));
+const loadCity=()=>{ try{ const c=localStorage.getItem(CITY_KEY); return CITY_BY_KEY.has(c)?c:""; }catch(e){ return ""; } };
+let wCache=null; // {city,t,p}: aynı ilin tahmini yarım saat yeniden istenmez
+function getWeather(city){
+  if(wCache?.city===city&&Date.now()-wCache.t<18e5) return wCache.p;
+  const list=(a,k)=>(Array.isArray(a)?a:[]).filter(x=>/^\d{4}-\d\d-\d\d$/.test(x?.d||"")&&Number.isFinite(x[k])).slice(0,3).map(x=>({d:x.d,[k]:x[k]}));
+  const p=fetch(`/api/weather?city=${city}`).then(r=>r.ok?r.json():null).then(d=>{ const w={nights:list(d?.nights,"min"),days:list(d?.days,"max")}; if(!w.nights.length) throw 0; return w; })
+    .catch(()=>{ if(wCache?.p===p) wCache=null; return null; });
+  wCache={city,t:Date.now(),p}; return p;
+}
+const dayWord=(d,night)=>{
+  const ref=isoDay(Date.now()-(night?7*36e5:0)), diff=Math.round((Date.parse(d)-Date.parse(ref))/DAY);
+  const name=diff===0?(night?"Bu":"Bugün"):diff===1?"Yarın":new Intl.DateTimeFormat("tr-TR",{weekday:"long",timeZone:"UTC"}).format(Date.parse(d));
+  return night?`${name} gece${diff>1?"si":""}`:name;
+};
+const deg=n=>`${n<0?"−":""}${Math.abs(n)} °C`;
+function weatherBox(list){
+  const city=loadCity(), body=el("div",{"aria-live":"polite"});
+  const sel=el("select",{id:"wcity",onchange:e=>{ try{ e.target.value?localStorage.setItem(CITY_KEY,e.target.value):localStorage.removeItem(CITY_KEY); }catch(_){} renderMy(); document.getElementById("wcity")?.focus(); }},
+    el("option",{value:""},"Şehrini seç"),...CITY_NAMES.map(n=>el("option",{value:norm(n),selected:norm(n)===city},n)));
+  const box=el("section",{class:"weather","aria-labelledby":"h-weather"},
+    el("div",{class:"weather-top"},el("h2",{class:"side-h",id:"h-weather",text:"Don ve sıcak uyarısı"}),el("label",{class:"sr",for:"wcity",text:"Hava tahmini için şehir"}),sel),body);
+  if(!city){ body.append(el("p",{class:"muted",text:"Şehrini seç; gece soğuyacaksa ya da aşırı sıcak geliyorsa hangi bitkini koruman gerektiğini burada söyleyelim."})); return box; }
+  body.append(el("p",{class:"muted",text:"Tahmin alınıyor…"}));
+  getWeather(city).then(w=>{
+    if(!w){ body.replaceChildren(el("p",{class:"muted",text:"Hava tahmini şu an alınamadı. Biraz sonra yeniden dene."})); return; }
+    const a=weatherAlerts(list.filter(x=>!x.in).map(x=>BY_ID[x.id]),w), hot=w.days.some(x=>x.max>=HOT_DAY);
+    const indoor=id=>{ const l=loadMy(), x=l.find(y=>y.id===id); if(x){ x.in=true; saveMy(l); } renderMy(); };
+    const rows=(title,items,night)=>items.length?el("div",{class:"alert "+(night?"cold":"heat")},el("h3",{text:title}),el("ul",null,...items.map(({f,n,todo})=>
+      el("li",null,el("div",null,el("b",{text:f.name}),el("span",{text:` ${dayWord(n.d,night)} ${deg(night?n.min:n.max)}. ${todo}`})),
+        night?el("button",{type:"button",class:"btn ghost",onclick:()=>indoor(f.id),"aria-label":`${f.name}: içeri aldım`},"İçeri aldım"):null)))):null;
+    body.replaceChildren(...nodes(
+      el("ul",{class:"nights"},...w.nights.map(n=>el("li",{class:n.min<=0?"frost":null},el("span",{text:dayWord(n.d,true)}),el("b",{text:deg(n.min)})))),
+      rows(w.nights.some(n=>n.min<=0)?"Don geliyor: bunları koru":"Gece serin: bunları koru",a.cold,true),
+      rows("Aşırı sıcak: bunlara dikkat",a.heat,false),
+      a.cold.length||a.heat.length?null:el("p",{text:hot?"Çok sıcak günler var; sulamayı sabah erken yap. Listendeki bitkiler için özel bir uyarı yok.":"Önümüzdeki üç gece listendeki bitkiler için tehlike görünmüyor."}),
+      el("p",{class:"muted small"},"İl merkezi için tahmindir; çukur ve açık yerler birkaç derece daha soğuk olabilir. Veri: ",el("a",{href:"https://www.met.no/en",target:"_blank",rel:"noopener noreferrer"},"MET Norway"),", CC BY 4.0.")));
+  });
+  return box;
 }
 /* --- bitki günlüğü: notlar, sulama geçmişi, boy ölçümü ve fotoğraflar; yalnızca bu tarayıcıda (IndexedDB) --- */
 const JDB="sera-gunluk", JSTORE="entries";
@@ -3320,7 +3460,7 @@ async function notifyDue(force=false){
 /* =========================================================
    10. YÖNLENDİRME + BAŞLANGIÇ
    ========================================================= */
-const VIEWS=["rehber","bitkiler","takvim","renkler","pazar","bitkilerim","panel"];
+const VIEWS=["rehber","bitkiler","takvim","renkler","pazar","bitkilerim","panel","ozel-gunler"];
 const SHOP_RE=/^\/dukkan\/([0-9a-f-]{36})\/?$/;
 const COLL_RE=/^\/koleksiyon\/([a-z-]{2,30})\/?$/;
 async function loadShopInfo(id){
@@ -3344,9 +3484,9 @@ function route(){
   const nextShop=inShop?sm[1]:null;
   if(nextShop!==shopFilter){ shopFilter=nextShop; shopInfo=null; if(shopFilter) loadShopInfo(shopFilter); else if(v==="pazar") document.title=SITE_TITLE; }
   VIEWS.forEach(x=>document.getElementById("v-"+x).classList.toggle("on",x===v));
-  document.querySelectorAll("nav.tabs a").forEach(a=>{ if(a.dataset.v===v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  document.querySelectorAll("nav.tabs a").forEach(a=>{ if(a.dataset.v===(v==="ozel-gunler"?"pazar":v)) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
   { const t=document.querySelector("nav.tabs a[aria-current]"), n=t?.parentElement; if(n&&n.scrollWidth>n.clientWidth) n.scrollLeft=t.offsetLeft-n.offsetLeft-(n.clientWidth-t.offsetWidth)/2; } // telefonda seçili sekme görünsün
-  if(v==="renkler") renderColors(); if(v==="pazar"){ renderMarket(); buildCats(); } if(v==="panel") renderPanel(); if(v==="bitkilerim") renderMy(); if(v==="bitkiler") renderBrowse(); if(v==="takvim") renderCalendar();
+  if(v==="renkler") renderColors(); if(v==="pazar"){ renderMarket(); buildCats(); } if(v==="panel") renderPanel(); if(v==="bitkilerim") renderMy(); if(v==="bitkiler") renderBrowse(); if(v==="takvim") renderCalendar(); if(v==="ozel-gunler") renderOccasions(); if(v==="pazar") paintOccasionLink();
   if(["renkler","bitkilerim","panel"].includes(v)||(v==="pazar"&&!inShop)) document.title=SITE_TITLE; // önceki bölümün başlığı kalmasın
   if(stage){ stage.visible = v==="rehber"; if(stage.visible) { stage.resize(); stage.loop(); } }
   if(v!=="rehber") scrollTo({top:0});

@@ -4,7 +4,7 @@
 // sitenin bu servisler yokken de bozulmadan açıldığı denetlenmiş olur.
 import { test as base, expect } from "@playwright/test";
 
-const EXTERNAL_API = /\/api\/(plant|info|lookup|care|stock|ai|identify|geocode)(\?|$)/;
+const EXTERNAL_API = /\/api\/(plant|info|lookup|care|stock|ai|identify|geocode|weather)(\?|$)/;
 
 export const test = base.extend({
   page: async ({ page, baseURL }, use) => {

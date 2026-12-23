@@ -1,6 +1,6 @@
 import { test, expect } from "./fixtures.mjs";
 
-for (const path of ["/", "/bitki/orkide", "/#bitkilerim", "/#pazar", "/#bitkiler", "/#takvim", "/koleksiyon/sukulentler", "/gizlilik"]) {
+for (const path of ["/", "/bitki/orkide", "/#bitkilerim", "/#pazar", "/#bitkiler", "/#takvim", "/#ozel-gunler", "/koleksiyon/sukulentler", "/gizlilik"]) {
   test(`telefonda yatay taşma yok: ${path}`, async ({ page }) => {
     await page.goto(path);
     await page.waitForLoadState("domcontentloaded");
