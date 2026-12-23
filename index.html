@@ -27,6 +27,7 @@
   <nav class="tabs" aria-label="Bölümler">
     <a href="#rehber" data-v="rehber">Bakım rehberi</a>
     <a href="#bitkiler" data-v="bitkiler">Tüm bitkiler</a>
+    <a href="#takvim" data-v="takvim">Takvim</a>
     <a href="#renkler" data-v="renkler">Renklerin dili</a>
     <a href="#pazar" data-v="pazar">Çiçekçiler</a>
     <a href="#bitkilerim" data-v="bitkilerim">Bitkilerim <span class="badge" id="duebadge" hidden></span></a>
@@ -109,9 +110,26 @@
     <p class="lead" id="browse-lead"></p>
   </div>
   <nav class="colls" id="colls" aria-label="Koleksiyonlar"></nav>
+  <div class="browse-find" role="search">
+    <label class="sr" for="bq">Listede ara</label>
+    <input id="bq" type="search" autocomplete="off" spellcheck="false" maxlength="60" placeholder="Listede ara: ad, Latince ad, tür…">
+    <label class="sr" for="bplace">Nerede yetişecek</label>
+    <select id="bplace"><option value="">Her yerde</option><option value="ev">Evde</option><option value="balkon">Balkonda</option><option value="bahce">Bahçede</option></select>
+    <label class="sr" for="bsort">Sırala</label>
+    <select id="bsort"><option value="name">Ada göre</option><option value="easy">Önce kolay olanlar</option><option value="new">Son eklenenler</option></select>
+  </div>
   <div class="browse-filters" id="bfilters"></div>
   <p class="muted" id="bcount" aria-live="polite"></p>
   <div class="pgrid" id="pgrid"></div>
+</section>
+
+<!-- ================= MEVSİM TAKVİMİ ================= -->
+<section class="view" id="v-takvim" aria-labelledby="h-takvim">
+  <h1 class="big" id="h-takvim">Bu mevsim ne yapmalı?</h1>
+  <p class="lead">Ekim, budama, hasat ve kış hazırlığı: rehberdeki bütün bitkilerin mevsim işleri bir arada. Kıyı bölgelerinde işler birkaç hafta erken, yüksek ve soğuk yerlerde geç başlar.</p>
+  <div class="browse-filters" id="calfilters"></div>
+  <p class="muted" id="calcount" aria-live="polite"></p>
+  <div id="calbox"></div>
 </section>
 
 <!-- ================= RENKLER ================= -->
