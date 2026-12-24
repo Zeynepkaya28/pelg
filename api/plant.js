@@ -46,7 +46,7 @@ export function commonsLicenseOk(raw) {
 }
 
 // yaprağıyla tanınan bitkilerde "flower" araması nadir çiçeklerini getirir; bunlarda "plant" aranır
-const FOLIAGE = new Set(["Aucuba japonica", "Cucurbita moschata", "Vigna unguiculata", "Brassica rapa", "Armoracia rusticana", "Chenopodium quinoa", "Glycine max", "Triticum aestivum", "Trigonella foenum-graecum", "Levisticum officinale", "Anthriscus cerefolium", "Piper nigrum", "Vanilla planifolia", "Cinnamomum verum", "Elettaria cardamomum", "Saccharum officinarum", "Cocos nucifera", "Theobroma cacao", "Citrus bergamia", "Citrus aurantiifolia", "Metasequoia glyptostroboides", "Cupressus leylandii", "Araucaria heterophylla", "Cordyline fruticosa", "Cyperus papyrus", "Euphorbia tirucalli", "Cereus repandus", "Cephalocereus senilis", "Gymnocalycium mihanovichii", "Caladium bicolor", "Hypoestes phyllostachya", "Cissus alata", "Ficus microcarpa", "Monstera adansonii", "Scindapsus pictus", "Rhaphidophora tetrasperma", "Plerandra elegantissima", "Polyscias fruticosa", "Ctenanthe burle-marxii", "Goeppertia orbifolia", "Begonia rex", "Platycerium bifurcatum", "Phlebodium aureum", "Davallia fejeensis", "Selaginella kraussiana", "Soleirolia soleirolii", "Rhapis excelsa", "Brassica oleracea var. italica", "Brassica oleracea var. botrytis", "Brassica oleracea var. gemmifera", "Lens culinaris", "Citrus paradisi", "Citrus aurantium", "Photinia fraseri", "Fagus orientalis", "Abies nordmanniana", "Kroenleinia grusonii", "Pennisetum alopecuroides", "Rhipsalis baccifera", "Stromanthe sanguinea", "Ceropegia woodii", "Beaucarnea recurvata", "Asplenium nidus", "Adiantum", "Aeonium arboreum", "Gasteria", "Persea americana", "Musa", "Ananas comosus", "Lactuca sativa", "Spinacia oleracea", "Lepidium sativum", "Zingiber officinale", "Raphanus sativus", "Daucus carota", "Platanus orientalis", "Quercus robur", "Pinus pinea", "Cupressus sempervirens", "Salix babylonica", "Ginkgo biloba", "Cedrus libani", "Phyllostachys aurea", "Juglans regia", "Artemisia dracunculus", "Urtica dioica",
+const FOLIAGE = new Set(["Anthurium clarinervium", "Thaumatophyllum bipinnatifidum", "Peperomia argyreia", "Pilea cadierei", "Dracaena marginata", "Dracaena angolensis", "Ficus pumila", "Tradescantia spathacea", "Goeppertia makoyana", "Goeppertia insignis", "Gynura aurantiaca", "Plectranthus verticillatus", "Cyperus alternifolius", "Pellaea rotundifolia", "Fatsia japonica", "Radermachera sinica", "Clusia rosea", "Oxalis triangularis", "Crassula perforata", "Sedum rubrotinctum", "Kalanchoe thyrsiflora", "Fenestraria rhopalophylla", "Pachyphytum oviferum", "Agave victoriae-reginae", "Opuntia microdasys", "Ferocactus wislizeni", "Euphorbia obesa", "Physalis alkekengi", "Ophiopogon planiscapus", "Miscanthus sinensis", "Nassella tenuissima", "Callicarpa bodinieri", "Celtis australis", "Alnus glutinosa", "Populus tremula", "Pinus sylvestris", "Cryptomeria japonica", "Brachychiton populneus", "Morus nigra", "Prunus spinosa", "Annona cherimola", "Macadamia integrifolia", "Citrus medica", "Vaccinium macrocarpon", "Luffa aegyptiaca", "Momordica charantia", "Brassica oleracea var. gongylodes", "Brassica oleracea var. viridis", "Brassica rapa subsp. chinensis", "Hordeum vulgare", "Oryza sativa", "Equisetum hyemale", "Aucuba japonica", "Cucurbita moschata", "Vigna unguiculata", "Brassica rapa", "Armoracia rusticana", "Chenopodium quinoa", "Glycine max", "Triticum aestivum", "Trigonella foenum-graecum", "Levisticum officinale", "Anthriscus cerefolium", "Piper nigrum", "Vanilla planifolia", "Cinnamomum verum", "Elettaria cardamomum", "Saccharum officinarum", "Cocos nucifera", "Theobroma cacao", "Citrus bergamia", "Citrus aurantiifolia", "Metasequoia glyptostroboides", "Cupressus leylandii", "Araucaria heterophylla", "Cordyline fruticosa", "Cyperus papyrus", "Euphorbia tirucalli", "Cereus repandus", "Cephalocereus senilis", "Gymnocalycium mihanovichii", "Caladium bicolor", "Hypoestes phyllostachya", "Cissus alata", "Ficus microcarpa", "Monstera adansonii", "Scindapsus pictus", "Rhaphidophora tetrasperma", "Plerandra elegantissima", "Polyscias fruticosa", "Ctenanthe burle-marxii", "Goeppertia orbifolia", "Begonia rex", "Platycerium bifurcatum", "Phlebodium aureum", "Davallia fejeensis", "Selaginella kraussiana", "Soleirolia soleirolii", "Rhapis excelsa", "Brassica oleracea var. italica", "Brassica oleracea var. botrytis", "Brassica oleracea var. gemmifera", "Lens culinaris", "Citrus paradisi", "Citrus aurantium", "Photinia fraseri", "Fagus orientalis", "Abies nordmanniana", "Kroenleinia grusonii", "Pennisetum alopecuroides", "Rhipsalis baccifera", "Stromanthe sanguinea", "Ceropegia woodii", "Beaucarnea recurvata", "Asplenium nidus", "Adiantum", "Aeonium arboreum", "Gasteria", "Persea americana", "Musa", "Ananas comosus", "Lactuca sativa", "Spinacia oleracea", "Lepidium sativum", "Zingiber officinale", "Raphanus sativus", "Daucus carota", "Platanus orientalis", "Quercus robur", "Pinus pinea", "Cupressus sempervirens", "Salix babylonica", "Ginkgo biloba", "Cedrus libani", "Phyllostachys aurea", "Juglans regia", "Artemisia dracunculus", "Urtica dioica",
   "Monstera deliciosa", "Epipremnum aureum", "Dracaena trifasciata", "Zamioculcas zamiifolia", "Aloe vera",
   "Cactaceae", "Echeveria", "Ficus elastica", "Ficus benjamina", "Crassula ovata", "Yucca elephantipes", "Dieffenbachia",
   "Ocimum basilicum", "Mentha spicata", "Salvia rosmarinus",
@@ -2068,6 +2068,529 @@ export const HERO = {
     "https://commons.wikimedia.org/wiki/File:Cactus_rojo.jpg",
     "https://commons.wikimedia.org/wiki/File:DSC4246_(10012442523).jpg",
     "https://commons.wikimedia.org/wiki/File:Austin,_United_States_(Unsplash_LH6SyUH7m6c).jpg",
+  ],
+  "Anthurium clarinervium": [
+    "https://commons.wikimedia.org/wiki/File:Anthurium_clarinervium_1zz.jpg",
+    "https://commons.wikimedia.org/wiki/File:Anthurium_clarinervium.jpg",
+  ],
+  "Thaumatophyllum bipinnatifidum": [
+    "https://commons.wikimedia.org/wiki/File:Tree1.JPG",
+  ],
+  "Peperomia argyreia": [
+    "https://commons.wikimedia.org/wiki/File:Peperomia_Argyreia_(P%C3%A9p%C3%A9romia_d%27argent)_-_71.jpg",
+    "https://commons.wikimedia.org/wiki/File:Peperomia_argyreia.jpg",
+    "https://www.inaturalist.org/photos/61286851",
+  ],
+  "Pilea cadierei": [
+    "https://commons.wikimedia.org/wiki/File:PileaCadierei.jpg",
+    "https://commons.wikimedia.org/wiki/File:Pilea_cadierei_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Pilea_cadierei_flower.jpg",
+  ],
+  "Hoya kerrii": [
+    "https://commons.wikimedia.org/wiki/File:Hoya-kerrii_flowers_op.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hoya_kerrii_flowers.jpg",
+    "https://commons.wikimedia.org/wiki/File:Small_Hoya_kerrii_D1506c.jpg",
+  ],
+  "Dracaena marginata": [
+    "https://commons.wikimedia.org/wiki/File:Dracaena_marginata_IndoorPlant_0605k.jpg",
+    "https://commons.wikimedia.org/wiki/File:Close-ups_of_Dracaena_marginata_flower.jpg",
+    "https://commons.wikimedia.org/wiki/File:Dracaena_marginata_%27Tricolor%27_02.jpg",
+  ],
+  "Dracaena angolensis": [
+    "https://commons.wikimedia.org/wiki/File:Dracaena_angolensis_69959094.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sansevieria_cylindrica_flowers_7.jpg",
+  ],
+  "Ficus pumila": [
+    "https://commons.wikimedia.org/wiki/File:Ficus_pumila_(Leafs).jpg",
+    "https://commons.wikimedia.org/wiki/File:Ficus_pumila.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ficus_Pumila_-_%E0%B4%AE%E0%B4%A4%E0%B4%BF%E0%B5%BD%E0%B4%AA%E0%B4%B1%E0%B5%8D%E0%B4%B1%E0%B4%BF_01.JPG",
+  ],
+  "Tradescantia spathacea": [
+    "https://commons.wikimedia.org/wiki/File:Rhoeo_Tradescantia_spathacea.jpg",
+    "https://commons.wikimedia.org/wiki/File:Tradescantia_spathacea_(_Moses-in-the-cradle_).jpg",
+    "https://commons.wikimedia.org/wiki/File:Starr_080607-7172_Tradescantia_spathacea.jpg",
+  ],
+  "Goeppertia makoyana": [
+    "https://commons.wikimedia.org/wiki/File:CalatheaMakoyana.jpg",
+  ],
+  "Goeppertia insignis": [
+    "https://commons.wikimedia.org/wiki/File:Calathea_lancifolia_bb2.jpg",
+    "https://commons.wikimedia.org/wiki/File:CalatheaLancifolia.jpg",
+    "https://www.inaturalist.org/photos/9192797",
+  ],
+  "Episcia cupreata": [
+    "https://commons.wikimedia.org/wiki/File:Flores_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Episcia_cupreata_(9631125202).jpg",
+    "https://commons.wikimedia.org/wiki/File:Episcia_cupreata_08Nov29.jpg",
+  ],
+  "Nematanthus gregarius": [
+    "https://commons.wikimedia.org/wiki/File:Nematanthus_gregarius_-_Kew_Gardens_2.JPG",
+    "https://commons.wikimedia.org/wiki/File:Nematanthus_gregarius_-_Kew_Gardens.JPG",
+    "https://commons.wikimedia.org/wiki/File:Nematanthus_gregarius1.jpg",
+  ],
+  "Ludisia discolor": [
+    "https://commons.wikimedia.org/wiki/File:Haem3.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ludisia_discolor_kz01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ludisia_discolor_bluete1.jpeg",
+  ],
+  "Gynura aurantiaca": [
+    "https://www.inaturalist.org/photos/1469387",
+    "https://commons.wikimedia.org/wiki/File:(MHNT)_Gynura_aurantiaca_-_flower_and_leaf.jpg",
+    "https://commons.wikimedia.org/wiki/File:Gynura_aurantiaca_1zz.jpg",
+  ],
+  "Plectranthus verticillatus": [
+    "https://commons.wikimedia.org/wiki/File:Plectranthus_verticillatus_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Plectranthus_verticillatus_02.jpg",
+    "https://www.inaturalist.org/photos/44640348",
+  ],
+  "Cyperus alternifolius": [
+    "https://commons.wikimedia.org/wiki/File:Cyperus_alternifolius_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cyperus_alternifolius_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cyperus_alternifolius.jpg",
+  ],
+  "Aechmea fasciata": [
+    "https://commons.wikimedia.org/wiki/File:Aechmea_fasciata2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Echmea_wst%C4%99gowata1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Echmea_wst%C4%99gowata_(Aechmea_fasciata)_jasny_kwiat_01.jpg",
+  ],
+  "Vriesea splendens": [
+    "https://commons.wikimedia.org/wiki/File:Bromelia1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Flaming_Sword_(Vriesea_spp)_2.jpg",
+  ],
+  "Pellaea rotundifolia": [
+    "https://www.inaturalist.org/photos/51870035",
+    "https://www.inaturalist.org/photos/51870038",
+    "https://www.inaturalist.org/photos/30466179",
+  ],
+  "Fatsia japonica": [
+    "https://commons.wikimedia.org/wiki/File:Old_Fatsia_japonica_with_blosems.jpg",
+    "https://commons.wikimedia.org/wiki/File:Fatsia_japonica0.jpg",
+    "https://www.inaturalist.org/photos/2392710",
+  ],
+  "Radermachera sinica": [
+    "https://commons.wikimedia.org/wiki/File:Radermachera_sinica.jpg",
+    "https://commons.wikimedia.org/wiki/File:Radermachera_sinica_-_%22China_Doll_tree%22_(3_photos)_(4400613119).jpg",
+    "https://commons.wikimedia.org/wiki/File:Radermachera_sinica_kz1.JPG",
+  ],
+  "Clusia rosea": [
+    "https://commons.wikimedia.org/wiki/File:Starr_010424-0008_Clusia_rosea.jpg",
+    "https://commons.wikimedia.org/wiki/File:Abelha_e_a_Flor.JPG",
+    "https://www.inaturalist.org/photos/107543738",
+  ],
+  "Strelitzia nicolai": [
+    "https://commons.wikimedia.org/wiki/File:Strelitzia_nicolai.jpg",
+    "https://commons.wikimedia.org/wiki/File:Strelitzia_nicolai_3.jpg",
+    "https://commons.wikimedia.org/wiki/File:Starr_060615-8162_Strelitzia_nicolai.jpg",
+  ],
+  "Mimosa pudica": [
+    "https://commons.wikimedia.org/wiki/File:Mimosa_pudica_in_September_month.jpg",
+    "https://www.inaturalist.org/photos/58693887",
+    "https://www.inaturalist.org/photos/169988800",
+  ],
+  "Oxalis triangularis": [
+    "https://commons.wikimedia.org/wiki/File:Oxalis_triangularis6.jpg",
+    "https://commons.wikimedia.org/wiki/File:Dreieckiger_Gl%C3%BCcksklee_(Oxalis_triangularis)_(19067830888).jpg",
+    "https://commons.wikimedia.org/wiki/File:Dreieckiger_Gl%C3%BCcksklee_(Oxalis_triangularis)_(9293780889).jpg",
+  ],
+  "Saxifraga stolonifera": [
+    "https://commons.wikimedia.org/wiki/File:Saxifraga_stolonifera_Harvest_Moon_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Saxifraga_stolonifera_(flower_s5).jpg",
+  ],
+  "Cattleya": [
+    "https://commons.wikimedia.org/wiki/File:Cattleya_labiata_Orchi_1013.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cattleya_gaskelliana.jpg",
+    "https://commons.wikimedia.org/wiki/File:Orqu%C3%ADdea_alaranjada_com_etiqueta_de_h%C3%ADbrido_de_Cattleya_na_Exposi%C3%A7%C3%A3o_da_Flor,_Funchal,_Madeira_-_2023-05-04_-_DSC03441.jpg",
+  ],
+  "Miltoniopsis": [
+    "https://www.inaturalist.org/photos/10829066",
+    "https://commons.wikimedia.org/wiki/File:Miltoniopsis_phalaenopsis_%27Golden_Gate%27.jpg",
+    "https://commons.wikimedia.org/wiki/File:Miltoniopsis_Low.jpg",
+  ],
+  "Crassula perforata": [
+    "https://www.inaturalist.org/photos/15973072",
+    "https://www.inaturalist.org/photos/15819431",
+    "https://www.inaturalist.org/photos/67068946",
+  ],
+  "Sedum rubrotinctum": [
+    "https://commons.wikimedia.org/wiki/File:Sedum_rubrotinctum.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sedum_rubrotinctum_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sedum_rubrotinctum_2.jpg",
+  ],
+  "Sedum acre": [
+    "https://commons.wikimedia.org/wiki/File:Sedum_acre_flowers_-_Niitv%C3%A4lja.jpg",
+    "https://www.inaturalist.org/photos/102765258",
+    "https://commons.wikimedia.org/wiki/File:Sedum_acre_single_-_Niitv%C3%A4lja.jpg",
+  ],
+  "Kalanchoe thyrsiflora": [
+    "https://commons.wikimedia.org/wiki/File:Starr_011104-0034_Kalanchoe_thyrsiflora.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kalanchoe_thrysiflora.jpg",
+  ],
+  "Faucaria tigrina": [
+    "https://commons.wikimedia.org/wiki/File:Faucaria_tigrina_Bl%C3%BCte_006.png",
+    "https://commons.wikimedia.org/wiki/File:Faucaria_tigrina_IB_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Faucaria_tigrina.jpg",
+  ],
+  "Fenestraria rhopalophylla": [
+    "https://commons.wikimedia.org/wiki/File:Fenestraria_aurantica_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Fenestraria_rhopalophylla.jpg",
+    "https://commons.wikimedia.org/wiki/File:SDC11413_-_Fenestraria_rhopalophylla.JPG",
+  ],
+  "Pachyphytum oviferum": [
+    "https://commons.wikimedia.org/wiki/File:Pachyphytum_oviferum_pm.JPG",
+    "https://commons.wikimedia.org/wiki/File:(MHNT)_Pachyphytum_oviferum_-_Habitus.jpg",
+    "https://commons.wikimedia.org/wiki/File:Pachyphytum_oviferum_Parc_floral.JPG",
+  ],
+  "Agave victoriae-reginae": [
+    "https://commons.wikimedia.org/wiki/File:(MHNT)_Agave_victoriae-reginae_-_Habitus.jpg",
+    "https://commons.wikimedia.org/wiki/File:Agave_victoriae-reginae_lv_2.jpg",
+    "https://www.inaturalist.org/photos/355300446",
+  ],
+  "Opuntia microdasys": [
+    "https://commons.wikimedia.org/wiki/File:Opuntia_microdasys_3.jpg",
+    "https://www.inaturalist.org/photos/11888385",
+    "https://commons.wikimedia.org/wiki/File:Berne_botanic_garden_Opuntia_microdasys.jpg",
+  ],
+  "Ferocactus wislizeni": [
+    "https://commons.wikimedia.org/wiki/File:Ferocactus_wislizeni_(Fishhook_Barrel_Cactus)_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ferocactus_wislizeni_flower.jpg",
+    "https://www.inaturalist.org/photos/476710017",
+  ],
+  "Epiphyllum oxypetalum": [
+    "https://www.inaturalist.org/photos/40327377",
+    "https://commons.wikimedia.org/wiki/File:Epiphyllum_oxypetalum_flower.JPG",
+    "https://commons.wikimedia.org/wiki/File:Epiphyllum_oxypetalum_03.jpg",
+  ],
+  "Disocactus anguliger": [
+    "https://commons.wikimedia.org/wiki/File:Epiphyllum_anguliger1Emma_Lindahl.jpg",
+    "https://www.inaturalist.org/photos/100429500",
+    "https://www.inaturalist.org/photos/1726300",
+  ],
+  "Aporocactus flagelliformis": [
+    "https://commons.wikimedia.org/wiki/File:Disocactus_flagelliformis1MABJ.jpg",
+    "https://commons.wikimedia.org/wiki/File:Disocactus_flagelliformis2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Aporocactus_flagelliformis1.jpg",
+  ],
+  "Euphorbia obesa": [
+    "https://commons.wikimedia.org/wiki/File:Euphorbia_obesa_obesa3_ies.jpg",
+    "https://commons.wikimedia.org/wiki/File:Euphorbia_obesa_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Euphorbia_obesa_25.JPG",
+  ],
+  "Acanthus mollis": [
+    "https://commons.wikimedia.org/wiki/File:Acanthus_mollis5.jpg",
+    "https://commons.wikimedia.org/wiki/File:Acanthaceae_-_Acanthus_mollis_(2).JPG",
+    "https://commons.wikimedia.org/wiki/File:Acanthus_mollis_jardin_des_plantes.jpg",
+  ],
+  "Gentiana acaulis": [
+    "https://commons.wikimedia.org/wiki/File:Gentiana_acaulis_Goryczka_2016-05-02_03.jpg",
+    "https://commons.wikimedia.org/wiki/File:KochscherEnzian.jpg",
+    "https://www.inaturalist.org/photos/8524061",
+  ],
+  "Leontopodium nivale": [
+    "https://commons.wikimedia.org/wiki/File:Alpen_Edelwei%C3%9F,_Leontopodium_alpinum_2.JPG",
+    "https://commons.wikimedia.org/wiki/File:Leontopodium_alpinum_070707.jpg",
+    "https://commons.wikimedia.org/wiki/File:Leontopodium_nivale_subsp_alpinum_RF.jpg",
+  ],
+  "Eucomis comosa": [
+    "https://www.inaturalist.org/photos/399553323",
+    "https://www.inaturalist.org/photos/399552838",
+    "https://commons.wikimedia.org/wiki/File:Eucomis_comosa.jpg",
+  ],
+  "Zephyranthes candida": [
+    "https://www.inaturalist.org/photos/150236281",
+    "https://commons.wikimedia.org/wiki/File:Carapitaia_(nome_prov._de_origem_tupi),_Zephyranthes_candida_02.jpg",
+    "https://www.inaturalist.org/photos/54363687",
+  ],
+  "Crinum powellii": [
+    "https://www.inaturalist.org/photos/722749",
+    "https://www.inaturalist.org/photos/4043754",
+    "https://www.inaturalist.org/photos/4043769",
+  ],
+  "Tulbaghia violacea": [
+    "https://commons.wikimedia.org/wiki/File:Photographie_de_tulbaghia_violacea.jpg",
+    "https://www.inaturalist.org/photos/274140496",
+    "https://commons.wikimedia.org/wiki/File:Tulbaghia_violacea2.jpg",
+  ],
+  "Arum italicum": [
+    "https://commons.wikimedia.org/wiki/File:Arum_italicum_subsp._italicum_sl1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Flor_de_Arum_italicum.jpg",
+    "https://www.inaturalist.org/photos/267631980",
+  ],
+  "Physalis alkekengi": [
+    "https://commons.wikimedia.org/wiki/File:Physalis_alkekengi_var._franchetii01.JPG",
+    "https://commons.wikimedia.org/wiki/File:Physalis_alkekengi_franchetii1SHSU.jpg",
+    "https://www.inaturalist.org/photos/31467487",
+  ],
+  "Aconitum napellus": [
+    "https://www.inaturalist.org/photos/48686192",
+    "https://commons.wikimedia.org/wiki/File:Aconitum_napellus_230705.jpg",
+    "https://www.inaturalist.org/photos/416861673",
+  ],
+  "Papaver orientale": [
+    "https://commons.wikimedia.org/wiki/File:Papaver_orientale_(2025).jpg",
+    "https://commons.wikimedia.org/wiki/File:Papaver_orientale_kz04.jpg",
+    "https://commons.wikimedia.org/wiki/File:Papaver_orientale_HRM.JPG",
+  ],
+  "Asphodelus ramosus": [
+    "https://commons.wikimedia.org/wiki/File:Asphodelus_ramosus_002.JPG",
+    "https://commons.wikimedia.org/wiki/File:Asphodelus_ramosus6.jpg",
+    "https://commons.wikimedia.org/wiki/File:Asphodelus_aestivus_(flower_spike).jpg",
+  ],
+  "Iris pseudacorus": [
+    "https://commons.wikimedia.org/wiki/File:Iris_pseudacorus_from_sweden.jpg",
+    "https://commons.wikimedia.org/wiki/File:Iris_pseudacorus_iris_des_marais.jpg",
+    "https://www.inaturalist.org/photos/72476213",
+  ],
+  "Caltha palustris": [
+    "https://commons.wikimedia.org/wiki/File:2007-03-27Caltha_palustris01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Caltha_palustris_plant.JPG",
+    "https://www.inaturalist.org/photos/5897227",
+  ],
+  "Ophiopogon planiscapus": [
+    "https://www.inaturalist.org/photos/1476296",
+    "https://commons.wikimedia.org/wiki/File:(MHNT)_Ophiopogon_planiscapus_inflorescence.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ophiopogon_planiscapus_2.JPG",
+  ],
+  "Miscanthus sinensis": [
+    "https://www.inaturalist.org/photos/113871134",
+    "https://commons.wikimedia.org/wiki/File:Miscanthus_sinensis0.jpg",
+    "https://commons.wikimedia.org/wiki/File:Japanese_pampas_grass_%E3%82%B9%E3%82%B9%E3%82%AD%E3%81%AE%E7%A9%82%E6%B3%A2PB080105.jpg",
+  ],
+  "Nassella tenuissima": [
+    "https://commons.wikimedia.org/wiki/File:Nassella_tenuissima.jpg",
+    "https://commons.wikimedia.org/wiki/File:Nassella_tenuissima2.JPG",
+    "https://www.inaturalist.org/photos/393413183",
+  ],
+  "Lagurus ovatus": [
+    "https://commons.wikimedia.org/wiki/File:Lagurus_ovatus_dry.jpg",
+    "https://commons.wikimedia.org/wiki/File:Lagurus_ovatus.jpg",
+    "https://www.inaturalist.org/photos/109390616",
+  ],
+  "Phacelia tanacetifolia": [
+    "https://commons.wikimedia.org/wiki/File:Phacelia_tanacetifolia_in_bloom,_Souris,_PEI,_July_2025.jpg",
+    "https://www.inaturalist.org/photos/28147",
+    "https://www.inaturalist.org/photos/170053636",
+  ],
+  "Echium vulgare": [
+    "https://commons.wikimedia.org/wiki/File:Echium_vulgare_L.jpg",
+    "https://commons.wikimedia.org/wiki/File:Echium_vulgare_helgoland01.jpg",
+    "https://www.inaturalist.org/photos/177374063",
+  ],
+  "Amaranthus caudatus": [
+    "https://commons.wikimedia.org/wiki/File:3836_-_Amaranthus_caudatus_(Zieramaranth).JPG",
+    "https://commons.wikimedia.org/wiki/File:2006-10-18Amaranthus01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Amaranthus_caudatus1.jpg",
+  ],
+  "Clitoria ternatea": [
+    "https://commons.wikimedia.org/wiki/File:Clitoria_ternatea.jpg",
+    "https://commons.wikimedia.org/wiki/File:Asian_pigeonwings_in_Bhopal_04.jpg",
+    "https://www.inaturalist.org/photos/64922058",
+  ],
+  "Ipomoea alba": [
+    "https://commons.wikimedia.org/wiki/File:Moon_Plant.JPG",
+    "https://commons.wikimedia.org/wiki/File:Ipomoea_alba270483816.jpg",
+    "https://commons.wikimedia.org/wiki/File:Amole,_Ipomoea_alba_I.jpg",
+  ],
+  "Allamanda cathartica": [
+    "https://commons.wikimedia.org/wiki/File:Flowers_of_Allamanda_cathartica_in_West_Bengal,_India.jpg",
+    "https://commons.wikimedia.org/wiki/File:Allamanda_6590.JPG",
+  ],
+  "Viburnum tinus": [
+    "https://commons.wikimedia.org/wiki/File:Viburnum_February_2008-1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Laurustinus_(Viburnum_tinus)_fruits_(15726383257).jpg",
+    "https://www.inaturalist.org/photos/11569122",
+  ],
+  "Hydrangea paniculata": [
+    "https://commons.wikimedia.org/wiki/File:Hydrangea_paniculata_IMG_6629.JPG",
+    "https://commons.wikimedia.org/wiki/File:Hydrangea_paniculata_f_grandiflora1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Innis_Woods_-_Hydrangea_paniculata_in_sunset_1.jpg",
+  ],
+  "Magnolia soulangeana": [
+    "https://commons.wikimedia.org/wiki/File:Magnolia_x_soulangeana_(Jean_Tosti).jpg",
+    "https://commons.wikimedia.org/wiki/File:Magnolia_x_soulangeana_%27Rustica_Rubra%27_flower_by_Line1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Magnolia_%C3%97_soulangeana_kz03.jpg",
+  ],
+  "Cornus florida": [
+    "https://commons.wikimedia.org/wiki/File:Blooming_Dogwood.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cornus_florida_Arkansas.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cornus_florida_flowers_03_by_Line1.jpg",
+  ],
+  "Prunus cerasifera": [
+    "https://commons.wikimedia.org/wiki/File:20140312Prunus_cerasifera_Saarbruecken4.jpg",
+    "https://commons.wikimedia.org/wiki/File:Wildpflaume_Althof-2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Prunus_cerasifera,_var_atropurpurea.jpg",
+  ],
+  "Ceanothus thyrsiflorus": [
+    "https://commons.wikimedia.org/wiki/File:Madeira,_Palheiro_Gardens_-_Ceanothus_thyrsiflorus_IMG_2317.JPG",
+    "https://commons.wikimedia.org/wiki/File:Ceanothus_thyrsiflorus.jpg",
+    "https://www.inaturalist.org/photos/63202193",
+  ],
+  "Polygala myrtifolia": [
+    "https://commons.wikimedia.org/wiki/File:Polygala_myrtifolia.jpg",
+    "https://commons.wikimedia.org/wiki/File:Polygala_myrtifolia02.jpg",
+  ],
+  "Phlomis fruticosa": [
+    "https://commons.wikimedia.org/wiki/File:Phlomis_fruticosa_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:0_Phlomis_fruticosa_-_Samo%C3%ABns_(2).JPG",
+    "https://commons.wikimedia.org/wiki/File:Phlomis_fruticosa_pm03.jpg",
+  ],
+  "Cestrum nocturnum": [
+    "https://commons.wikimedia.org/wiki/File:Cestrum_nocturnum.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cestrum_nocturnum_in_Motobu,_Okinawa.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cestrum_nocturnum_(2464189820).jpg",
+  ],
+  "Callicarpa bodinieri": [
+    "https://commons.wikimedia.org/wiki/File:Callicarpa_bodinieri_%27Profusion%27_JPG1a.jpg",
+    "https://commons.wikimedia.org/wiki/File:Callicarpa_bodinieri_giraldii0.jpg",
+  ],
+  "Hypericum calycinum": [
+    "https://commons.wikimedia.org/wiki/File:Millepertuis_%C3%A0_calice_persistant_(hypericum_calycinum).jpg",
+    "https://commons.wikimedia.org/wiki/File:Hypericum_Calycinum_photos.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hypericum_calycinum.jpg",
+  ],
+  "Fraxinus ornus": [
+    "https://commons.wikimedia.org/wiki/File:Fraxinus_ornus_JPG2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Fraxinus_ornus_003.jpg",
+    "https://commons.wikimedia.org/wiki/File:Fraxinus_ornus_20091012.jpg",
+  ],
+  "Celtis australis": [
+    "https://commons.wikimedia.org/wiki/File:Bagolaro.JPG",
+    "https://commons.wikimedia.org/wiki/File:Flower_of_Celtis_australis_NP.JPG",
+    "https://commons.wikimedia.org/wiki/File:Celtis_australis_3.jpg",
+  ],
+  "Alnus glutinosa": [
+    "https://commons.wikimedia.org/wiki/File:20120904Alnus_glutinosa01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Alnus_glutinosa_007.jpg",
+  ],
+  "Populus tremula": [
+    "https://commons.wikimedia.org/wiki/File:Populus_tremula_004.jpg",
+    "https://commons.wikimedia.org/wiki/File:PopulusTremula001.JPG",
+    "https://commons.wikimedia.org/wiki/File:Aspen_leaves-750px.jpg",
+  ],
+  "Pinus sylvestris": [
+    "https://commons.wikimedia.org/wiki/File:Skuleskogen_pine.jpg",
+    "https://commons.wikimedia.org/wiki/File:Pinus_sylvestris_Nethybridge.jpg",
+    "https://commons.wikimedia.org/wiki/File:Harilik_m%C3%A4nd_(pinus_sylvestris).JPG",
+  ],
+  "Cryptomeria japonica": [
+    "https://commons.wikimedia.org/wiki/File:Cryptomeria_japonica_-_Marburg_001.jpg",
+    "https://commons.wikimedia.org/wiki/File:Fukaura_town_kitakanegasawa_seki_no_kame-sugi.jpg",
+    "https://commons.wikimedia.org/wiki/File:2010_Cryptomeria_japonica,_Hakone,_Japan_1.jpg",
+  ],
+  "Ceiba speciosa": [
+    "https://commons.wikimedia.org/wiki/File:Rosa_tree%3F.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ceiba_speciosa_Palo_Borracho_01.JPG",
+    "https://commons.wikimedia.org/wiki/File:Ceiba_speciosa_Orto_botanico_Palermo.JPG",
+  ],
+  "Brachychiton populneus": [
+    "https://commons.wikimedia.org/wiki/File:Brachychiton_populneus_tree.jpg",
+    "https://commons.wikimedia.org/wiki/File:Brachychiton_populneus_Glen_Davis_NSW_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Brachychiton_populneus_20100425.jpg",
+  ],
+  "Morus nigra": [
+    "https://commons.wikimedia.org/wiki/File:20160718Morus_nigra2.jpg",
+    "https://commons.wikimedia.org/wiki/File:20160718Morus_nigra1.jpg",
+  ],
+  "Prunus spinosa": [
+    "https://commons.wikimedia.org/wiki/File:Closeup_of_blackthorn_aka_sloe_aka_prunus_spinosa_sweden_20050924.jpg",
+    "https://commons.wikimedia.org/wiki/File:Schlehdorn_(Prunus_spinosa)_Nationalpark_Donau-Auen_Orth_an_der_Donau_2012_c.jpg",
+    "https://commons.wikimedia.org/wiki/File:Prunus_spinosa_Trefdraeth_A.jpg",
+  ],
+  "Annona cherimola": [
+    "https://www.inaturalist.org/photos/9826086",
+    "https://commons.wikimedia.org/wiki/File:Chirimoya_fruit.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cherimoya_tree_hg.jpg",
+  ],
+  "Macadamia integrifolia": [
+    "https://commons.wikimedia.org/wiki/File:Starr_070112-3410_Macadamia_integrifolia.jpg",
+    "https://commons.wikimedia.org/wiki/File:Macadamia_integrifolia.jpg",
+    "https://commons.wikimedia.org/wiki/File:Macadamia_integrifolia_inflorescences_74_Sunbury_St_Geebung_L1060475.jpg",
+  ],
+  "Citrus medica": [
+    "https://commons.wikimedia.org/wiki/File:Chinesische_Zedrat_Zitrone.jpg",
+    "https://commons.wikimedia.org/wiki/File:Citrus_medica_001.JPG",
+    "https://commons.wikimedia.org/wiki/File:Citrus_medica_003.jpg",
+  ],
+  "Vaccinium macrocarpon": [
+    "https://www.inaturalist.org/photos/266923154",
+    "https://commons.wikimedia.org/wiki/File:Cranberry_bog.jpg",
+    "https://www.inaturalist.org/photos/503019747",
+  ],
+  "Luffa aegyptiaca": [
+    "https://commons.wikimedia.org/wiki/File:Luffa_aegyptiaca_compose.jpg",
+    "https://commons.wikimedia.org/wiki/File:Luffa_aegyptiaca_3.JPG",
+  ],
+  "Momordica charantia": [
+    "https://www.inaturalist.org/photos/641814662",
+    "https://commons.wikimedia.org/wiki/File:Momordica_charantia_dsc07812.jpg",
+    "https://commons.wikimedia.org/wiki/File:Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg",
+  ],
+  "Brassica oleracea var. gongylodes": [
+    "https://commons.wikimedia.org/wiki/File:Koolrabi_(Brassica_oleracea_convar._acephala_alef._var._gongylodes).jpg",
+    "https://commons.wikimedia.org/wiki/File:Chou_rave_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Brassica_oleracea_var._gongylodes,_Fry%C5%A1t%C3%A1k.jpg",
+  ],
+  "Brassica oleracea var. viridis": [
+    "https://commons.wikimedia.org/wiki/File:Portuguese_kale_(Brassica_oleracea_var._viridis)_leaves_and_buds,_Ponte_de_Sor,_Portugal_(approx._GPS_location)_julesvernex2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Huertas_de_Olarizu_-_Berza_01.jpg",
+  ],
+  "Brassica rapa subsp. chinensis": [
+    "https://commons.wikimedia.org/wiki/File:Baby_Pak_Choi_(02).JPG",
+    "https://commons.wikimedia.org/wiki/File:Starr_080607-7271_Brassica_campestris_var._chinensis.jpg",
+  ],
+  "Cichorium intybus": [
+    "https://commons.wikimedia.org/wiki/File:Cichorium_intybus_-_amantedarmanin_-_129658822.jpeg",
+    "https://commons.wikimedia.org/wiki/File:Cichorium_Intybus.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cichorium_intybus_MG_8535.JPG",
+  ],
+  "Pastinaca sativa": [
+    "https://www.inaturalist.org/photos/8422791",
+    "https://www.inaturalist.org/photos/207575680",
+  ],
+  "Hordeum vulgare": [
+    "https://commons.wikimedia.org/wiki/File:Barley_(Hordeum_vulgare)_-_United_States_National_Arboretum_-_24_May_2009.jpg",
+    "https://www.inaturalist.org/photos/108008744",
+    "https://www.inaturalist.org/photos/108008745",
+  ],
+  "Oryza sativa": [
+    "https://commons.wikimedia.org/wiki/File:Asian_rice_(Oryza_sativa)_%E0%B4%A8%E0%B5%86%E0%B4%B2%E0%B5%8D%E0%B4%B2%E0%B5%8D._(32398084044).jpg",
+    "https://www.inaturalist.org/photos/50583159",
+    "https://commons.wikimedia.org/wiki/File:20210623_Hortus_botanicus_Leiden_-_Oryza_sativa.jpg",
+  ],
+  "Fagopyrum esculentum": [
+    "https://www.inaturalist.org/photos/415555504",
+    "https://www.inaturalist.org/photos/219631921",
+    "https://www.inaturalist.org/photos/415555505",
+  ],
+  "Sideritis": [
+    "https://www.inaturalist.org/photos/32224674",
+    "https://www.inaturalist.org/photos/132444630",
+  ],
+  "Origanum onites": [
+    "https://www.inaturalist.org/photos/85340003",
+    "https://commons.wikimedia.org/wiki/File:Origanum_onites_%C3%A0_Monemvasia_02.jpg",
+  ],
+  "Salvia sclarea": [
+    "https://commons.wikimedia.org/wiki/File:Salvia_sclarea_001.JPG",
+    "https://commons.wikimedia.org/wiki/File:Salvia_sclarea_002.JPG",
+    "https://commons.wikimedia.org/wiki/File:Salvia_sclarea_feuille.jpg",
+  ],
+  "Nepeta cataria": [
+    "https://www.inaturalist.org/photos/9320795",
+    "https://www.inaturalist.org/photos/9320861",
+  ],
+  "Silybum marianum": [
+    "https://www.inaturalist.org/photos/2872072",
+    "https://www.inaturalist.org/photos/33212985",
+    "https://www.inaturalist.org/photos/90636557",
+  ],
+  "Symphytum officinale": [
+    "https://commons.wikimedia.org/wiki/File:Symphytum_officinale_RF.jpg",
+    "https://www.inaturalist.org/photos/326914138",
+    "https://www.inaturalist.org/photos/280438226",
+  ],
+  "Equisetum hyemale": [
+    "https://commons.wikimedia.org/wiki/File:Equisetum_hyemale_2011_Tokyo.jpg",
+    "https://commons.wikimedia.org/wiki/File:Equisetum_hyemale_03.jpg",
   ],
 };
 
