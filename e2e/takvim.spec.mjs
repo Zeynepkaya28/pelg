@@ -39,12 +39,40 @@ test("tüm bitkiler: arama, yer, sıralama ve temizleme", async ({ page }) => {
   await expect(page.getByText("Bu seçime uyan bitki yok")).toBeVisible();
   await page.getByRole("button", { name: "Aramayı ve süzgeçleri temizle" }).click();
   await expect(q).toHaveValue("");
-  const all = await page.locator(".pcard").count();
+  const total = async () => parseInt(await page.locator("#bcount").textContent(), 10);
+  const all = await total();
   await page.getByLabel("Nerede yetişecek").selectOption("balkon");
-  expect(await page.locator(".pcard").count()).toBeLessThan(all);
+  expect(await total()).toBeLessThan(all);
   await page.getByLabel("Nerede yetişecek").selectOption("");
   await page.getByLabel("Sırala", { exact: true }).and(page.locator("#bsort")).selectOption("new");
   await expect(page.locator(".pcard b").first()).toHaveText("Su oku");
+});
+
+test("tüm bitkiler: koleksiyon değişince eski süzgeç kalmaz, boş seçenek kapalıdır", async ({ page }) => {
+  await page.goto("/#bitkiler");
+  const light = page.getByRole("group", { name: "Işık" });
+  await light.getByRole("button", { name: "Bol güneş" }).click();
+  await expect(light.getByRole("button", { name: "Bol güneş" })).toBeFocused();
+  await page.locator("#colls").getByRole("link", { name: "Az ışıkta yaşayanlar" }).click();
+  await expect(page.locator(".pcard").first()).toBeVisible();
+  await expect(light.getByRole("button", { name: "Hepsi" })).toHaveAttribute("aria-pressed", "true");
+  await expect(light.getByRole("button", { name: "Bol güneş" })).toBeDisabled();
+  await page.locator("#colls").getByRole("link", { name: "Soğanlı çiçekler" }).click();
+  await page.getByRole("searchbox", { name: "Listede ara" }).fill("dalya");
+  await expect(page.locator(".pcard b").first()).toHaveText("Yıldız çiçeği");
+  await page.getByRole("button", { name: "Süzgeçleri temizle" }).click();
+  await expect(page.getByRole("searchbox", { name: "Listede ara" })).toHaveValue("");
+});
+
+test("tüm bitkiler: liste kaydırdıkça tamamlanır", async ({ page }) => {
+  await page.goto("/koleksiyon/agaclar");
+  const total = parseInt(await page.locator("#bcount").textContent(), 10);
+  expect(await page.locator(".pcard").count()).toBeLessThan(total);
+  await expect(async () => {
+    await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+    expect(await page.locator(".pcard").count()).toBe(total);
+  }).toPass();
+  await expect(page.getByRole("button", { name: "Daha fazla göster" })).toHaveCount(0);
 });
 
 test("yedek: indir, veriyi sil, geri yükle; ikinci yükleme çoğaltmaz", async ({ page }) => {
