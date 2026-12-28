@@ -3057,6 +3057,7 @@ function showFlower(f,colorIdx=0,{scroll=false,history:hist="push"}={}){
     f.good?.length||f.bad?.length?el("div",{class:"twin"},
       el("div",null,el("h3",{text:"Ona iyi gelenler"}),el("ul",null,f.good.map(g=>el("li",null,svg(ICON.yes),g)))),
       el("div",null,el("h3",{text:"Ondan uzak tut"}),el("ul",null,f.bad.map(g=>el("li",null,svg(ICON.no),g))))):null,
+    neighborBlock(f),
     healthBlock(f),
     el("div",{id:"infoblocks"}), // API: hastalık ve zararlılar, botanik kimlik, Vikipedi bölümleri
     f.enc?null:askBox(f)
@@ -3138,6 +3139,106 @@ function diagNote(did,oi,f){
   if(did==="uc"&&oi===0&&(id==="orkide"||id==="menekse")) return "Bu bitki nemli havayı sever; kışın kalorifer havası yaprak uçlarını kurutur.";
   if(did==="beyaz"&&oi===0&&["gul","sakayik","ortanca","kasimpati"].includes(id)) return "Bu bitkide külleme sık görülür; yapraklar arasında hava dolaşsın.";
   return null;
+}
+/* =========================================================
+   BİRLİKTE DİKİM — kural: [bitkiler, komşuları, neden, dayanak]
+   dayanak 1: nedeni bilinen (hastalık, zararlı, su, toprak, yer); 0: bahçecilikte söylenegelen, kanıtı zayıf
+   Kurallar iki yönlüdür; "a" tek başınaysa grup kendi içinde komşudur.
+   ========================================================= */
+/* komsu-basla */
+const KG={
+  itu:"domates biber patlican", kab:"kabak balkabagi salatalik karpuz kavun", lah:"lahana brokoli karnabahar bruksellahanasi karalahana kivircikkale alabas cinlahanasi pakcoy",
+  bak:"fasulye borulce bezelye bakla", sog:"sogan sarimsak pirasa", kuru:"lavanta biberiye kekik adacayi mercankosk zufaotu sater izmirkekigi",
+  sulu:"feslegen maydanoz kisnis frenksogani dereotu", asit:"acelya ormangulu kamelya yabanmersini piyeris", meyve:"elma armut ayva kiraz visne seftali nektarin kayisi erik", yumusak:"elma armut ayva asyaarmudu alic musmula"
+};
+const NEIGHBOR_GOOD=[
+  ["itu","feslegen","Aynı sıcağı ve suyu isterler. Fesleğen kokusunun zararlıları şaşırttığı da söylenir.",1],
+  ["itu kab fasulye","kadife","Kadife çiçeğinin kökleri topraktaki bazı zararlı nematodları azaltabilir.",1],
+  ["misir","fasulye borulce","Mısır, fasulyeye doğal sırık olur; fasulyenin kökündeki bakteriler havanın azotunu bağlar.",1],
+  ["misir fasulye","kabak balkabagi","Kabağın geniş yaprakları toprağı gölgeler; toprak geç kurur, ot az çıkar.",1],
+  ["havuc","sog frenksogani","Soğan kokusunun havuç sineğini şaşırttığı söylenir.",0],
+  ["havuc","turp","Turp çabuk çıkar ve erken toplanır; ağır çıkan havuca yer açar.",1],
+  ["marul ispanak kuzumarulu","turp sogan frenksogani","Kökleri farklı derinliktedir; dar yere birlikte sığarlar.",1],
+  ["marul","domates misir","Yazın uzun komşusunun gölgesinde kalan marul daha geç tohuma kalkar.",1],
+  ["bezelye","havuc turp marul","Bezelye yukarı tırmanır, komşusu altta kalır; yer için yarışmazlar.",1],
+  ["lah","dereotu kisnis","Çiçekleri, lahana kurtlarıyla beslenen yararlı böcekleri çeker.",1],
+  ["lah fasulye kab","latincicegi","Yaprak bitleri çoğu zaman önce Latin çiçeğine gider; tuzak bitki olur.",1],
+  ["kab cilek","hodan","Hodanın çiçekleri arıları çeker; meyve tutumuna yardım eder.",1],
+  ["cilek","ispanak marul frenksogani","Kısa boyludurlar, çileği gölgelemeden aralarını doldururlar.",1],
+  ["meyve","frenksogani hodan aynisefa","Ağacın altını örter, tozlaşma için arıları çeker.",1],
+  ["domates","aynisefa maydanoz","Çiçekleri yararlı böcekleri çeker; domatesin dibinde yer kaplamazlar.",1],
+  ["kuru",null,"Hepsi bol güneş, az su ve süzek toprak ister; aynı saksıda bile olur.",1],
+  ["lavanta biberiye adacayi","zeytin santolina","Aynı Akdeniz koşullarını severler: güneş, az su, süzek toprak.",1],
+  ["feslegen maydanoz kisnis frenksogani",null,"Hepsi düzenli su ister; mutfak saksısında birlikte olur.",1],
+  ["gul","sarimsak frenksogani","Kokularının yaprak bitini uzak tuttuğu söylenir.",0],
+  ["gul","lavanta kedinanesi","Gülün çıplak kalan dibini örter, arı çekerler. Lavantayı su almayan kenara dik.",1],
+  ["gul","klematis","Klematis gülün dallarına tırmanır; biri biterken öteki açabilir.",1],
+  ["uzum","gul","Bağ başına gül dikmek eski bir gelenektir; hastalığı erken haber verdiği söylenir.",0],
+  ["lale nergis","muskari unutmabeni hercai","Birlikte açarlar; alçak çiçekler soğanlıların dibini örter.",1],
+  ["lale nergis","gunguzeli hosta","Yazın büyüyen yaprakları, soğanlıların sararan yapraklarını gizler.",1],
+  ["hosta","astilbe ortanca brunnera cigerotu","Hepsi gölgeyi ve nemli toprağı sever; yaprakları birbirini tamamlar.",1],
+  ["asit",null,"Hepsi asitli toprak ister; aynı toprağı ve gübreyi paylaşabilirler.",1],
+  ["yabanmersini","turnayemisi","İkisi de asitli, nemli toprak ister.",1],
+  ["ekinezya rudbekya","monarda aster gaura","Güneşi severler; art arda açıp arı ve kelebek çekerler.",1],
+  ["nilufer lotus","papirus sukamisi","Su bahçesinde biri yüzeyi, öteki kıyıyı doldurur.",1]
+];
+const NEIGHBOR_BAD=[
+  ["bak","sog frenksogani","Soğangillerin baklagillerin gelişmesini yavaşlattığı söylenir.",0],
+  ["domates patlican biber","patates","Aynı hastalık ve zararlıları paylaşırlar (mildiyö, patates böceği).",1],
+  ["itu patates","cilek","Solgunluk hastalığı (Verticillium) birinden ötekine geçebilir.",1],
+  ["itu","lah","İkisi de toprağı çok yorar; besin için yarışırlar.",0],
+  ["misir","domates","Aynı kurt (yeşil kurt) ikisine de zarar verir.",1],
+  ["havuc","dereotu maydanoz kereviz yabanihavuc","Aynı aileden oldukları için havuç sineği hepsine gelir.",1],
+  ["ceviz","itu patates elma asit","Ceviz, kökünden ve yaprağından juglon salar; duyarlı bitkiler yanında zayıflar.",1],
+  ["rezene","itu fasulye kisnis dereotu","Rezenenin komşularını baskıladığı söylenir; ayrı yere dikilir.",0],
+  ["nane","feslegen maydanoz kisnis frenksogani cilek marul","Nane kök sürgünüyle yayılıp komşusunu boğar; kendi saksısında kalsın.",1],
+  ["nane","kuru","Nane nemli, öteki kuru toprak ister. Nane ayrıca hızla yayılır.",1],
+  ["lavanta biberiye kekik adacayi","feslegen","Su istekleri farklıdır: birine yeten su ötekinin kökünü çürütür.",1],
+  ["asit","lavanta adacayi","Biri asitli ve nemli, öteki kireçli ve kuru toprak sever.",1],
+  ["ardic","yumusak","Ardıç, bu ağaçlara geçen pas hastalığının ara konağıdır.",1],
+  ["pelin","sulu itu marul bak","Pelinin yakınındaki bitkilerin büyümesini yavaşlattığı söylenir.",0],
+  ["aycicegi","patates fasulye","Ayçiçeği kabuğu ve kökünün komşularını yavaşlattığı söylenir; ayrıca gölge yapar.",0]
+];
+const kgIds=s=>[...new Set(s.split(" ").flatMap(x=>KG[x]?KG[x].split(" "):[x]))];
+function neighborRules(rules,id){
+  const out=new Map();
+  for(const [a,b,why,ok] of rules){
+    const A=kgIds(a), B=b?kgIds(b):A;
+    for(const x of [...(A.includes(id)?B:[]),...(B.includes(id)?A:[])]) if(x!==id&&!out.has(x)) out.set(x,{id:x,why,ok:!!ok});
+  }
+  return [...out.values()];
+}
+// yan yana durabilecek türden mi: su bitkisi suyla, etçil etçille, yenen yenenle önerilir
+const kindGroup=f=>/su bitkisi/i.test(f.kind)?"su":/etçil/i.test(f.kind)?"etcil":/orkide|bromel|epifit|topraksız/i.test(f.kind)?"epifit":/sukulent|kaktüs/i.test(f.kind)?"sukulent":
+  /ağaç|ağacı|palmiye|iğne yapraklı/i.test(f.kind)?"agac":/sebze|meyve|mutfak|baharat|bakliyat|tahıl|yağlı tohum|aromatik/i.test(f.kind)?"yenen":/asalak|istilacı/i.test(f.kind)?"":"sus";
+const isAcid=f=>/asit|asidik/i.test(f.care.soil);
+function sameNeeds(f,n){
+  const g=kindGroup(f); if(!g) return [];
+  const skip=new Set([...neighborRules(NEIGHBOR_GOOD,f.id),...neighborRules(NEIGHBOR_BAD,f.id)].map(x=>x.id));
+  const mine=(PLACES[f.id]||[]).filter(p=>p!=="hediye");
+  const list=FLOWERS.filter(x=>x.id!==f.id&&x.id!=="nane"&&!skip.has(x.id)&&kindGroup(x)===g&&x.care.light[0]===f.care.light[0]&&x.care.water[0]===f.care.water[0]&&
+    isAcid(x)===isAcid(f)&&(PLACES[x.id]||[]).some(p=>mine.includes(p)&&(p==="ev"||COLD_BY_ID[x.id]===COLD_BY_ID[f.id]))&&!(petMode&&!isPetSafe(x)));
+  // her bitkide hep aynı isimler çıkmasın: başlangıç yeri bitkinin sırasına göre kayar
+  const at=list.findIndex(x=>FLOWERS.indexOf(x)>FLOWERS.indexOf(f)), k=at<0?0:at;
+  return [...list.slice(k),...list.slice(0,k)].slice(0,n);
+}
+/* komsu-bitir */
+function neighborBlock(f){
+  if(!BY_ID[f.id]) return null;
+  const good=neighborRules(NEIGHBOR_GOOD,f.id).filter(x=>!petMode||isPetSafe(BY_ID[x.id])), bad=neighborRules(NEIGHBOR_BAD,f.id), same=sameNeeds(f,6);
+  if(!good.length&&!bad.length&&!same.length) return null;
+  const link=(x,cls)=>el("a",{class:cls||null,href:`/bitki/${x.id}`,onclick:e=>{ e.preventDefault(); showFlower(x,0,{scroll:true}); }},x.name);
+  // aynı nedeni paylaşanlar tek satırda toplanır
+  const rows=list=>{ const by=new Map(); for(const x of list) by.set(x.why,[...(by.get(x.why)||[]),x]);
+    return el("ul",{class:"nb-list"},...[...by].map(([why,xs])=>el("li",null,
+      el("span",{class:"nb-names"},...xs.flatMap((x,i)=>i?[", ",link(BY_ID[x.id])]:[link(BY_ID[x.id])])),
+      el("p",null,why,xs[0].ok?null:el("span",{class:"lvl lvl-no nb-tag",text:"Kanıtı zayıf"}))))); };
+  const col=(cls,t,list)=>list.length?el("div",{class:"nb "+cls},el("h4",{text:t}),rows(list)):null;
+  return el("section",{class:"block",id:"komsular"},...nodes(
+    el("h3",{text:"Birlikte dikim"}),
+    good.length||bad.length?el("div",{class:"nb-cols"},...nodes(col("nb-good","Yanına iyi gider",good),col("nb-bad","Yanına dikme",bad))):null,
+    same.length?el("div",{class:"nb-same"},el("p",{class:"muted",text:"Aynı ışığı ve suyu sevenler:"}),...same.map(x=>link(x,"chip"))):null,
+    good.length||bad.length?el("p",{class:"disclaimer",text:"Bunlar yol gösterir, kesin kural değildir. Işık, su ve bitkiler arasındaki boşluk komşudan daha önemlidir."}):null));
 }
 function healthBlock(f){
   const h=HEALTH[f.id];
@@ -4303,6 +4404,7 @@ function setPetMode(on){
   petMode=!!on; try{ localStorage.setItem("sera.pet",petMode?"1":"0"); }catch(e){}
   document.querySelectorAll("input.petmode").forEach(c=>{ c.checked=petMode; });
   renderRelated();
+  if(current&&BY_ID[current.id]) document.getElementById("komsular")?.replaceWith(...nodes(neighborBlock(current)));
   if(document.getElementById("v-renkler").classList.contains("on")) renderColors();
   if(document.getElementById("v-pazar").classList.contains("on")) renderMarket();
   if(document.getElementById("v-bitkiler").classList.contains("on")) renderBrowse();
@@ -4438,6 +4540,8 @@ function openCompare(a=null,b=null){
       ...row("Nem",el("span",{text:a.care.humidity}),el("span",{text:b.care.humidity})),
       ...row("Evcil hayvan",pet(a),pet(b),isPetSafe(a)!==isPetSafe(b)?el("p",{class:"cmp-note",text:`Kedin ya da köpeğin varsa ${isPetSafe(a)?a.name:b.name} daha güvenli.`}):null),
       ...row("Nerede olur",el("span",{text:(PLACES[a.id]||[]).map(p=>PLACE_NAMES[p]).join(", ")||"—"}),el("span",{text:(PLACES[b.id]||[]).map(p=>PLACE_NAMES[p]).join(", ")||"—"})),
+      ...(()=>{ const g=neighborRules(NEIGHBOR_GOOD,a.id).find(x=>x.id===b.id), k=neighborRules(NEIGHBOR_BAD,a.id).find(x=>x.id===b.id);
+        return g||k?[el("div",{class:"cmp-n"},el("p",{class:"cmp-note",text:(k?"Yan yana dikme. ":"Yan yana olur. ")+(k||g).why}))]:[]; })(),
       ...row("Renkler",swatches(a),swatches(b),both.length?el("p",{class:"cmp-note",text:`İkisinde de var: ${both.join(", ")}`}):null)),
     el("div",{class:"row"},
       el("button",{class:"btn",type:"button",onclick:()=>{ toolDlg.close(); location.hash="rehber"; showFlower(a,0,{scroll:true}); }},`${a.name} bakımı`),
