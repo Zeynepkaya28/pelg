@@ -44,7 +44,7 @@ test("tüm bitkiler: arama, yer, sıralama ve temizleme", async ({ page }) => {
   expect(await page.locator(".pcard").count()).toBeLessThan(all);
   await page.getByLabel("Nerede yetişecek").selectOption("");
   await page.getByLabel("Sırala", { exact: true }).and(page.locator("#bsort")).selectOption("new");
-  await expect(page.locator(".pcard b").first()).toHaveText("At kuyruğu");
+  await expect(page.locator(".pcard b").first()).toHaveText("Su oku");
 });
 
 test("yedek: indir, veriyi sil, geri yükle; ikinci yükleme çoğaltmaz", async ({ page }) => {
