@@ -539,6 +539,10 @@ dialog.tooldlg{width:min(720px,94vw)}
 @media (max-width:560px){ .pgrid{grid-template-columns:1fr 1fr;gap:10px} .pc-body b{font-size:1rem} .browse-filters{gap:10px} }
 @media (max-width:560px){ .colls{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin-right:-16px;scrollbar-width:thin} .colls .chip{flex:none} }
 
+.browse-filters .chip:disabled{opacity:.4;cursor:not-allowed}
+.pg-more{grid-column:1/-1;justify-self:center;margin:10px 0}
+@media (max-width:560px){ .browse-filters .seg{flex-basis:100%} .browse-filters .seg-l{flex-basis:100%} .browse-filters .chip{padding:6px 12px} }
+
 /* ---------- yakınımdaki çiçekçiler ---------- */
 .nearby{margin:6px 0 26px;padding:18px;border-radius:var(--r-md);background:var(--glass)}
 .nearby[hidden]{display:none}

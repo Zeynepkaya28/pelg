@@ -4465,13 +4465,14 @@ const COLLECTIONS={
   "hediyelik":{t:"Hediyelik",d:"Kesme çiçek ya da saksı olarak hediye edilebilecekler.",f:f=>(PLACES[f.id]||[]).includes("hediye")},
   "mutfak":{t:"Mutfak bitkileri",d:"Pencere önünde yetişen, yemeğe ve çaya giren bitkiler.",f:f=>["feslegen","nane","biberiye","lavanta","zeytin","kekik","adacayi","limon","maydanoz","dereotu","roka","melisa","kisnis","frenksogani","limonotu","defne","stevya","caypapatyasi","zencefil","zerdecal","mercankosk","tarhun","rezene","anason","tere","mahlep","perilla","anasonnanesi","izmirkekigi","dagcayi","selamotu","frenkmaydanozu","cemenotu","cayirdugmesi","mislimonu","sater","kimyon","kuzukulagi","zufaotu","hodan","kumkuat"].includes(f.id)},
   "kokulu":{t:"Kokulu bitkiler",d:"Kokusuyla odayı ya da balkonu dolduranlar.",f:f=>["yasemin","lavanta","gul","sumbul","zambak","nergis","feslegen","biberiye","nane","sardunya","frezya","sebboy","gardenya","leylak","igde","zigopetalum","ipheyon","ismene","sultancicegi","cikolatakozmos","kagitcalisi","sarkokokka","meksikaportakali","anasonnanesi","yogurtotu","gecekralicesi","aycicegisarmasigi","geceyasemini","katleya","krinum","miskadacayi","izmirkekigi","agackavunu","sustutunu","gecemenekse","sarisebboy","kisyildizi","defneotu","katirtirnagi","bergamot","romapapatyasi","akebya","pitosporum","turunc","kumkuat","tespihagaci","filbahri","monarda","alisum","akasya","hanimeli","morsalkim","manolya","kekik","adacayi","hoya","yildizyasemini","ihlamur","mersin","aksamsefasi","mimoza","husnuyusuf","sumbulteber","kokulumenekse","madagaskaryasemini","plumeria","kokulubezelye","melekborusu","kelebekcalisi","cadifindigi","mahonya","murver","kahve"].includes(f.id)},
-  "kisin-acanlar":{t:"Kışın açanlar",d:"Kasım–şubat arasında renk veren bitkiler.",f:f=>["ataturkcicegi","siklamen","kalanso","kasimpati","orkide","kardelen","hercai","cuhacicegi","amarilis","kamelya","acelya","yilbasikaktusu","mimoza","cigdem","noelgulu","cadifindigi","funda","kisyasemini","mahonya","klivya"].includes(f.id)},
+  "kisin-acanlar":{t:"Kışın açanlar",d:"Kasım–şubat arasında renk veren bitkiler.",f:f=>["ataturkcicegi","siklamen","kalanso","kasimpati","orkide","kardelen","hercai","cuhacicegi","amarilis","kamelya","acelya","yilbasikaktusu","mimoza","cigdem","noelgulu","cadifindigi","funda","kisyasemini","mahonya","klivya","okaris","simbidyum","sinerarya","kisakoniti","kisyildizi","defneotu","lauristin","kagitcalisi","sarkokokka","badem","oksurukotu"].includes(f.id)},
   "sebze-meyve":{t:"Sebze ve meyveler",d:"Bahçede, balkonda ya da saksıda yetişen, sofraya gelen bitkiler.",f:f=>/sebze|meyve/i.test(f.kind)||f.id==="muz"},
   "sukulentler":{t:"Sukulent ve kaktüsler",d:"Suyunu yaprağında ve gövdesinde saklayanlar. Çoğu bol ışık ve az su ister.",f:f=>/sukulent|kaktüs/i.test(f.kind)},
   "sarilicilar":{t:"Sarılan ve sarkanlar",d:"Pergola, tel ve çit saranlar ile askılı saksıdan sarkanlar.",f:f=>/sarılıcı|sarkan/i.test(f.kind)},
   "agaclar":{t:"Ağaçlar",d:"Bahçeye gölge, çiçek ya da meyve veren ağaçlar. Dikmeden önce büyüyünce kaplayacağı yeri hesapla.",f:f=>/ağaç|ağacı|palmiye/i.test(f.kind)&&(PLACES[f.id]||[]).includes("bahce")},
-  "soganlilar":{t:"Soğanlı çiçekler",d:"Sonbaharda dikilip baharda açanlar; çiçek için kışın soğuğa ihtiyaç duyarlar.",f:f=>BULBS.includes(f.id)}
+  "soganlilar":{t:"Soğanlı çiçekler",d:"Soğanından ya da yumrusundan süren çiçekler. Çoğu sonbaharda, dalya ve glayöl gibi soğuğa dayanmayanlar ilkbaharda dikilir.",f:f=>BULBS.includes(f.id)||/soğanlı|yumrulu/i.test(f.kind)&&!/ev bitkisi|sebze/i.test(f.kind)}
 };
+const BROWSE_STEP=60; // kartlar parça parça çizilir; 800 kartı her tıklamada baştan çizmek yavaştı
 let browseColl=null, bLight=0, bWater=0, bQuery="", bPlace="", bSort="name";
 // ad, Latince ad, diğer adlar ve tür içinde; yazılan her kelime bir kelimenin başıyla eşleşmeli
 const browseText=new Map(FLOWERS.map(f=>[f.id," "+norm([f.name,f.latin,f.kind,...f.aliases].join(" "))]));
@@ -4482,13 +4483,17 @@ const browseHit=(f,q)=>norm(q).split(" ").every(t=>!t||browseText.get(f.id).incl
   document.getElementById("bplace")?.addEventListener("change",e=>{ bPlace=e.target.value; renderBrowse(); });
   document.getElementById("bsort")?.addEventListener("change",e=>{ bSort=e.target.value; renderBrowse(); });
 }
-function clearBrowse(){
+function resetBrowse(){
   bLight=bWater=0; bQuery=bPlace="";
   for(const id of ["bq","bplace"]){ const x=document.getElementById(id); if(x) x.value=""; }
+}
+function clearBrowse(){
+  resetBrowse();
+  document.getElementById("bq")?.focus({preventScroll:true}); // basılan düğme kaybolur; odak boşa düşmesin
   if(petMode) setPetMode(false); else renderBrowse();
 }
 const LIGHT_OPTS=[[0,"Hepsi"],[1,"Az ışık"],[2,"Orta"],[3,"Bol güneş"]], WATER_OPTS=[[0,"Hepsi"],[1,"Az su"],[2,"Orta"],[3,"Sık sulama"]];
-let browseObserver=null;
+let browseObserver=null, browseMore=null;
 function browseThumb(f,img){
   // fotoğraf, kart ekrana yaklaşınca yüklenir (40 bitkinin hepsi birden istenmez)
   browseObserver ??= new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; browseObserver.unobserve(e.target);
@@ -4500,24 +4505,35 @@ function renderBrowse(){
   document.getElementById("h-bitkiler").textContent=coll?coll.t:"Bütün bitkiler";
   document.getElementById("browse-lead").textContent=coll?coll.d:`Rehberdeki ${FLOWERS.length} bitkinin hepsi. Işığa, suya ve evcil hayvan dostu olmasına göre süzebilirsin.`;
   if(document.getElementById("v-bitkiler").classList.contains("on")) document.title=coll?`${coll.t} — ${SITE_TITLE}`:`Bütün bitkiler — ${SITE_TITLE}`;
-  const go=(path,e)=>{ e.preventDefault(); history.pushState(null,"",path); route(); };
+  const go=(path,e)=>{ e.preventDefault(); history.pushState(null,"",path); route(); document.querySelector("#colls [aria-current]")?.focus({preventScroll:true}); };
   document.getElementById("colls").replaceChildren(
     el("a",{class:"chip","aria-current":coll?null:"page",href:"/#bitkiler",onclick:e=>go("/#bitkiler",e)},"Hepsi"),
     ...Object.entries(COLLECTIONS).map(([k,c])=>el("a",{class:"chip","aria-current":browseColl===k?"page":null,href:`/koleksiyon/${k}`,onclick:e=>go(`/koleksiyon/${k}`,e)},c.t)));
-  const seg=(label,opts,val,set)=>el("div",{class:"seg",role:"group","aria-label":label},el("span",{class:"seg-l",text:label}),
-    ...opts.map(([v,t])=>el("button",{type:"button",class:"chip","aria-pressed":String(val===v),onclick:()=>{ set(v); renderBrowse(); }},t)));
-  const pet=el("label",{class:"chip check petchip"},el("input",{type:"checkbox",class:"petmode",onchange:e=>setPetMode(e.target.checked)}),"Evcil hayvan dostu");
+  { const n=document.getElementById("colls"), a=n.querySelector("[aria-current]"); if(a&&n.scrollWidth>n.clientWidth) n.scrollLeft=a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2; } // telefonda seçili koleksiyon görünsün
+  // koleksiyon + arama; ışık, su, yer ve evcil süzgeçleri bunun üstüne uygulanır
+  const base=FLOWERS.filter(f=>(!coll||coll.f(f))&&browseHit(f,bQuery));
+  const FILTERS={light:(f,v)=>!v||f.care.light[0]===v, water:(f,v)=>!v||f.care.water[0]===v, place:(f,v)=>!v||(PLACES[f.id]||[]).includes(v)};
+  const passes=(f,sel)=>Object.keys(FILTERS).every(k=>FILTERS[k](f,sel[k]));
+  const sel={light:bLight,water:bWater,place:bPlace};
+  // seçilirse liste boş kalacak seçenek kapatılır
+  const dead=(key,v)=>!!v&&sel[key]!==v&&!base.some(f=>passes(f,{...sel,[key]:v})&&(!petMode||isPetSafe(f)));
+  document.querySelectorAll("#bplace option").forEach(o=>{ o.disabled=dead("place",o.value); });
+  const seg=(label,key,opts,set)=>el("div",{class:"seg",role:"group","aria-label":label},el("span",{class:"seg-l",text:label}),
+    ...opts.map(([v,t])=>el("button",{type:"button",class:"chip","aria-pressed":String(sel[key]===v),disabled:dead(key,v)?"":null,onclick:()=>{ set(v); renderBrowse(); document.querySelector(`#bfilters [aria-label="${label}"] [aria-pressed="true"]`)?.focus({preventScroll:true}); }},t)));
+  const pet=el("label",{class:"chip check petchip"},el("input",{type:"checkbox",class:"petmode",onchange:e=>{ setPetMode(e.target.checked); document.querySelector("#bfilters input.petmode")?.focus({preventScroll:true}); }}),"Evcil hayvan dostu");
   pet.querySelector("input").checked=petMode;
-  document.getElementById("bfilters").replaceChildren(seg("Işık",LIGHT_OPTS,bLight,v=>{bLight=v;}),seg("Sulama",WATER_OPTS,bWater,v=>{bWater=v;}),pet);
-  let list=FLOWERS.filter(f=>(!coll||coll.f(f))&&(!bLight||f.care.light[0]===bLight)&&(!bWater||f.care.water[0]===bWater)&&(!bPlace||(PLACES[f.id]||[]).includes(bPlace))&&browseHit(f,bQuery));
+  document.getElementById("bfilters").replaceChildren(...nodes(seg("Işık","light",LIGHT_OPTS,v=>{bLight=v;}),seg("Sulama","water",WATER_OPTS,v=>{bWater=v;}),pet,
+    bLight||bWater||bPlace||bQuery.trim()||petMode?el("button",{type:"button",class:"linkbtn",onclick:clearBrowse},"Süzgeçleri temizle"):null));
+  let list=base.filter(f=>passes(f,sel));
   const before=list.length;
   if(petMode) list=list.filter(isPetSafe);
   if(bSort==="new") list.reverse(); // FLOWERS eklenme sırasındadır
   else list.sort((a,b)=>(bSort==="easy"?easeScore(a)-easeScore(b):0)||a.name.localeCompare(b.name,"tr"));
   document.getElementById("bcount").textContent=`${list.length} bitki`+(petMode&&before>list.length?` · ${before-list.length} zehirli bitki gizlendi`:"");
   const grid=document.getElementById("pgrid");
+  browseObserver?.disconnect(); browseMore?.disconnect(); browseMore=null; // önceki listenin kartları artık izlenmez
   if(!list.length){ grid.replaceChildren(el("div",{class:"empty"},el("h3",{text:"Bu seçime uyan bitki yok"}),el("p",{text:bQuery?`“${clampStr(bQuery,40)}” ve seçtiğin süzgeçlerle eşleşen bitki bulunamadı.`:"Süzgeçlerden birini gevşetmeyi dene."}),el("button",{type:"button",class:"btn",onclick:clearBrowse},"Aramayı ve süzgeçleri temizle"))); return; }
-  grid.replaceChildren(...list.map((f,i)=>{
+  const card=(f,i)=>{
     const img=el("img",{alt:"",decoding:"async"});
     // ilk 8 kart hemen; gerisi ekrana yaklaşınca
     if(i<8) plantMedia(f).then(m=>{ if(m.photos[0]){ img.src=m.photos[0].thumb; img.alt=`${f.name} fotoğrafı`; } }); else browseThumb(f,img);
@@ -4526,7 +4542,14 @@ function renderBrowse(){
       el("span",{class:"pc-body"},el("b",{text:f.name}),el("i",{text:f.latin}),
         el("span",{class:"pc-kind",text:f.kind}),
         el("span",{class:"pc-meta"},gauge("sun",f.care.light[0]),gauge("drop",f.care.water[0]))));
-  }));
+  };
+  let shown=0;
+  const more=el("button",{type:"button",class:"btn ghost pg-more",onclick:()=>{ const at=shown; add(); grid.children[at]?.focus({preventScroll:true}); }},"Daha fazla göster");
+  const add=()=>{ more.remove(); const part=list.slice(shown,shown+BROWSE_STEP); grid.append(...part.map((f,i)=>card(f,shown+i))); shown+=part.length;
+    if(shown<list.length){ grid.append(more); browseMore.unobserve(more); browseMore.observe(more); } };
+  // listenin sonuna yaklaşınca devamı kendiliğinden gelir; düğme klavye için
+  browseMore=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)) add(); },{rootMargin:"900px"});
+  grid.replaceChildren(); add();
 }
 
 /* =========================================================
@@ -5080,7 +5103,7 @@ function route(){
   const inShop=!!sm&&!VIEWS.includes(h)&&!isAuthHash(); // /dukkan/:id -> pazar, yalnızca o çiçekçi
   const cm=location.pathname.match(COLL_RE), inColl=!!cm&&!VIEWS.includes(h)&&!isAuthHash()&&!!COLLECTIONS[cm[1]]; // /koleksiyon/:ad -> bitkiler
   const v=VIEWS.includes(h)?h:inShop?"pazar":inColl?"bitkiler":"rehber";
-  browseColl=v==="bitkiler"?(inColl?cm[1]:null):browseColl;
+  if(v==="bitkiler"){ const next=inColl?cm[1]:null; if(next!==browseColl){ browseColl=next; resetBrowse(); } } // yeni koleksiyon temiz başlar; eski süzgeç listeyi boşaltmasın
   // başka bölüme geçince bitki/dükkân adresi bırakılır (/bitki/x#pazar -> /#pazar); rehbere dönünce bitkinin adresi geri gelir
   if(!isAuthHash()){
     if(v!=="rehber"&&location.pathname!=="/"&&!inShop&&!inColl){ history.replaceState(null,"","/#"+v); document.title=SITE_TITLE; }
