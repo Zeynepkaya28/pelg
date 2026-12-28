@@ -543,6 +543,20 @@ dialog.tooldlg{width:min(720px,94vw)}
 .pg-more{grid-column:1/-1;justify-self:center;margin:10px 0}
 @media (max-width:560px){ .browse-filters .seg{flex-basis:100%} .browse-filters .seg-l{flex-basis:100%} .browse-filters .chip{padding:6px 12px} }
 
+/* ---------- birlikte dikim ---------- */
+.nb-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px;margin:0 0 14px}
+.nb{border-radius:var(--r-md);padding:14px 16px}
+.nb-good{background:var(--ok-bg)}.nb-bad{background:var(--bad-bg)}
+.nb h4{margin:0 0 8px;font-size:1.02rem}
+.nb-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.nb-names{font-weight:650}
+.nb-names a{color:var(--ink);text-underline-offset:3px}
+.nb-list p{margin:2px 0 0;font-size:.92rem}
+.nb-tag{margin-left:6px;font-size:.74rem;padding:1px 8px}
+.nb-same{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.nb-same .muted{margin:0;flex-basis:100%}
+.nb-same .chip{text-decoration:none;color:var(--ink)}
+
 /* ---------- yakınımdaki çiçekçiler ---------- */
 .nearby{margin:6px 0 26px;padding:18px;border-radius:var(--r-md);background:var(--glass)}
 .nearby[hidden]{display:none}

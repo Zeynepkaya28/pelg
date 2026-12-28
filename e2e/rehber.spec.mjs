@@ -62,3 +62,18 @@ test("aydınlatma metni sulama bildirimlerini anlatır", async ({ page }) => {
   await page.goto("/gizlilik");
   await expect(page.getByText("Sulama bildirimleri (isteğe bağlı)")).toBeVisible();
 });
+
+test("birlikte dikim: iyi ve kötü komşular, bağlantı ve evcil hayvan süzgeci", async ({ page }) => {
+  await page.goto("/bitki/domates");
+  const box = page.locator("#komsular");
+  await expect(box.locator(".nb-good")).toContainText("Fesleğen");
+  await expect(box.locator(".nb-bad")).toContainText("Patates");
+  await page.locator("label.petchip input").first().check();
+  await expect(box.locator(".nb-bad")).toContainText("Patates");
+  await page.locator("label.petchip input").first().uncheck();
+  await box.getByRole("link", { name: "Fesleğen" }).click();
+  await expect(page).toHaveURL(/\/bitki\/feslegen/);
+  await expect(page.locator("#komsular .nb-good")).toContainText("Domates");
+  await page.goto("/#karsilastir=domates,patates");
+  await expect(page.getByRole("dialog")).toContainText("Yan yana dikme.");
+});
